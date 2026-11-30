@@ -24,7 +24,7 @@
 
   const DEFAULTS = {
     apiUrl: CFG.apiUrl || '', token: '', newLimit: 20, autoSpeak: false,
-    ttsEngine: 'eleven', ttsModel: '', ttsVoice: '',
+    ttsEngine: 'eleven', ttsModel: '', ttsVoice: '', geminiVoice: '',
     cat: 'all', src: 'all', aiModel: CFG.aiModel || '', chatModel: CFG.chatModel || '',
     issueUnlearnedOnly: false, issueBatch: 0,
   };
@@ -188,7 +188,7 @@
   let ttsInfo = store.get('ttsInfo', null);   // { models, defaultModel, defaultVoice, voices }
   let ttsSeq = 0;
   let ttsUrl = '';
-  let ttsDown = false;                        // 這次開啟期間後端不能用（沒金鑰／額度用完）→ 一律用裝置語音
+  let ttsDown = {};                           // { eleven|gemini: true }：這次開啟期間該引擎不能用（沒金鑰／額度用完）→ 用裝置語音
   // iOS 只允許在點擊當下開始播放：第一次點擊時先用同一個 <audio> 播一段無聲，之後非同步拿到的音檔才播得出來
   const SILENT_WAV = (() => {
     const b = new Uint8Array(46); const v = new DataView(b.buffer);
@@ -209,9 +209,12 @@
 
   const ttsKey = (model, voiceId, text) =>
     `https://tts.invalid/${encodeURIComponent(model)}/${encodeURIComponent(voiceId)}?t=${encodeURIComponent(text)}`;
+  const GEMINI_TTS = 'gemini-3.8-flash-tts';
   async function ttsBlob(text) {
-    const model = settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4';
-    const voiceId = settings.ttsVoice || (ttsInfo && ttsInfo.defaultVoice) || '';
+    const gem = settings.ttsEngine === 'gemini';
+    const gi = (ttsInfo && ttsInfo.gemini) || {};
+    const model = gem ? (gi.defaultModel || GEMINI_TTS) : (settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4');
+    const voiceId = gem ? (settings.geminiVoice || gi.defaultVoice || 'Kore') : (settings.ttsVoice || (ttsInfo && ttsInfo.defaultVoice) || '');
     let cache = null;
     try { cache = await caches.open(TTS_CACHE); } catch (e) { /* no Cache Storage */ }
     if (cache && voiceId) {
@@ -223,7 +226,7 @@
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     const blob = new Blob([bytes], { type: r.mime || 'audio/mpeg' });
-    if (!voiceId && r.voice) {   // 還沒開過設定頁：記住後端選的預設聲音，下次才查得到快取
+    if (!gem && !voiceId && r.voice) {   // 還沒開過設定頁：記住後端選的預設聲音，下次才查得到快取
       ttsInfo = Object.assign({ voices: [] }, ttsInfo, { defaultModel: ttsInfo && ttsInfo.defaultModel || 'eleven_v4', defaultVoice: r.voice });
       store.set('ttsInfo', ttsInfo);
     }
@@ -235,7 +238,9 @@
     text = String(text || '').replace(/\s+/g, ' ').trim();
     if (!text) return;
     const seq = ++ttsSeq;
-    if (settings.ttsEngine === 'device' || ttsDown || DEMO || !settings.token || !ttsAudio) { sayDevice(text); return; }
+    const engine = settings.ttsEngine;
+    const ename = engine === 'gemini' ? 'Gemini' : 'ElevenLabs';
+    if (engine === 'device' || ttsDown[engine] || DEMO || !settings.token || !ttsAudio) { sayDevice(text); return; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     ttsAudio.pause();
     if (btn) btn.classList.add('busy');
@@ -249,10 +254,10 @@
     } catch (e) {
       if (seq !== ttsSeq || (e && e.name === 'AbortError')) return;
       if (e && (e.code === 503 || e.code === 402)) {
-        ttsDown = true;
-        toast(e.code === 503 ? '後端還沒設定 ElevenLabs 金鑰，先用裝置語音' : 'ElevenLabs 本月額度用完了，先用裝置語音', 3500);
+        ttsDown[engine] = true;
+        toast(e.code === 503 ? `後端還沒設定 ${ename} 金鑰，先用裝置語音` : `${ename} 本月額度用完了，先用裝置語音`, 3500);
       } else if (e && e.code && e.code !== -1) {
-        toast('ElevenLabs：' + e.message + '，改用裝置語音', 3500);
+        toast(ename + '：' + e.message + '，改用裝置語音', 3500);
       }
       sayDevice(text);   // 離線、iOS 擋自動播放（NotAllowedError）等情況都退回裝置語音
     } finally {
@@ -1477,7 +1482,7 @@
     $('#set-speak').checked = !!settings.autoSpeak;
     if (aiModelList) { fillAiModels(); fillChatModels(); }
     loadAiModels();
-    $('#set-tts').value = settings.ttsEngine === 'device' ? 'device' : 'eleven';
+    $('#set-tts').value = ['device', 'gemini'].includes(settings.ttsEngine) ? settings.ttsEngine : 'eleven';
     $('#set-tts-model').value = settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4';
     showTtsRows();
     if (ttsInfo) fillTtsVoices();
@@ -1497,15 +1502,25 @@
     settings.ttsEngine = $('#set-tts').value;
     settings.ttsModel = $('#set-tts-model').value;
     if (ttsInfo && ttsInfo.voices && ttsInfo.voices.length) settings.ttsVoice = $('#set-tts-voice').value;
-    ttsDown = false;   // 儲存後重新試 ElevenLabs（例如剛在後端補上金鑰）
+    if (ttsInfo && ttsInfo.gemini) settings.geminiVoice = $('#set-gtts-voice').value;
+    ttsDown = {};   // 儲存後重新試（例如剛在後端補上金鑰）
     saveSettings();
   }
 
   /* ElevenLabs 聲音清單（設定頁）：後端 action=ttsVoices，快取在 nv-ttsInfo 讓離線也能顯示 */
   const ACCENT_ZH = { american: '美式', british: '英式', australian: '澳洲', irish: '愛爾蘭', indian: '印度', canadian: '加拿大' };
   function showTtsRows() {
-    const on = $('#set-tts').value !== 'device';
-    document.querySelectorAll('.tts-row').forEach(el => { el.hidden = !on; });
+    const eng = $('#set-tts').value;
+    document.querySelectorAll('.tts-eleven').forEach(el => { el.hidden = eng !== 'eleven'; });
+    document.querySelectorAll('.tts-gemini').forEach(el => { el.hidden = eng !== 'gemini'; });
+  }
+  function fillGeminiVoices() {
+    const sel = $('#set-gtts-voice');
+    const g = ttsInfo && ttsInfo.gemini;
+    if (!g) { sel.innerHTML = '<option value="">（後端還沒設定 Gemini 金鑰）</option>'; return; }
+    const cur = settings.geminiVoice || g.defaultVoice || 'Kore';
+    sel.innerHTML = g.voices.map(v => `<option value="${esc(v.id)}">${esc(v.name)}${v.trait ? '（' + esc(v.trait) + '）' : ''}</option>`).join('');
+    if (g.voices.some(v => v.id === cur)) sel.value = cur;
   }
   function fillTtsVoices() {
     const sel = $('#set-tts-voice');
@@ -1514,22 +1529,28 @@
     sel.innerHTML = list.map(v => {
       const acc = ACCENT_ZH[String(v.accent).toLowerCase()] || v.accent;
       return `<option value="${esc(v.id)}">${esc(String(v.name).split(' - ')[0])}${acc ? '（' + esc(acc) + '）' : ''}</option>`;
-    }).join('') || '<option value="">（沒有可用的聲音）</option>';
+    }).join('') || `<option value="">（${esc(ttsInfo && ttsInfo.elevenError ? 'ElevenLabs：' + ttsInfo.elevenError : '後端還沒設定 ElevenLabs 金鑰')}）</option>`;
     if (cur && list.some(v => v.id === cur)) sel.value = cur;
+    fillGeminiVoices();
   }
   async function loadTtsVoices() {
     if (DEMO || !settings.token) {
-      if (!ttsInfo) $('#set-tts-voice').innerHTML = `<option value="">（${DEMO ? '示範模式不載入聲音清單' : '輸入密碼後載入'}）</option>`;
+      if (!ttsInfo) {
+        const o = `<option value="">（${DEMO ? '示範模式不載入聲音清單' : '輸入密碼後載入'}）</option>`;
+        $('#set-tts-voice').innerHTML = o; $('#set-gtts-voice').innerHTML = o;
+      }
       return;
     }
     try {
       const r = await apiPost({ action: 'ttsVoices' });
-      ttsInfo = { models: r.models, defaultModel: r.defaultModel, defaultVoice: r.defaultVoice, voices: r.voices || [] };
+      ttsInfo = { models: r.models, defaultModel: r.defaultModel, defaultVoice: r.defaultVoice, voices: r.voices || [],
+        elevenError: r.elevenError || '', gemini: r.gemini || null };
       store.set('ttsInfo', ttsInfo);
       fillTtsVoices();
     } catch (e) {
-      if (ttsInfo) return;
-      $('#set-tts-voice').innerHTML = `<option value="">（${esc(e.code === 503 ? '後端還沒設定 ElevenLabs 金鑰' : '讀不到聲音清單：' + e.message)}）</option>`;
+      if (ttsInfo && ttsInfo.gemini !== undefined) return;
+      const o = `<option value="">（${esc(e.code === 503 ? '後端還沒設定語音金鑰' : '讀不到聲音清單：' + e.message)}）</option>`;
+      $('#set-tts-voice').innerHTML = o; $('#set-gtts-voice').innerHTML = o;
     }
   }
   $('#set-tts').addEventListener('change', () => {

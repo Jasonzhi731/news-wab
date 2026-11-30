@@ -85,6 +85,20 @@ const CFG = {
   ],
   ELEVEN_FORMAT: 'mp3_44100_64',   // ~8 KB per second: a word ≈ 12 KB, an example sentence ≈ 50 KB
   TTS_MAX_CHARS: 400,
+  // Gemini TTS (same GEMINI_API_KEY): Interactions API, free on the free tier (docs 2026-11-30).
+  GEMINI_INTERACTIONS_URL: 'https://generativelanguage.googleapis.com/v1beta/interactions',
+  GEMINI_TTS_MODELS: [{ id: 'gemini-3.8-flash-tts', label: 'Gemini 3.8 Flash TTS' }],
+  GEMINI_TTS_DEFAULT_VOICE: 'Kore',
+  GEMINI_TTS_STYLE: 'clear and natural, at a moderate pace',
+  // 30 prebuilt voices with the docs' one-word character, translated for the menu
+  GEMINI_TTS_VOICES: [
+    ['Zephyr', '明亮'], ['Puck', '輕快'], ['Charon', '知性'], ['Kore', '沉穩'], ['Fenrir', '興奮'],
+    ['Leda', '年輕'], ['Orus', '沉穩'], ['Aoede', '輕鬆'], ['Callirrhoe', '隨和'], ['Autonoe', '明亮'],
+    ['Enceladus', '氣音'], ['Iapetus', '清晰'], ['Umbriel', '隨和'], ['Algieba', '柔順'], ['Despina', '柔順'],
+    ['Erinome', '清晰'], ['Algenib', '沙啞'], ['Rasalgethi', '知性'], ['Laomedeia', '輕快'], ['Achernar', '柔和'],
+    ['Alnilam', '沉穩'], ['Schedar', '平穩'], ['Gacrux', '成熟'], ['Pulcherrima', '直率'], ['Achird', '友善'],
+    ['Zubenelgenubi', '隨性'], ['Vindemiatrix', '溫和'], ['Sadachbia', '活潑'], ['Sadaltager', '博學'], ['Sulafat', '溫暖'],
+  ],
 };
 
 /* ============================== HTTP entry points ============================== */
@@ -124,6 +138,7 @@ function doPost(e) {
       case 'chat':        return chat_(body);   // stateless relay: nothing is stored
       case 'tts':         return tts_(body);    // ElevenLabs relay: returns base64 mp3, nothing stored in Sheets
       case 'ttsVoices':   return ttsVoices_(!!body.refresh);
+      case 'geminiTtsProbe': return geminiTtsProbe_(body);   // token-protected: try request variants, report status codes
       case 'saveWords':   return withLock_(() => saveWords_(body.items || []));
       default: throw apiError_(400, 'unknown action: ' + body.action);
     }
@@ -835,13 +850,8 @@ function elevenError_(code, text) {
   return apiError_(502, 'ElevenLabs ' + code + (status ? ' ' + status : '') + '：' + msg);
 }
 
-/** Premade + own voices for the settings menu; default = first American premade voice. Cached 6 h. */
-function ttsVoices_(refresh) {
-  const cache = typeof CacheService !== 'undefined' ? CacheService.getScriptCache() : null;
-  if (cache && !refresh) {
-    const hit = cache.get('ttsVoices');
-    if (hit) return JSON.parse(hit);
-  }
+/** ElevenLabs premade + own voices; default = first American premade voice. */
+function elevenVoices_() {
   const res = UrlFetchApp.fetch(CFG.ELEVEN_URL + 'v2/voices?page_size=100&sort=name&sort_direction=asc', {
     headers: { 'xi-api-key': elevenKey_() }, muteHttpExceptions: true,
   });
@@ -851,35 +861,147 @@ function ttsVoices_(refresh) {
     accent: String((v.labels || {}).accent || ''), gender: String((v.labels || {}).gender || ''),
   })).filter(v => v.id && v.name);
   const us = voices.find(v => v.category === 'premade' && /americ/i.test(v.accent));
-  const out = {
+  return {
     models: CFG.ELEVEN_MODELS,
     defaultModel: CFG.ELEVEN_MODELS[0].id,
     defaultVoice: prop_('ELEVENLABS_VOICE_ID') || (us || voices[0] || {}).id || '',
     voices,
   };
+}
+
+/** POST ttsVoices → ElevenLabs fields (models/defaultModel/defaultVoice/voices, empty when no key)
+ *  plus `gemini` (Gemini TTS model + 30 prebuilt voices) when GEMINI_API_KEY is set. Cached 6 h. */
+function ttsVoices_(refresh) {
+  const cache = typeof CacheService !== 'undefined' ? CacheService.getScriptCache() : null;
+  if (cache && !refresh) {
+    const hit = cache.get('ttsVoices');
+    if (hit) return JSON.parse(hit);
+  }
+  const hasEleven = !!prop_('ELEVENLABS_API_KEY');
+  const hasGemini = !!prop_('GEMINI_API_KEY');
+  if (!hasEleven && !hasGemini) throw apiError_(503, 'no TTS key set (ELEVENLABS_API_KEY / GEMINI_API_KEY)');
+  let out = { models: CFG.ELEVEN_MODELS, defaultModel: CFG.ELEVEN_MODELS[0].id, defaultVoice: '', voices: [] };
+  if (hasEleven) {
+    try { out = elevenVoices_(); } catch (err) { if (!hasGemini) throw err; out.elevenError = err.message; }
+  }
+  out.gemini = hasGemini ? {
+    models: CFG.GEMINI_TTS_MODELS,
+    defaultModel: CFG.GEMINI_TTS_MODELS[0].id,
+    defaultVoice: CFG.GEMINI_TTS_DEFAULT_VOICE,
+    voices: CFG.GEMINI_TTS_VOICES.map(v => ({ id: v[0], name: v[0], trait: v[1] })),
+  } : null;
   if (cache) cache.put('ttsVoices', JSON.stringify(out), 6 * 3600);
   return out;
 }
 
-/** POST tts {text, model?, voice?} → {model, voice, mime, audio: base64}. Same text+model+voice is
- *  served from CacheService for 6 h (the app also keeps its own permanent copy), so credits are spent once. */
+/** POST tts {text, model?, voice?} → {model, voice, mime, audio: base64}. model gemini-*-tts → Gemini,
+ *  anything else → ElevenLabs. Same text+model+voice is served from CacheService for 6 h when small
+ *  enough (the app also keeps its own permanent copy), so credits are spent once. */
 function tts_(b) {
-  const key = elevenKey_();
   const text = String(b.text || '').replace(/\s+/g, ' ').trim();
   if (!text) throw apiError_(400, 'text required');
   if (text.length > CFG.TTS_MAX_CHARS) throw apiError_(400, 'text too long (max ' + CFG.TTS_MAX_CHARS + ' chars)');
-  const model = CFG.ELEVEN_MODELS.some(m => m.id === b.model) ? b.model : CFG.ELEVEN_MODELS[0].id;
-  let voice = /^[A-Za-z0-9]{8,40}$/.test(String(b.voice || '')) ? String(b.voice) : '';
-  if (!voice) voice = ttsVoices_(false).defaultVoice;
-  if (!voice) throw apiError_(502, 'no ElevenLabs voice available');
+  const gemini = /^gemini-/.test(String(b.model || ''));
+  let model, voice;
+  if (gemini) {
+    if (!prop_('GEMINI_API_KEY')) throw apiError_(503, 'GEMINI_API_KEY not set');
+    model = CFG.GEMINI_TTS_MODELS.some(m => m.id === b.model) ? b.model : CFG.GEMINI_TTS_MODELS[0].id;
+    voice = CFG.GEMINI_TTS_VOICES.some(v => v[0] === b.voice) ? b.voice : CFG.GEMINI_TTS_DEFAULT_VOICE;
+  } else {
+    elevenKey_();
+    model = CFG.ELEVEN_MODELS.some(m => m.id === b.model) ? b.model : CFG.ELEVEN_MODELS[0].id;
+    voice = /^[A-Za-z0-9]{8,40}$/.test(String(b.voice || '')) ? String(b.voice) : '';
+    if (!voice) voice = ttsVoices_(false).defaultVoice;
+    if (!voice) throw apiError_(502, 'no ElevenLabs voice available');
+  }
 
   const cache = typeof CacheService !== 'undefined' ? CacheService.getScriptCache() : null;
   const ck = 'tts:' + Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, model + '|' + voice + '|' + text)
     .map(x => ((x + 256) % 256).toString(16).padStart(2, '0')).join('');
+  const mimeOf = model => (/^gemini-/.test(model) ? 'audio/wav' : 'audio/mpeg');
   if (cache) {
     const hit = cache.get(ck);
-    if (hit) return { model, voice, mime: 'audio/mpeg', audio: hit, cached: true };
+    if (hit) return { model, voice, mime: mimeOf(model), audio: hit, cached: true };
   }
+  const out = gemini ? geminiTts_(text, model, voice) : elevenTts_(text, model, voice);
+  if (cache && out.audio.length < 95000) { try { cache.put(ck, out.audio, 6 * 3600); } catch (err) { /* too big for cache */ } }
+  return { model, voice, mime: mimeOf(model), audio: out.audio, cached: false, via: out.via, retry: out.retry };
+}
+
+/** Gemini TTS through the Interactions API (docs 2026-11-30); falls back to generateContent with
+ *  responseModalities AUDIO. Raw PCM (audio/l16) is wrapped into a WAV so browsers can play it. */
+function geminiTts_(text, model, voice) {
+  const key = prop_('GEMINI_API_KEY');
+  const headers = { 'x-goog-api-key': key };
+  const full = {
+    model,
+    input: [{ type: 'user_input', content: [{ type: 'text', text,
+      annotations: [{ type: 'speech_metadata', style: CFG.GEMINI_TTS_STYLE }] }] }],
+    response_format: { type: 'audio', mime_type: 'audio/wav' },   // sample_rate → 400 (probed 2026-11-30); output is 24 kHz 16-bit WAV
+    generation_config: { speech_config: [{ voice }] },
+  };
+  let via = 'interactions';
+  let retry = '';
+  let r = postJson_(CFG.GEMINI_INTERACTIONS_URL, headers, full);
+  if (r.code === 400) {   // unknown optional field → retry with the bare documented shape
+    via = 'interactions-min'; retry = String((r.body.error && r.body.error.message) || r.text).slice(0, 300);
+    r = postJson_(CFG.GEMINI_INTERACTIONS_URL, headers, {
+      model, input: [{ type: 'user_input', content: [{ type: 'text', text }] }],
+      response_format: { type: 'audio' }, generation_config: { speech_config: [{ voice }] },
+    });
+  }
+  if (r.code === 400 || r.code === 404) {
+    via = 'generateContent';
+    r = postJson_(CFG.GEMINI_URL + model + ':generateContent', headers, {
+      contents: [{ parts: [{ text }] }],
+      generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
+    });
+  }
+  if (r.code !== 200) {
+    const msg = String((r.body.error && r.body.error.message) || r.text || '').slice(0, 300);
+    if (r.code === 429) throw apiError_(429, 'Gemini TTS 已達免費額度上限，稍後再試：' + msg);
+    if (r.code === 401 || r.code === 403) throw apiError_(502, 'Gemini 金鑰無效或沒有權限：' + msg);
+    throw apiError_(502, 'Gemini TTS ' + r.code + '：' + msg);
+  }
+  const found = findAudio_(r.body);
+  if (!found) throw apiError_(502, 'Gemini TTS 沒有回傳音訊：' + String(r.text).slice(0, 200));
+  let audio = found.data;
+  if (!/^UklGR/.test(audio)) {   // not already a RIFF/WAV → raw 16-bit PCM
+    const m = /rate=(\d+)/i.exec(found.mime || '');
+    audio = pcmToWav_(audio, m ? +m[1] : 24000);
+  }
+  return { audio, via, retry };
+}
+
+/** Depth-first search for the first base64 audio payload in a Gemini response. */
+function findAudio_(o) {
+  if (!o || typeof o !== 'object') return null;
+  const inl = o.inlineData || o.inline_data;
+  if (inl && inl.data) return { data: inl.data, mime: inl.mimeType || inl.mime_type || '' };
+  if (typeof o.data === 'string' && o.data.length > 100 && (o.type === 'audio' || /audio/i.test(o.mime_type || o.mimeType || '')))
+    return { data: o.data, mime: o.mime_type || o.mimeType || '' };
+  const kids = Array.isArray(o) ? o : Object.keys(o).map(k => o[k]);
+  for (let i = 0; i < kids.length; i++) {
+    const hit = findAudio_(kids[i]);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+function pcmToWav_(b64, rate) {
+  const pcm = Utilities.base64Decode(b64);
+  const n = pcm.length;
+  const h = [];
+  const str = s => { for (let i = 0; i < s.length; i++) h.push(s.charCodeAt(i)); };
+  const u32 = v => h.push(v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255);
+  const u16 = v => h.push(v & 255, (v >> 8) & 255);
+  str('RIFF'); u32(36 + n); str('WAVEfmt '); u32(16); u16(1); u16(1); u32(rate); u32(rate * 2); u16(2); u16(16);
+  str('data'); u32(n);
+  return Utilities.base64Encode(h.map(x => (x > 127 ? x - 256 : x)).concat(Array.from(pcm)));
+}
+
+function elevenTts_(text, model, voice) {
+  const key = elevenKey_();
   const q = '?output_format=' + CFG.ELEVEN_FORMAT;
   const send = (path, payload) => UrlFetchApp.fetch(CFG.ELEVEN_URL + path + q, {
     method: 'post', contentType: 'application/json', headers: { 'xi-api-key': key, accept: 'audio/mpeg' },
@@ -893,9 +1015,7 @@ function tts_(b) {
     res = send('v1/text-to-dialogue', { inputs: [{ text, voice_id: voice }], model_id: model, language_code: 'en' });
   }
   if (res.getResponseCode() !== 200) throw elevenError_(res.getResponseCode(), res.getContentText());
-  const audio = Utilities.base64Encode(res.getBlob().getBytes());
-  if (cache && audio.length < 95000) { try { cache.put(ck, audio, 6 * 3600); } catch (err) { /* too big for cache */ } }
-  return { model, voice, mime: 'audio/mpeg', audio, cached: false, via };
+  return { audio: Utilities.base64Encode(res.getBlob().getBytes()), via };
 }
 
 function postJson_(url, headers, payload) {
@@ -1264,4 +1384,26 @@ function int_(v, dflt) {
 
 function prop_(k) {
   return PropertiesService.getScriptProperties().getProperty(k);
+}
+
+/** Diagnostics: POST geminiTtsProbe {variants: [{...partial Interactions body}]} → status + error per variant.
+ *  Each variant is merged over a minimal valid body (model, input text "test", voice Kore). */
+function geminiTtsProbe_(b) {
+  const key = prop_('GEMINI_API_KEY');
+  if (!key) throw apiError_(503, 'GEMINI_API_KEY not set');
+  const base = () => ({
+    model: CFG.GEMINI_TTS_MODELS[0].id,
+    input: [{ type: 'user_input', content: [{ type: 'text', text: 'test' }] }],
+    response_format: { type: 'audio' },
+    generation_config: { speech_config: [{ voice: 'Kore' }] },
+  });
+  return {
+    results: (Array.isArray(b.variants) ? b.variants : []).slice(0, 8).map(v => {
+      const body = Object.assign(base(), v || {});
+      const r = postJson_(CFG.GEMINI_INTERACTIONS_URL, { 'x-goog-api-key': key }, body);
+      const audio = r.code === 200 ? findAudio_(r.body) : null;
+      return { code: r.code, error: r.code === 200 ? '' : String(r.text).slice(0, 600),
+        mime: audio ? audio.mime : '', bytes: audio ? Math.round(audio.data.length * 3 / 4) : 0 };
+    }),
+  };
 }
