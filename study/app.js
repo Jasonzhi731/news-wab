@@ -1537,6 +1537,12 @@
   }
 
   if (!settings.token) showGate();
+  else if (!DEMO) {
+    // 每次打開都確認一次存著的 token 還有效（使用者在 Apps Script 換了 API_TOKEN 時，立刻跳出輸入畫面）
+    apiPost({ action: 'auth' }).catch(e => {
+      if (e.code === 401) showGate('Token 已更換或失效，請輸入新的 token。還沒同步的作答會保留。');
+    });
+  }
   updateSyncUI();
   fillSrcSelect();
   loadReports().then(() => { if (settings.src !== 'all') selectSource(settings.src); });
