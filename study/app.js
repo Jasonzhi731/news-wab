@@ -24,7 +24,7 @@
 
   const DEFAULTS = {
     apiUrl: CFG.apiUrl || '', token: '', newLimit: 20, autoSpeak: false,
-    ttsEngine: 'eleven', ttsModel: '', ttsVoice: '', geminiVoice: '',
+    ttsEngine: 'eleven', ttsModel: 'eleven_v4_turbo', ttsVoice: '', geminiVoice: '',
     cat: 'all', src: 'all', aiModel: CFG.aiModel || '', chatModel: CFG.chatModel || '',
     issueUnlearnedOnly: false, issueBatch: 0,
   };
@@ -41,6 +41,12 @@
     settings.aiModel = DEFAULTS.aiModel;
     settings.chatModel = DEFAULTS.chatModel;
     settings.defaultsRev = 2;
+    saveSettings();
+  }
+  // 2026-11-30 使用者指定：ElevenLabs 預設改 Eleven v4 Turbo（價格是 v4 的一半）
+  if (settings.defaultsRev < 3) {
+    settings.ttsModel = DEFAULTS.ttsModel;
+    settings.defaultsRev = 3;
     saveSettings();
   }
 
@@ -213,7 +219,7 @@
   async function ttsBlob(text) {
     const gem = settings.ttsEngine === 'gemini';
     const gi = (ttsInfo && ttsInfo.gemini) || {};
-    const model = gem ? (gi.defaultModel || GEMINI_TTS) : (settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4');
+    const model = gem ? (gi.defaultModel || GEMINI_TTS) : (settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4_turbo');
     const voiceId = gem ? (settings.geminiVoice || gi.defaultVoice || 'Kore') : (settings.ttsVoice || (ttsInfo && ttsInfo.defaultVoice) || '');
     let cache = null;
     try { cache = await caches.open(TTS_CACHE); } catch (e) { /* no Cache Storage */ }
@@ -227,7 +233,7 @@
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     const blob = new Blob([bytes], { type: r.mime || 'audio/mpeg' });
     if (!gem && !voiceId && r.voice) {   // 還沒開過設定頁：記住後端選的預設聲音，下次才查得到快取
-      ttsInfo = Object.assign({ voices: [] }, ttsInfo, { defaultModel: ttsInfo && ttsInfo.defaultModel || 'eleven_v4', defaultVoice: r.voice });
+      ttsInfo = Object.assign({ voices: [] }, ttsInfo, { defaultModel: ttsInfo && ttsInfo.defaultModel || 'eleven_v4_turbo', defaultVoice: r.voice });
       store.set('ttsInfo', ttsInfo);
     }
     if (cache) cache.put(ttsKey(r.model, r.voice, text), new Response(blob, { headers: { 'Content-Type': blob.type } })).catch(() => {});
@@ -1483,7 +1489,7 @@
     if (aiModelList) { fillAiModels(); fillChatModels(); }
     loadAiModels();
     $('#set-tts').value = ['device', 'gemini'].includes(settings.ttsEngine) ? settings.ttsEngine : 'eleven';
-    $('#set-tts-model').value = settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4';
+    $('#set-tts-model').value = settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4_turbo';
     showTtsRows();
     if (ttsInfo) fillTtsVoices();
     if (settings.ttsEngine !== 'device') loadTtsVoices();
