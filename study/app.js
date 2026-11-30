@@ -24,7 +24,7 @@
 
   const DEFAULTS = {
     apiUrl: CFG.apiUrl || '', token: '', newLimit: 20, autoSpeak: false,
-    cat: 'all', src: 'all', aiModel: CFG.aiModel || '',
+    cat: 'all', src: 'all', aiModel: CFG.aiModel || '', chatModel: CFG.chatModel || '',
     issueUnlearnedOnly: false, issueBatch: 0,
   };
   let settings = Object.assign({}, DEFAULTS, store.get('settings', {}));
@@ -82,6 +82,10 @@
   function demoPost(body) {
     const wait = ms => new Promise(r => setTimeout(r, ms));
     if (body.action === 'review') return wait(300).then(() => ({ ok: true, applied: body.reviews.length, skipped: 0 }));
+    if (body.action === 'chat') {
+      const q = body.messages[body.messages.length - 1].content;
+      return wait(700).then(() => ({ ok: true, model: 'demo', reply: `示範模式：設定 token 後，AI 會回答「${q}」。\n- 可以問**搭配詞**、同義詞差異\n- 也可以要例句` }));
+    }
     if (body.action === 'aiExamples') {
       return wait(800).then(() => ({
         ok: true, cached: false, model: 'demo',
@@ -156,6 +160,7 @@
       || vs.find(v => /en[-_]US/i.test(v.lang)) || vs[0] || null;
   }
   if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  const CHAT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>';
   const SPEAK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
 
   function say(text) {
@@ -735,6 +740,7 @@
             ${srcHtml(w.source)}
           </div>` : ''}
           <div class="ai" id="ai-box">${aiHtml(w)}</div>
+          <button class="chat-open" type="button" data-chat="1">${CHAT_SVG}<span>問 AI：更深入了解這個字</span>${chatCount(w) ? `<small>${chatCount(w)} 則對話</small>` : ''}</button>
         </div>
       </div>`;
     renderActions();
@@ -873,6 +879,7 @@
     if (st) { if (session) toggleStar(session.cards[session.idx].w, st); return; }
     const fl = e.target.closest('[data-flip]');
     if (fl) { flip(); return; }
+    if (e.target.closest('[data-chat]')) { if (session) openChat(session.cards[session.idx].w); return; }
     const gw = e.target.closest('.gw');
     if (gw && session && session.flipped) {
       e.stopPropagation();
@@ -907,6 +914,7 @@
   $('#done-home').addEventListener('click', () => { location.hash = '#home'; });
 
   document.addEventListener('keydown', e => {
+    if (!$('#chat').hidden) { if (e.key === 'Escape') closeChat(); return; }   // 對話開著時，練習快捷鍵全部暫停
     if (!session || $('#view-study').hidden || e.target.matches('input, textarea, select')) return;
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
     else if (e.key === '1') grade(0);
@@ -973,7 +981,8 @@
 
   /* ------------------------- AI 模型清單（設定頁） ------------------------- */
   let aiModelList = store.get('aiModels', null);   // 上次拿到的清單：離線時也能顯示模型名稱
-  const aiBlocked = store.get('aiBlocked', {});     // 實際呼叫回 404 的模型（金鑰看得到但不能用）
+  const aiBlocked = store.get('aiBlocked', {});
+  let aiDefault = store.get('aiDefault', '');      // 後端預設模型（對話窗「後端預設」顯示用）     // 實際呼叫回 404 的模型（金鑰看得到但不能用）
 
   async function loadAiModels() {
     const sel = $('#set-ai-model');
@@ -981,11 +990,14 @@
       const r = await apiGet({ action: 'aiModels' });
       aiModelList = r.models || [];
       store.set('aiModels', aiModelList);
+      aiDefault = r.default || aiDefault;
+      store.set('aiDefault', aiDefault);
       fillAiModels(r.default);
     } catch (e) {
       if (aiModelList) fillAiModels('');
       else sel.innerHTML = '<option value="">（讀不到模型清單：後端還沒更新，或目前離線）</option>';
     }
+    fillChatModels();
   }
 
   function fillAiModels(backendDefault) {
@@ -1016,6 +1028,163 @@
     $('#set-ai-custom').hidden = e.target.value !== '__custom';
     if (e.target.value === '__custom') $('#set-ai-custom').focus();
     showModelNote();
+  });
+
+  /* ------------------------- 問 AI（單字對話窗） ------------------------- */
+  // 對話只存在這台裝置（localStorage nv-chat）；後端 action=chat 只負責把問題轉給模型，不寫入 Sheets
+  const chatLogs = store.get('chat', {});   // { [wordId]: { t, m: [{ role, content, model }] } }
+  const CHAT_KEEP = 40;                     // 最多保留最近 40 個字的對話
+  const CHAT_SUGGEST = ['這個字怎麼記比較好？', '常見的搭配詞有哪些？', '跟意思相近的字差在哪？', '在半導體新聞裡通常怎麼用？', '再給我兩個例句'];
+  let chatWord = null;
+  let chatBusy = false;
+  const chatCount = w => ((chatLogs[w.id] && chatLogs[w.id].m) || []).filter(m => m.role === 'user').length;
+  const isSlow = id => /mistral/.test(id || '');
+  const chatModelId = () => settings.chatModel || aiDefault;
+
+  function saveChats() {
+    const ids = Object.keys(chatLogs).sort((a, b) => (chatLogs[b].t || 0) - (chatLogs[a].t || 0));
+    ids.slice(CHAT_KEEP).forEach(id => { delete chatLogs[id]; });
+    store.set('chat', chatLogs);
+  }
+
+  // 模型回覆是純文字＋少量 **粗體**、`code`、「- 」條列：先跳脫再轉，避免任何 HTML 被執行
+  function mdLite(text) {
+    const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+    const out = [];
+    let list = null;
+    String(text || '').replace(/\r/g, '').split('\n').forEach(line => {
+      const m = /^\s*(?:[-*•]|\d+[.)])\s+(.*)$/.exec(line);
+      if (m) { (list = list || []).push(`<li>${inline(m[1])}</li>`); return; }
+      if (list) { out.push(`<ul>${list.join('')}</ul>`); list = null; }
+      if (line.trim()) out.push(`<p>${inline(line.replace(/^#+\s*/, ''))}</p>`);
+    });
+    if (list) out.push(`<ul>${list.join('')}</ul>`);
+    return out.join('');
+  }
+
+  function chatModelLabel(m) {
+    return m.label + (m.provider === 'nvidia' ? '（NVIDIA）' : m.provider === 'claude' ? '（Claude）' : '');
+  }
+
+  function fillChatModels() {
+    const list = aiModelList || [];
+    const opts = `<option value="">後端預設${aiDefault ? `（${esc(modelName(aiDefault))}）` : ''}</option>` +
+      list.map(m => `<option value="${esc(m.id)}">${esc(chatModelLabel(m))}</option>`).join('') +
+      (settings.chatModel && !list.some(m => m.id === settings.chatModel)
+        ? `<option value="${esc(settings.chatModel)}">${esc(settings.chatModel)}</option>` : '');
+    ['#set-chat-model', '#chat-model'].forEach(s => { const el = $(s); el.innerHTML = opts; el.value = settings.chatModel || ''; });
+    updateChatNote();
+  }
+
+  function updateChatNote() {
+    $('#chat-note').textContent = isSlow(chatModelId()) ? 'Mistral 會先思考，每次回答約 1–2 分鐘' : '對話只存在這台裝置';
+  }
+
+  function renderChat() {
+    const w = chatWord;
+    if (!w) return;
+    const msgs = (chatLogs[w.id] && chatLogs[w.id].m) || [];
+    const log = $('#chat-log');
+    log.innerHTML = (msgs.length ? '' : `<div class="chat-empty">想多了解 <b lang="en">${esc(w.word)}</b>（${esc(meaningOf(w) || '')}）的什麼？可以直接打字，或點下面的問題。</div>`) +
+      msgs.map(m => m.role === 'user'
+        ? `<div class="bubble me">${esc(m.content)}</div>`
+        : `<div class="bubble ai">${mdLite(m.content)}${m.model ? `<span class="by">${esc(modelName(m.model))}</span>` : ''}</div>`).join('') +
+      (chatBusy ? `<div class="bubble ai typing">思考中…${isSlow(chatModelId()) ? '（Mistral 約 1–2 分鐘）' : ''}</div>` : '');
+    $('#chat-suggest').innerHTML = chatBusy ? '' : CHAT_SUGGEST
+      .filter(q => !msgs.some(m => m.role === 'user' && m.content === q))
+      .slice(0, msgs.length ? 3 : 5)
+      .map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('');
+    $('#chat-send').disabled = chatBusy;
+    $('#chat-clear').hidden = !msgs.length || chatBusy;
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function openChat(w) {
+    closeLookup();
+    chatWord = w;
+    $('#chat-title').textContent = w.word;
+    if (!aiModelList) loadAiModels(); else fillChatModels();
+    $('#chat-backdrop').hidden = false;
+    $('#chat').hidden = false;
+    document.body.classList.add('chat-on');
+    renderChat();
+    if (!matchMedia('(pointer: coarse)').matches) $('#chat-input').focus();   // 手機不自動跳鍵盤
+  }
+
+  function closeChat() {
+    $('#chat').hidden = true;
+    $('#chat-backdrop').hidden = true;
+    document.body.classList.remove('chat-on');
+    // 卡片上的「n 則對話」數字跟著更新
+    const btn = $('#card [data-chat] small'), n = chatWord ? chatCount(chatWord) : 0;
+    const host = $('#card [data-chat]');
+    if (host) { if (btn) btn.remove(); if (n) host.insertAdjacentHTML('beforeend', `<small>${n} 則對話</small>`); }
+    chatWord = null;
+  }
+
+  async function sendChat(text) {
+    const w = chatWord;
+    text = String(text || '').trim();
+    if (!w || !text || chatBusy) return;
+    const entry = chatLogs[w.id] || (chatLogs[w.id] = { t: 0, m: [] });
+    entry.m.push({ role: 'user', content: text });
+    entry.t = Date.now();
+    chatBusy = true;
+    $('#chat-input').value = '';
+    autoGrow();
+    renderChat();
+    const body = {
+      action: 'chat',
+      word: { word: w.word, meaning_zh: meaningOf(w) || '', context_en: w.context_en || '' },
+      messages: entry.m.slice(-20).map(m => ({ role: m.role, content: m.content })),
+    };
+    if (settings.chatModel) body.model = settings.chatModel;
+    try {
+      const r = await apiPost(body);
+      entry.m.push({ role: 'assistant', content: r.reply, model: r.model });
+      if (!DEMO) saveChats();
+    } catch (err) {
+      entry.m.pop();                                   // 問題退回輸入框，方便重送或換模型
+      if (!entry.m.length) delete chatLogs[w.id];
+      if (chatWord === w) { $('#chat-input').value = text; autoGrow(); }
+      if (err.code === 404 && body.model) { aiBlocked[body.model] = Date.now(); store.set('aiBlocked', aiBlocked); }
+      toast(err.code === 401 ? '需要先到「設定」輸入 token 才能問 AI'
+        : err.code === -1 ? '目前離線，連上網路再試'
+        : err.code === 501 ? 'AI 尚未設定：Apps Script 的「指令碼屬性」還沒有這個模型的金鑰'
+        : '回答失敗：' + err.message, 4200);
+    } finally {
+      chatBusy = false;
+      if (chatWord === w) renderChat();
+    }
+  }
+
+  function autoGrow() {
+    const t = $('#chat-input');
+    t.style.height = 'auto';
+    t.style.height = Math.min(t.scrollHeight, 120) + 'px';
+  }
+
+  $('#chat-form').addEventListener('submit', e => { e.preventDefault(); sendChat($('#chat-input').value); });
+  $('#chat-input').addEventListener('input', autoGrow);
+  $('#chat-input').addEventListener('keydown', e => {
+    // Enter 送出、Shift+Enter 換行；中文輸入法選字中（isComposing）的 Enter 不算
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); sendChat(e.target.value); }
+  });
+  $('#chat-suggest').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) sendChat(b.dataset.q); });
+  $('#chat-close').addEventListener('click', closeChat);
+  $('#chat-backdrop').addEventListener('click', closeChat);
+  $('#chat-clear').addEventListener('click', () => {
+    if (!chatWord) return;
+    delete chatLogs[chatWord.id];
+    saveChats();
+    renderChat();
+  });
+  $('#chat-model').addEventListener('change', e => {
+    settings.chatModel = e.target.value;
+    saveSettings();
+    $('#set-chat-model').value = settings.chatModel;
+    updateChatNote();
+    renderChat();
   });
 
   /* ------------------- 共用字典（快報網站的 glossary.json） ------------------- */
@@ -1246,7 +1415,7 @@
     $('#set-token').value = settings.token;
     $('#set-new').value = settings.newLimit;
     $('#set-speak').checked = !!settings.autoSpeak;
-    if (aiModelList) fillAiModels('');
+    if (aiModelList) { fillAiModels(''); fillChatModels(); }
     loadAiModels();
     $('#set-msg').textContent = '';
     $('#version-label').textContent = `版本 ${CFG.version || '-'}${DEMO ? '（示範模式）' : ''} · ${pending.length} 筆作答待同步`;
@@ -1260,6 +1429,7 @@
     if (am !== '' || aiModelList) {   // 清單沒載入時不要把選擇清掉
       settings.aiModel = am === '__custom' ? $('#set-ai-custom').value.trim().toLowerCase() : am;
     }
+    if (aiModelList) settings.chatModel = $('#set-chat-model').value;
     saveSettings();
   }
   function setMsg(text, ok) {

@@ -14,6 +14,8 @@
  *   { token, action: "saveWords",   items:   [{ word, meaning_zh, context_en, category, source, saved, ts }] }
  *        -> star / unstar from the news site; adds unknown words, last write (by ts) wins
  *   { token, action: "auth" }       -> { ok: true } when the token is valid
+ *   { token, action: "chat", model, word: { word, meaning_zh, context_en }, messages: [{ role, content }] }
+ *        -> { model, reply }  — ask-the-AI chat about one word; a pure relay, nothing is written to the sheet
  *
  * Script Properties:
  *   API_TOKEN            required for every POST (setup() generates one)
@@ -60,19 +62,10 @@ const CFG = {
   // Text models offered in the app, cheapest first. Prices: Gemini API paid tier, USD per 1M tokens
   // (input / output incl. thinking), from ai.google.dev/gemini-api/docs/pricing on 2026-11-27.
   // free = usable on the free tier. Gemini 4 Argon/Carbon go to $4 / $20 on 2026-12-01 (listed at that price).
+  // Trimmed to two models at the user's request (2026-11-30): applies to example sentences and the chat.
   AI_CATALOG: [
-    { id: 'gemini-2.5-flash-lite',  label: 'Gemini 2.5 Flash-Lite',   in: 0.10, out: 0.40,  free: true,
-      note: 'Google 說 2.5 系列只開放給以前用過的帳號' },
     { id: 'gemini-3.1-flash-lite',  label: 'Gemini 3.1 Flash-Lite',   in: 0.25, out: 1.50,  free: true },
-    { id: 'gemini-3.5-flash-lite',  label: 'Gemini 3.5 Flash-Lite',   in: 0.30, out: 2.50,  free: true },
-    { id: 'gemini-3-flash-preview', label: 'Gemini 3 Flash Preview',  in: 0.50, out: 3.00,  free: true },
-    { id: 'gemini-3.6-flash',       label: 'Gemini 3.6 Flash',        in: 0.75, out: 3.75,  free: true, note: '2027-01-01 起 $1.50 / $7.50' },
     { id: 'gemini-3.8-flash',       label: 'Gemini 3.8 Flash',        in: 0.75, out: 3.75,  free: true, note: '2027-01-01 起 $1.50 / $7.50' },
-    { id: 'gemini-4-hydrogen',      label: 'Gemini 4 Hydrogen',       in: 1.50, out: 7.50,  free: true },
-    { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro Preview',  in: 2.00, out: 12.00, free: false },
-    { id: 'gemini-4-neon',          label: 'Gemini 4 Neon',           in: 3.00, out: 15.00, free: false },
-    { id: 'gemini-4-argon',         label: 'Gemini 4 Argon',          in: 4.00, out: 20.00, free: false, note: '11/30 前 $2 / $10' },
-    { id: 'gemini-4-carbon',        label: 'Gemini 4 Carbon',         in: 4.00, out: 20.00, free: false, note: '11/30 前 $2 / $10' },
   ],
   ANTHROPIC_VERSION: '2026-10-21',
   // NVIDIA API catalog (build.nvidia.com): OpenAI-style chat completions, one nvapi- key for every model.
@@ -119,6 +112,7 @@ function doPost(e) {
       case 'upsertWords': return withLock_(() => upsertWords_(body.words || []));
       case 'aiExamples':  return aiExamples_(String(body.id || ''), !!body.force, body.model);
       case 'nvidiaProbe': return nvidiaProbe_(body);
+      case 'chat':        return chat_(body);   // stateless relay: nothing is stored
       case 'saveWords':   return withLock_(() => saveWords_(body.items || []));
       default: throw apiError_(400, 'unknown action: ' + body.action);
     }
@@ -778,6 +772,105 @@ function callNvidia_(w, pick) {
       'content starts ' + JSON.stringify(text.slice(0, 80)));
   }
   return { model: model, examples: parseExamples_(text) };
+}
+
+/* ---- Ask-the-AI chat (stateless: the conversation lives only in the app) ---- */
+const CHAT_SYSTEM_ =
+  'You are a friendly English tutor for a Taiwanese semiconductor-industry analyst who is learning English vocabulary from industry news. ' +
+  'Answer questions about the word below: nuances of meaning, part of speech, pronunciation tips, collocations, synonyms and how they differ, ' +
+  'word origin and memory tricks, and how it is used in semiconductor, tech or finance news. ' +
+  'Reply in Traditional Chinese (Taiwan usage, e.g. 微影 not 光刻, 晶片 not 芯片) and keep English words and example sentences in English. ' +
+  'Be concise: about 80-200 Chinese characters unless the learner asks for more. ' +
+  'Formatting: plain text with short lines; you may use **bold** and "- " bullet lines; no tables, no headings.';
+
+function chat_(b) {
+  const model = cleanModel_(b.model) || defaultModel_();
+  const w = b.word || {};
+  const msgs = (Array.isArray(b.messages) ? b.messages : []).slice(-20)
+    .map(m => ({ role: m && m.role === 'assistant' ? 'assistant' : 'user', content: String((m && m.content) || '').slice(0, 4000).trim() }))
+    .filter(m => m.content);
+  if (!msgs.length || msgs[msgs.length - 1].role !== 'user') throw apiError_(400, 'messages must end with a user message');
+  const system = CHAT_SYSTEM_ + '\n\nThe word: ' + String(w.word || '').slice(0, 120) +
+    '\nChinese meaning: ' + String(w.meaning_zh || '(none)').slice(0, 300) +
+    '\nSeen in this news sentence: ' + String(w.context_en || '(none)').slice(0, 1200);
+  let reply;
+  if (model.indexOf('/') > 0) reply = chatNvidia_(system, msgs, model);
+  else if (/^claude-/.test(model)) reply = chatClaude_(system, msgs, model);
+  else reply = chatGemini_(system, msgs, model);
+  reply = String(reply || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+  if (!reply) throw apiError_(502, 'model returned an empty answer');
+  return { model, reply };
+}
+
+function postJson_(url, headers, payload) {
+  const res = UrlFetchApp.fetch(url, {
+    method: 'post', contentType: 'application/json', headers,
+    payload: JSON.stringify(payload), muteHttpExceptions: true,
+  });
+  let body;
+  try { body = JSON.parse(res.getContentText()); } catch (err) { body = {}; }
+  return { code: res.getResponseCode(), body, text: res.getContentText() };
+}
+
+function chatGemini_(system, msgs, model) {
+  const key = prop_('GEMINI_API_KEY');
+  if (!key) throw apiError_(501, 'AI not configured: set GEMINI_API_KEY in Script Properties');
+  const payload = {
+    systemInstruction: { parts: [{ text: system }] },
+    contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+    generationConfig: { maxOutputTokens: 3000 },
+  };
+  if (!/^gemini-[12]\./.test(model)) payload.generationConfig.thinkingConfig = { thinkingLevel: prop_('GEMINI_THINKING') || 'low' };
+  const url = CFG.GEMINI_URL + encodeURIComponent(model) + ':generateContent';
+  let r = postJson_(url, { 'x-goog-api-key': key }, payload);
+  if (r.code === 400 && payload.generationConfig.thinkingConfig && /thinking/i.test(r.text)) {
+    delete payload.generationConfig.thinkingConfig;
+    r = postJson_(url, { 'x-goog-api-key': key }, payload);
+  }
+  if (r.code !== 200) {
+    const msg = (r.body.error && r.body.error.message) || r.text.slice(0, 300);
+    if (r.code === 429) throw apiError_(429, 'Gemini 免費額度暫時用完，稍後再試（或換一個模型）');
+    if (r.code === 404) throw apiError_(404, '這把金鑰不能使用 ' + model + '，請換一個模型');
+    throw apiError_(502, 'Gemini API ' + r.code + ': ' + msg);
+  }
+  const cand = (r.body.candidates || [])[0] || {};
+  if (cand.finishReason === 'SAFETY') throw apiError_(422, 'model declined to answer');
+  return ((cand.content && cand.content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
+}
+
+function chatNvidia_(system, msgs, model) {
+  const key = prop_('NVIDIA_API_KEY');
+  if (!key) throw apiError_(501, 'AI not configured: set NVIDIA_API_KEY in Script Properties');
+  const payload = { model, messages: [{ role: 'system', content: system }].concat(msgs), max_tokens: 4000, temperature: 0.6, stream: false };
+  if (/nemotron/.test(model)) payload.chat_template_kwargs = { enable_thinking: false };
+  if (/mistral/.test(model)) payload.reasoning_effort = prop_('NVIDIA_REASONING') || 'low';
+  const headers = { Authorization: 'Bearer ' + key, Accept: 'application/json' };
+  let r = postJson_(CFG.NVIDIA_URL, headers, payload);
+  if ((r.code === 400 || r.code === 422) && payload.reasoning_effort) {
+    delete payload.reasoning_effort;
+    r = postJson_(CFG.NVIDIA_URL, headers, payload);
+  }
+  if (r.code !== 200) {
+    if (r.code === 401 || r.code === 403) throw apiError_(502, 'NVIDIA API key 無效或沒有權限：請到 build.nvidia.com 重新產生金鑰');
+    if (r.code === 429) throw apiError_(429, 'NVIDIA 免費端點每分鐘限 40 次，稍後再試');
+    if (r.code === 404) throw apiError_(404, '這把金鑰不能使用 ' + model + '，請換一個模型');
+    throw apiError_(502, 'NVIDIA API ' + r.code + ': ' + r.text.slice(0, 300));
+  }
+  const choice = (r.body.choices || [])[0] || {};
+  if (choice.finish_reason === 'length' && !(choice.message && choice.message.content)) {
+    throw apiError_(502, 'model ran out of tokens while thinking; try again or pick another model');
+  }
+  return (choice.message && choice.message.content) || '';
+}
+
+function chatClaude_(system, msgs, model) {
+  const key = prop_('ANTHROPIC_API_KEY');
+  if (!key) throw apiError_(501, 'AI not configured: set ANTHROPIC_API_KEY in Script Properties');
+  const r = postJson_(CFG.ANTHROPIC_URL, { 'x-api-key': key, 'anthropic-version': CFG.ANTHROPIC_VERSION },
+    { model, max_tokens: 3000, output_config: { effort: prop_('AI_EFFORT') || 'low' }, system, messages: msgs });
+  if (r.code !== 200) throw apiError_(502, 'Claude API ' + r.code + ': ' + ((r.body.error && r.body.error.message) || r.text.slice(0, 300)));
+  if (r.body.stop_reason === 'refusal') throw apiError_(422, 'model declined to answer');
+  return (r.body.content || []).filter(x => x.type === 'text').map(x => x.text).join('');
 }
 
 /** Diagnostics (token-protected): sends small request variants to one NVIDIA model and reports
