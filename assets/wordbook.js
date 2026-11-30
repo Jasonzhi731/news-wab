@@ -85,7 +85,7 @@
     req.then(function (res) {
       if (!res.ok) {
         throw new Error(/unknown action/.test(res.error || '') ? '單字本後端還沒更新到新版'
-          : /token/i.test(res.error || '') ? 'token 不正確，請到單字複習「設定」重新輸入' : (res.error || '同步失敗'));
+          : /token/i.test(res.error || '') ? '密碼不正確，請到單字複習「設定」重新輸入' : (res.error || '同步失敗'));
       }
       if (batch.length) {
         // 送出期間別的分頁可能又加了動作：以 localStorage 的最新佇列扣掉已送出的部分

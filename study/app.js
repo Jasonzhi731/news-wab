@@ -73,7 +73,7 @@
 
   async function apiPost(body) {
     if (DEMO) return demoPost(body);
-    if (!settings.token) throw new ApiError(401, '尚未輸入 token');
+    if (!settings.token) throw new ApiError(401, '尚未輸入密碼');
     let res;
     try {
       res = await fetch(settings.apiUrl, {
@@ -91,7 +91,7 @@
     if (body.action === 'review') return wait(300).then(() => ({ ok: true, applied: body.reviews.length, skipped: 0 }));
     if (body.action === 'chat') {
       const q = body.messages[body.messages.length - 1].content;
-      return wait(700).then(() => ({ ok: true, model: 'demo', reply: `示範模式：設定 token 後，AI 會回答「${q}」。\n- 可以問**搭配詞**、同義詞差異\n- 也可以要例句` }));
+      return wait(700).then(() => ({ ok: true, model: 'demo', reply: `示範模式：設定密碼後，AI 會回答「${q}」。\n- 可以問**搭配詞**、同義詞差異\n- 也可以要例句` }));
     }
     if (body.action === 'aiExamples') {
       return wait(800).then(() => ({
@@ -238,8 +238,8 @@
         store.set('pending', pending);
         again = true;
       }
-      if (e.code === 401 && settings.token) showGate('這台裝置存的 token 已失效（可能已更換），請重新輸入。還沒同步的作答會保留。');
-      syncError = e.code === 401 ? 'Token 錯誤或未設定：作答先存在這台裝置，到「設定」輸入後會自動同步'
+      if (e.code === 401 && settings.token) showGate('這台裝置存的密碼已失效（可能已更換），請重新輸入。還沒同步的作答會保留。');
+      syncError = e.code === 401 ? '密碼錯誤或未設定：作答先存在這台裝置，到「設定」輸入後會自動同步'
         : e.code === -1 ? '目前離線：連上網路後會自動同步'
         : e.message;
     } finally {
@@ -319,7 +319,7 @@
     const banner = $('#home-banner');
     if (!settings.token && !DEMO) {
       banner.hidden = false;
-      banner.innerHTML = '還沒輸入 token：可以先練習，作答會暫存在這台裝置。到 <a href="#settings">設定</a> 輸入後就會同步到 Google Sheet。';
+      banner.innerHTML = '還沒輸入密碼：可以先練習，作答會暫存在這台裝置。到 <a href="#settings">設定</a> 輸入後就會同步到 Google Sheet。';
     } else if (DEMO) {
       banner.hidden = false;
       banner.textContent = '示範模式：讀取真實單字，但作答不會寫回 Sheet。';
@@ -981,7 +981,7 @@
     } catch (err) {
       if (err.code === 404 && body.model) { aiBlocked[body.model] = Date.now(); store.set('aiBlocked', aiBlocked); }
       const msg = err.code === 501 ? `AI 尚未設定：在 Apps Script 的「指令碼屬性」加入 ${/\//.test(body.model || '') ? 'NVIDIA_API_KEY' : 'GEMINI_API_KEY'} 後即可使用。`
-        : err.code === 401 ? '需要先到「設定」輸入 token。'
+        : err.code === 401 ? '需要先到「設定」輸入密碼。'
         : err.code === -1 ? '目前離線，連上網路再試。'
         : '產生失敗：' + err.message;
       $('#ai-box').innerHTML = `<p class="ai-err">${esc(msg)}</p>`;
@@ -1129,7 +1129,7 @@
       if (!entry.m.length) delete chatLogs[w.id];
       if (chatWord === w) { $('#chat-input').value = text; autoGrow(); }
       if (err.code === 404 && body.model) { aiBlocked[body.model] = Date.now(); store.set('aiBlocked', aiBlocked); }
-      toast(err.code === 401 ? '需要先到「設定」輸入 token 才能問 AI'
+      toast(err.code === 401 ? '需要先到「設定」輸入密碼才能問 AI'
         : err.code === -1 ? '目前離線，連上網路再試'
         : err.code === 501 ? 'AI 尚未設定：Apps Script 的「指令碼屬性」還沒有這個模型的金鑰'
         : '回答失敗：' + err.message, 4200);
@@ -1270,7 +1270,7 @@
     const on = Wordbook.toggle({ t: w.word, zh: meaningOf(w), ctx: w.context_en || '', fin: w.category === 'fin' });
     w.saved = on;
     if (btn) { btn.classList.toggle('on', on); btn.textContent = on ? '★ 已收藏' : '☆ 收藏'; }
-    if (!DEMO && !Wordbook.status().configured) toast('收藏已存在這台裝置；到「設定」輸入 token 後會同步到單字本', 3500);
+    if (!DEMO && !Wordbook.status().configured) toast('收藏已存在這台裝置；到「設定」輸入密碼後會同步到單字本', 3500);
   }
   // 雲端合併或另一個分頁（例如快報）改了收藏：單字本頁面跟著更新
   Wordbook.onChange((kind, from) => {
@@ -1441,11 +1441,11 @@
         // An older backend without "auth" still checks the token first, so "unknown action" means the token is valid.
         if (!(e.code === 400 && /unknown action/.test(e.message))) throw e;
       }
-      setMsg(`連線成功：Sheet 共 ${st.total} 字，token 正確，作答可以寫回。`, true);
+      setMsg(`連線成功：Sheet 共 ${st.total} 字，密碼正確，作答可以寫回。`, true);
       syncError = '';
       sync();
     } catch (e) {
-      setMsg(e.code === 401 ? '讀取正常，但 token 不正確（或尚未輸入）。' : '連線失敗：' + e.message, false);
+      setMsg(e.code === 401 ? '讀取正常，但密碼不正確（或尚未輸入）。' : '連線失敗：' + e.message, false);
     }
   });
   $('#clear-cache').addEventListener('click', () => {
@@ -1459,7 +1459,7 @@
   // 每台裝置第一次使用（或 token 失效）時先輸入 token；通過 auth 檢查才存進這台裝置
   function showGate(reason) {
     if (DEMO || !$('#gate').hidden) return;
-    $('#gate-sub').textContent = reason || '第一次在這台裝置使用，請貼上 Apps Script「指令碼屬性」裡的 API_TOKEN。只會存在這台裝置，之後不用再輸入。';
+    $('#gate-sub').textContent = reason || '';   // 第一次使用不顯示說明；只有密碼失效時才提示
     $('#gate-token').value = '';
     $('#gate-msg').textContent = '';
     $('#gate').hidden = false;
@@ -1481,7 +1481,7 @@
     e.preventDefault();
     const token = $('#gate-token').value.trim();
     const msg = $('#gate-msg');
-    if (!token) { msg.textContent = '請先貼上 token'; msg.className = 'small gate-msg err'; return; }
+    if (!token) { msg.textContent = '請先輸入密碼'; msg.className = 'small gate-msg err'; return; }
     const prev = settings.token;
     settings.token = token;
     $('#gate-go').disabled = true;
@@ -1494,7 +1494,7 @@
       if (err.code === -1) offline = true;   // 離線時先收下，連上網路同步時若不對會再跳出來
       else {
         settings.token = prev;
-        msg.textContent = err.code === 401 ? 'Token 不正確，請確認是否完整複製（不要有空白）。' : '驗證失敗：' + err.message;
+        msg.textContent = err.code === 401 ? '密碼不正確，請再輸入一次。' : '驗證失敗：' + err.message;
         msg.className = 'small gate-msg err';
         $('#gate-go').disabled = false;
         return;
@@ -1503,7 +1503,7 @@
     $('#gate-go').disabled = false;
     saveSettings();
     hideGate();
-    toast(offline ? '目前離線，token 先存起來，連上網路後再驗證' : 'Token 正確，開始練習吧！', 2600);
+    toast(offline ? '目前離線，密碼先存起來，連上網路後再驗證' : '密碼正確，開始練習吧！', 2600);
     syncError = '';
     sync();
     Wordbook.sync();   // 收藏用同一把 token，補送之前只存在本機的收藏
@@ -1540,7 +1540,7 @@
   else if (!DEMO) {
     // 每次打開都確認一次存著的 token 還有效（使用者在 Apps Script 換了 API_TOKEN 時，立刻跳出輸入畫面）
     apiPost({ action: 'auth' }).catch(e => {
-      if (e.code === 401) showGate('Token 已更換或失效，請輸入新的 token。還沒同步的作答會保留。');
+      if (e.code === 401) showGate('密碼已更換或失效，請輸入新的密碼。還沒同步的作答會保留。');
     });
   }
   updateSyncUI();

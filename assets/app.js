@@ -68,7 +68,7 @@
     var el = document.getElementById('v-sync-note');
     if (!el) return;
     var s = Wordbook.status();
-    if (!s.configured) { el.innerHTML = '收藏只存在這台裝置・到 <a href="study/#settings">單字 → 設定</a> 輸入 token 就能同步'; return; }
+    if (!s.configured) { el.innerHTML = '收藏只存在這台裝置・到 <a href="study/#settings">單字 → 設定</a> 輸入密碼就能同步'; return; }
     el.textContent = s.err ? '⚠ ' + s.err + (s.pending ? '（' + s.pending + ' 筆待同步）' : '')
       : s.pending ? '同步中…（' + s.pending + ' 筆）'
       : s.ok ? '已同步到單字本，單字複習會優先出這些字' : '連線單字本中…';

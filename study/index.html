@@ -190,9 +190,9 @@
         <label>API 網址（Apps Script 的 /exec）
           <input type="url" id="set-url" required>
         </label>
-        <label>Token（寫入進度用，只存在這台裝置）
+        <label>密碼（只存在這台裝置）
           <div class="row">
-            <input type="password" id="set-token" placeholder="貼上 API_TOKEN">
+            <input type="password" id="set-token" placeholder="輸入密碼">
             <button type="button" class="btn ghost" id="toggle-token">顯示</button>
           </div>
         </label>
@@ -245,10 +245,10 @@
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
     <form class="gate-card" id="gate-form" autocomplete="off">
       <img class="gate-icon" src="../assets/icons/icon.svg" alt="">
-      <h1 id="gate-title">輸入 Token 開始使用</h1>
+      <h1 id="gate-title">輸入密碼</h1>
       <p class="gate-sub" id="gate-sub"></p>
       <div class="row">
-        <input type="password" id="gate-token" placeholder="貼上 API_TOKEN" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="API Token">
+        <input type="password" id="gate-token" placeholder="輸入密碼" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="密碼">
         <button type="button" class="btn ghost" id="gate-show">顯示</button>
       </div>
       <button class="btn primary big" type="submit" id="gate-go">進入</button>

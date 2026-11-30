@@ -1360,6 +1360,7 @@ body.gated { overflow: hidden; }
 .gate-icon { width: 56px; height: 56px; margin: 0 auto; border-radius: 14px; }
 .gate-card h1 { margin: 0; font-size: 21px; font-weight: 800; color: var(--ink); }
 .gate-sub { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.gate-sub:empty { display: none; }
 .gate-card .row { display: flex; gap: 8px; }
 .gate-card input {
   flex: 1;
