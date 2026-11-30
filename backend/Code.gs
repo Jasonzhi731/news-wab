@@ -76,6 +76,15 @@ const CFG = {
     { id: 'mistralai/mistral-large-4-1t-a52b',     label: 'Mistral Large 4',      note: 'NVIDIA 免費試用端點（每分鐘 40 次）；一定會先思考，每個字約 1.5–2 分鐘' },
     { id: 'nvidia/nemotron-3.5-super-vl-120b-a12b', label: 'Nemotron 3.5 Super VL', note: 'NVIDIA 免費試用端點（每分鐘 40 次）；已關閉思考模式以加快速度' },
   ],
+  // ElevenLabs text-to-speech (key: Script Property ELEVENLABS_API_KEY, header xi-api-key).
+  // Billed per character: eleven_v4 1 credit/char, Turbo 0.5 (docs 2026-11-30); the free plan has 10k credits / month.
+  ELEVEN_URL: 'https://api.elevenlabs.io/',
+  ELEVEN_MODELS: [
+    { id: 'eleven_v4',       label: 'Eleven v4' },
+    { id: 'eleven_v4_turbo', label: 'Eleven v4 Turbo' },
+  ],
+  ELEVEN_FORMAT: 'mp3_44100_64',   // ~8 KB per second: a word ≈ 12 KB, an example sentence ≈ 50 KB
+  TTS_MAX_CHARS: 400,
 };
 
 /* ============================== HTTP entry points ============================== */
@@ -113,6 +122,8 @@ function doPost(e) {
       case 'aiExamples':  return aiExamples_(String(body.id || ''), !!body.force, body.model);
       case 'nvidiaProbe': return nvidiaProbe_(body);
       case 'chat':        return chat_(body);   // stateless relay: nothing is stored
+      case 'tts':         return tts_(body);    // ElevenLabs relay: returns base64 mp3, nothing stored in Sheets
+      case 'ttsVoices':   return ttsVoices_(!!body.refresh);
       case 'saveWords':   return withLock_(() => saveWords_(body.items || []));
       default: throw apiError_(400, 'unknown action: ' + body.action);
     }
@@ -801,6 +812,88 @@ function chat_(b) {
   reply = String(reply || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
   if (!reply) throw apiError_(502, 'model returned an empty answer');
   return { model, reply };
+}
+
+/* ============================== ElevenLabs TTS ============================== */
+
+function elevenKey_() {
+  const key = prop_('ELEVENLABS_API_KEY');
+  if (!key) throw apiError_(503, 'ELEVENLABS_API_KEY not set');
+  return key;
+}
+
+/** ElevenLabs error body → a short message; quota / auth problems get their own codes. */
+function elevenError_(code, text) {
+  let d = {};
+  try { d = JSON.parse(text).detail || {}; } catch (err) { /* not JSON */ }
+  if (typeof d === 'string') d = { message: d };
+  const status = String(d.status || d.code || '');
+  const msg = String(d.message || (Array.isArray(d) && d[0] && d[0].msg) || text || '').slice(0, 300);
+  if (/quota|credits?/i.test(status + ' ' + msg)) return apiError_(402, 'ElevenLabs 本月額度用完了：' + msg);
+  if (code === 401 || code === 403) return apiError_(502, 'ElevenLabs 金鑰無效或沒有權限（' + (status || code) + '）：' + msg);
+  if (code === 429) return apiError_(429, 'ElevenLabs 請求太頻繁，稍後再試');
+  return apiError_(502, 'ElevenLabs ' + code + (status ? ' ' + status : '') + '：' + msg);
+}
+
+/** Premade + own voices for the settings menu; default = first American premade voice. Cached 6 h. */
+function ttsVoices_(refresh) {
+  const cache = typeof CacheService !== 'undefined' ? CacheService.getScriptCache() : null;
+  if (cache && !refresh) {
+    const hit = cache.get('ttsVoices');
+    if (hit) return JSON.parse(hit);
+  }
+  const res = UrlFetchApp.fetch(CFG.ELEVEN_URL + 'v2/voices?page_size=100&sort=name&sort_direction=asc', {
+    headers: { 'xi-api-key': elevenKey_() }, muteHttpExceptions: true,
+  });
+  if (res.getResponseCode() !== 200) throw elevenError_(res.getResponseCode(), res.getContentText());
+  const voices = (JSON.parse(res.getContentText()).voices || []).map(v => ({
+    id: v.voice_id, name: v.name, category: v.category || '',
+    accent: String((v.labels || {}).accent || ''), gender: String((v.labels || {}).gender || ''),
+  })).filter(v => v.id && v.name);
+  const us = voices.find(v => v.category === 'premade' && /americ/i.test(v.accent));
+  const out = {
+    models: CFG.ELEVEN_MODELS,
+    defaultModel: CFG.ELEVEN_MODELS[0].id,
+    defaultVoice: prop_('ELEVENLABS_VOICE_ID') || (us || voices[0] || {}).id || '',
+    voices,
+  };
+  if (cache) cache.put('ttsVoices', JSON.stringify(out), 6 * 3600);
+  return out;
+}
+
+/** POST tts {text, model?, voice?} → {model, voice, mime, audio: base64}. Same text+model+voice is
+ *  served from CacheService for 6 h (the app also keeps its own permanent copy), so credits are spent once. */
+function tts_(b) {
+  const key = elevenKey_();
+  const text = String(b.text || '').replace(/\s+/g, ' ').trim();
+  if (!text) throw apiError_(400, 'text required');
+  if (text.length > CFG.TTS_MAX_CHARS) throw apiError_(400, 'text too long (max ' + CFG.TTS_MAX_CHARS + ' chars)');
+  const model = CFG.ELEVEN_MODELS.some(m => m.id === b.model) ? b.model : CFG.ELEVEN_MODELS[0].id;
+  let voice = /^[A-Za-z0-9]{8,40}$/.test(String(b.voice || '')) ? String(b.voice) : '';
+  if (!voice) voice = ttsVoices_(false).defaultVoice;
+  if (!voice) throw apiError_(502, 'no ElevenLabs voice available');
+
+  const cache = typeof CacheService !== 'undefined' ? CacheService.getScriptCache() : null;
+  const ck = 'tts:' + Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, model + '|' + voice + '|' + text)
+    .map(x => ((x + 256) % 256).toString(16).padStart(2, '0')).join('');
+  if (cache) {
+    const hit = cache.get(ck);
+    if (hit) return { model, voice, mime: 'audio/mpeg', audio: hit, cached: true };
+  }
+  const q = '?output_format=' + CFG.ELEVEN_FORMAT;
+  const send = (path, payload) => UrlFetchApp.fetch(CFG.ELEVEN_URL + path + q, {
+    method: 'post', contentType: 'application/json', headers: { 'xi-api-key': key, accept: 'audio/mpeg' },
+    payload: JSON.stringify(payload), muteHttpExceptions: true,
+  });
+  let res = send('v1/text-to-speech/' + voice, { text, model_id: model, language_code: 'en' });
+  // The models page lists v4 under the Text to Dialogue API; fall back to it if plain TTS rejects the model.
+  if ((res.getResponseCode() === 400 || res.getResponseCode() === 422) && /model/i.test(res.getContentText())) {
+    res = send('v1/text-to-dialogue', { inputs: [{ text, voice_id: voice }], model_id: model, language_code: 'en' });
+  }
+  if (res.getResponseCode() !== 200) throw elevenError_(res.getResponseCode(), res.getContentText());
+  const audio = Utilities.base64Encode(res.getBlob().getBytes());
+  if (cache && audio.length < 95000) { try { cache.put(ck, audio, 6 * 3600); } catch (err) { /* too big for cache */ } }
+  return { model, voice, mime: 'audio/mpeg', audio, cached: false };
 }
 
 function postJson_(url, headers, payload) {

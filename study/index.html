@@ -203,6 +203,15 @@
           <input type="checkbox" id="set-speak">
           <span>翻到新卡片時自動唸出單字</span>
         </label>
+        <label>發音
+          <select id="set-tts"><option value="eleven">ElevenLabs</option><option value="device">裝置內建語音</option></select>
+        </label>
+        <label class="tts-row">ElevenLabs 模型
+          <select id="set-tts-model"><option value="eleven_v4">Eleven v4</option><option value="eleven_v4_turbo">Eleven v4 Turbo</option></select>
+        </label>
+        <label class="tts-row">ElevenLabs 聲音
+          <select id="set-tts-voice"><option value="">載入聲音清單中…</option></select>
+        </label>
         <label>AI 例句模型
           <select id="set-ai-model"><option value="">載入模型清單中…</option></select>
         </label>

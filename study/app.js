@@ -24,6 +24,7 @@
 
   const DEFAULTS = {
     apiUrl: CFG.apiUrl || '', token: '', newLimit: 20, autoSpeak: false,
+    ttsEngine: 'eleven', ttsModel: '', ttsVoice: '',
     cat: 'all', src: 'all', aiModel: CFG.aiModel || '', chatModel: CFG.chatModel || '',
     issueUnlearnedOnly: false, issueBatch: 0,
   };
@@ -170,7 +171,7 @@
   const CHAT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>';
   const SPEAK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
 
-  function say(text) {
+  function sayDevice(text) {
     if (!('speechSynthesis' in window) || !text) return;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -178,6 +179,85 @@
     u.rate = 0.95;
     if (voice) u.voice = voice;
     speechSynthesis.speak(u);
+  }
+
+  /* ElevenLabs：後端 action=tts 轉送，mp3 永久存在這台裝置的 Cache Storage（nv-tts-v1），同一句只花一次額度。
+     失敗（沒金鑰、額度用完、離線）就改用裝置語音。 */
+  const TTS_CACHE = 'nv-tts-v1';
+  const ttsAudio = typeof Audio !== 'undefined' ? new Audio() : null;
+  let ttsInfo = store.get('ttsInfo', null);   // { models, defaultModel, defaultVoice, voices }
+  let ttsSeq = 0;
+  let ttsUrl = '';
+  let ttsDown = false;                        // 這次開啟期間後端不能用（沒金鑰／額度用完）→ 一律用裝置語音
+  // iOS 只允許在點擊當下開始播放：第一次點擊時先用同一個 <audio> 播一段無聲，之後非同步拿到的音檔才播得出來
+  const SILENT_WAV = (() => {
+    const b = new Uint8Array(46); const v = new DataView(b.buffer);
+    const s = (o, t) => { for (let i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
+    s(0, 'RIFF'); v.setUint32(4, 38, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true);
+    v.setUint16(34, 8, true); s(36, 'data'); v.setUint32(40, 2, true); b[44] = 128; b[45] = 128;
+    return 'data:audio/wav;base64,' + btoa(String.fromCharCode.apply(null, b));
+  })();
+  let audioUnlocked = false;
+  function unlockAudio() {
+    if (audioUnlocked || !ttsAudio) return;
+    audioUnlocked = true;
+    try { ttsAudio.src = SILENT_WAV; const p = ttsAudio.play(); if (p) p.catch(() => {}); } catch (e) { /* ignore */ }
+  }
+  document.addEventListener('pointerdown', unlockAudio, { capture: true, once: true });
+  document.addEventListener('keydown', unlockAudio, { capture: true, once: true });
+
+  const ttsKey = (model, voiceId, text) =>
+    `https://tts.invalid/${encodeURIComponent(model)}/${encodeURIComponent(voiceId)}?t=${encodeURIComponent(text)}`;
+  async function ttsBlob(text) {
+    const model = settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4';
+    const voiceId = settings.ttsVoice || (ttsInfo && ttsInfo.defaultVoice) || '';
+    let cache = null;
+    try { cache = await caches.open(TTS_CACHE); } catch (e) { /* no Cache Storage */ }
+    if (cache && voiceId) {
+      const hit = await cache.match(ttsKey(model, voiceId, text));
+      if (hit) return hit.blob();
+    }
+    const r = await apiPost({ action: 'tts', text, model, voice: voiceId });
+    const bin = atob(r.audio);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const blob = new Blob([bytes], { type: r.mime || 'audio/mpeg' });
+    if (!voiceId && r.voice) {   // 還沒開過設定頁：記住後端選的預設聲音，下次才查得到快取
+      ttsInfo = Object.assign({ voices: [] }, ttsInfo, { defaultModel: ttsInfo && ttsInfo.defaultModel || 'eleven_v4', defaultVoice: r.voice });
+      store.set('ttsInfo', ttsInfo);
+    }
+    if (cache) cache.put(ttsKey(r.model, r.voice, text), new Response(blob, { headers: { 'Content-Type': blob.type } })).catch(() => {});
+    return blob;
+  }
+
+  async function say(text, btn) {
+    text = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!text) return;
+    const seq = ++ttsSeq;
+    if (settings.ttsEngine === 'device' || ttsDown || DEMO || !settings.token || !ttsAudio) { sayDevice(text); return; }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    ttsAudio.pause();
+    if (btn) btn.classList.add('busy');
+    try {
+      const blob = await ttsBlob(text);
+      if (seq !== ttsSeq) return;
+      if (ttsUrl) URL.revokeObjectURL(ttsUrl);
+      ttsUrl = URL.createObjectURL(blob);
+      ttsAudio.src = ttsUrl;
+      await ttsAudio.play();
+    } catch (e) {
+      if (seq !== ttsSeq || (e && e.name === 'AbortError')) return;
+      if (e && (e.code === 503 || e.code === 402)) {
+        ttsDown = true;
+        toast(e.code === 503 ? '後端還沒設定 ElevenLabs 金鑰，先用裝置語音' : 'ElevenLabs 本月額度用完了，先用裝置語音', 3500);
+      } else if (e && e.code && e.code !== -1) {
+        toast('ElevenLabs：' + e.message + '，改用裝置語音', 3500);
+      }
+      sayDevice(text);   // 離線、iOS 擋自動播放（NotAllowedError）等情況都退回裝置語音
+    } finally {
+      if (btn) btn.classList.remove('busy');
+    }
   }
 
   /* ------------------------------- sync -------------------------------- */
@@ -882,7 +962,7 @@
       return;
     }
     const sp = e.target.closest('[data-say]');
-    if (sp) { say(sp.dataset.say); return; }
+    if (sp) { say(sp.dataset.say, sp); return; }
     const st = e.target.closest('[data-star]');
     if (st) { if (session) toggleStar(session.cards[session.idx].w, st); return; }
     const fl = e.target.closest('[data-flip]');
@@ -1244,7 +1324,7 @@
   $('#lookup-pop').addEventListener('click', e => {
     e.stopPropagation();
     const sp = e.target.closest('[data-say]');
-    if (sp) { say(sp.dataset.say); return; }
+    if (sp) { say(sp.dataset.say, sp); return; }
     if (e.target.closest('.lookup-close')) { closeLookup(); return; }
     const st = e.target.closest('[data-lstar]');
     if (st) {
@@ -1342,7 +1422,7 @@
 
   $('#word-list').addEventListener('click', e => {
     const sp = e.target.closest('[data-say]');
-    if (sp) { say(sp.dataset.say); return; }
+    if (sp) { say(sp.dataset.say, sp); return; }
     const st = e.target.closest('[data-star]');
     if (st) {
       const w = wordsData.find(x => x.id === st.closest('li').dataset.id);
@@ -1397,6 +1477,11 @@
     $('#set-speak').checked = !!settings.autoSpeak;
     if (aiModelList) { fillAiModels(); fillChatModels(); }
     loadAiModels();
+    $('#set-tts').value = settings.ttsEngine === 'device' ? 'device' : 'eleven';
+    $('#set-tts-model').value = settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4';
+    showTtsRows();
+    if (ttsInfo) fillTtsVoices();
+    if (settings.ttsEngine !== 'device') loadTtsVoices();
     $('#set-msg').textContent = '';
     $('#version-label').textContent = `版本 ${CFG.version || '-'}${DEMO ? '（示範模式）' : ''} · ${pending.length} 筆作答待同步`;
   }
@@ -1409,8 +1494,48 @@
       settings.aiModel = $('#set-ai-model').value;
       settings.chatModel = $('#set-chat-model').value;
     }
+    settings.ttsEngine = $('#set-tts').value;
+    settings.ttsModel = $('#set-tts-model').value;
+    if (ttsInfo && ttsInfo.voices && ttsInfo.voices.length) settings.ttsVoice = $('#set-tts-voice').value;
+    ttsDown = false;   // 儲存後重新試 ElevenLabs（例如剛在後端補上金鑰）
     saveSettings();
   }
+
+  /* ElevenLabs 聲音清單（設定頁）：後端 action=ttsVoices，快取在 nv-ttsInfo 讓離線也能顯示 */
+  const ACCENT_ZH = { american: '美式', british: '英式', australian: '澳洲', irish: '愛爾蘭', indian: '印度', canadian: '加拿大' };
+  function showTtsRows() {
+    const on = $('#set-tts').value !== 'device';
+    document.querySelectorAll('.tts-row').forEach(el => { el.hidden = !on; });
+  }
+  function fillTtsVoices() {
+    const sel = $('#set-tts-voice');
+    const list = (ttsInfo && ttsInfo.voices) || [];
+    const cur = settings.ttsVoice || (ttsInfo && ttsInfo.defaultVoice) || '';
+    sel.innerHTML = list.map(v => {
+      const acc = ACCENT_ZH[String(v.accent).toLowerCase()] || v.accent;
+      return `<option value="${esc(v.id)}">${esc(v.name)}${acc ? '（' + esc(acc) + '）' : ''}</option>`;
+    }).join('') || '<option value="">（沒有可用的聲音）</option>';
+    if (cur && list.some(v => v.id === cur)) sel.value = cur;
+  }
+  async function loadTtsVoices() {
+    if (DEMO || !settings.token) {
+      if (!ttsInfo) $('#set-tts-voice').innerHTML = `<option value="">（${DEMO ? '示範模式不載入聲音清單' : '輸入密碼後載入'}）</option>`;
+      return;
+    }
+    try {
+      const r = await apiPost({ action: 'ttsVoices' });
+      ttsInfo = { models: r.models, defaultModel: r.defaultModel, defaultVoice: r.defaultVoice, voices: r.voices || [] };
+      store.set('ttsInfo', ttsInfo);
+      fillTtsVoices();
+    } catch (e) {
+      if (ttsInfo) return;
+      $('#set-tts-voice').innerHTML = `<option value="">（${esc(e.code === 503 ? '後端還沒設定 ElevenLabs 金鑰' : '讀不到聲音清單：' + e.message)}）</option>`;
+    }
+  }
+  $('#set-tts').addEventListener('change', () => {
+    showTtsRows();
+    if ($('#set-tts').value !== 'device') loadTtsVoices();
+  });
   function setMsg(text, ok) {
     const m = $('#set-msg');
     m.textContent = text;

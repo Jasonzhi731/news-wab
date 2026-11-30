@@ -1376,3 +1376,8 @@ body.gated { overflow: hidden; }
 .gate-card input:focus { outline: 2px solid var(--brand-ring); outline-offset: 0; }
 .gate-msg { margin: 0; min-height: 1.2em; color: var(--ink-2); }
 .gate-msg.err { color: var(--bad); }
+
+/* ElevenLabs：等音檔時按鈕閃一下 */
+.speak.busy { opacity: 0.55; animation: speak-pulse 0.9s ease-in-out infinite; }
+@keyframes speak-pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .speak.busy { animation: none; } }
