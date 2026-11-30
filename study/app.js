@@ -223,7 +223,8 @@
   const GEMINI_TTS = 'gemini-3.8-flash-tts';
   const MAGPIE_TTS = 'magpie-tts-multilingual';
   const MAGPIE_VOICE = 'Magpie-Multilingual.EN-US.Aria';
-  async function ttsBlob(text) {
+  // 目前設定要用的模型與聲音
+  function ttsChoice() {
     const gem = settings.ttsEngine === 'gemini';
     const nv = settings.ttsEngine === 'nvidia';
     const gi = (ttsInfo && ttsInfo.gemini) || {};
@@ -232,12 +233,42 @@
       : (settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4_turbo');
     const voiceId = nv ? (settings.nvVoice || ni.defaultVoice || MAGPIE_VOICE) : gem ? (settings.geminiVoice || gi.defaultVoice || 'Kore')
       : (settings.ttsVoice || (ttsInfo && ttsInfo.defaultVoice) || '');
-    let cache = null;
-    try { cache = await caches.open(TTS_CACHE); } catch (e) { /* no Cache Storage */ }
-    if (cache && voiceId) {
+    return { gem, nv, model, voiceId };
+  }
+
+  /* 使用者 2026-11-30：念過的字句不再重新產生——換了引擎、模型或聲音也一樣，直接播手機裡存的那份。
+     先找目前設定的版本，沒有就用這句最新存的任何版本。ttsIndex：文字 → 最新那份的 key（第一次用時由 cache.keys() 建立）。 */
+  let ttsIndex = null;
+  async function ttsIndexOf(cache) {
+    if (ttsIndex) return ttsIndex;
+    const m = new Map();
+    (await cache.keys()).forEach(req => {   // 依存入順序，後面的蓋掉前面的 → 留下最新
+      const t = normText(parseTtsKey(req.url).text);
+      if (t) m.set(t, req.url);
+    });
+    return (ttsIndex = m);
+  }
+  async function ttsCachedBlob(text) {
+    let cache;
+    try { cache = await caches.open(TTS_CACHE); } catch (e) { return null; }
+    const { model, voiceId } = ttsChoice();
+    if (voiceId) {
       const hit = await cache.match(ttsKey(model, voiceId, text));
       if (hit) return hit.blob();
     }
+    const idx = await ttsIndexOf(cache);
+    const url = idx.get(text);
+    if (!url) return null;
+    const hit = await cache.match(url);
+    if (hit) return hit.blob();
+    idx.delete(text);
+    return null;
+  }
+
+  async function ttsBlob(text) {
+    const { gem, nv, model, voiceId } = ttsChoice();
+    let cache = null;
+    try { cache = await caches.open(TTS_CACHE); } catch (e) { /* no Cache Storage */ }
     const r = await apiPost({ action: 'tts', text, model, voice: voiceId });
     const bin = atob(r.audio);
     const bytes = new Uint8Array(bin.length);
@@ -247,7 +278,11 @@
       ttsInfo = Object.assign({ voices: [] }, ttsInfo, { defaultModel: ttsInfo && ttsInfo.defaultModel || 'eleven_v4_turbo', defaultVoice: r.voice });
       store.set('ttsInfo', ttsInfo);
     }
-    if (cache) cache.put(ttsKey(r.model, r.voice, text), new Response(blob, { headers: { 'Content-Type': blob.type } })).catch(() => {});
+    if (cache) {
+      const key = ttsKey(r.model, r.voice, text);
+      cache.put(key, new Response(blob, { headers: { 'Content-Type': blob.type } }))
+        .then(() => { if (ttsIndex) ttsIndex.set(text, key); }).catch(() => {});
+    }
     return blob;
   }
 
@@ -258,12 +293,17 @@
     const engine = settings.ttsEngine;
     const ename = engine === 'gemini' ? 'Gemini' : engine === 'nvidia' ? 'Magpie' : 'ElevenLabs';
     if (audioPlay) stopAudioPlay();
-    if (engine === 'device' || ttsDown[engine] || DEMO || !settings.token || !ttsAudio) { sayDevice(text); return; }
+    if (engine === 'device' || !ttsAudio) { sayDevice(text); return; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     ttsAudio.pause();
     if (btn) btn.classList.add('busy');
     try {
-      const blob = await ttsBlob(text);
+      let blob = await ttsCachedBlob(text);   // 唸過的（任何引擎／模型／聲音）直接播，不花額度
+      if (seq !== ttsSeq) return;
+      if (!blob) {
+        if (ttsDown[engine] || DEMO || !settings.token) { sayDevice(text); return; }
+        blob = await ttsBlob(text);
+      }
       if (seq !== ttsSeq) return;
       if (ttsUrl) URL.revokeObjectURL(ttsUrl);
       ttsUrl = URL.createObjectURL(blob);
@@ -1463,6 +1503,7 @@
       try {
         const cache = await caches.open(TTS_CACHE);
         await Promise.all(row.versions.map(v => cache.delete(v.req)));
+        ttsIndex = null;
       } catch (err) { toast('刪除失敗：' + err.message); return; }
       audioArm = '';
       audioRows[audioTab] = audioRows[audioTab].filter(r => r !== row);
@@ -1801,14 +1842,14 @@
     m.className = 'small ' + (ok ? 'ok' : 'err');
   }
 
-  $('#settings-form').addEventListener('submit', e => {
-    e.preventDefault();
+  // 設定一改就存（使用者 2026-11-30：不要再按「儲存設定」）
+  let savedToastAt = 0;
+  function autoSave() {
     readSettings();
-    setMsg('已儲存', true);
-    syncError = '';
-    sync();
-    Wordbook.sync();   // 剛填好 token：把之前只存在本機的收藏補送上去
-  });
+    if (Date.now() - savedToastAt > 1500) { savedToastAt = Date.now(); toast('已儲存', 1200); }
+  }
+  $('#settings-form').addEventListener('change', autoSave);
+  $('#settings-form').addEventListener('submit', e => { e.preventDefault(); autoSave(); });   // 數字欄按 Enter
   $('#clear-cache').addEventListener('click', () => {
     if (pending.length && !confirm(`還有 ${pending.length} 筆作答沒同步，清除快取會保留它們。繼續？`)) return;
     ['queue', 'stats', 'words', 'ai', 'answered'].forEach(store.del);
