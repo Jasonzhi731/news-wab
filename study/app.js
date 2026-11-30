@@ -950,8 +950,9 @@
     if (!b || !session) return;
     const w = session.cards[session.idx].w;
     const force = b.dataset.ai === 'force';
-    if (force) $('#ai-box').innerHTML = '<button class="ai-btn" disabled>產生中…（約 5–15 秒）</button>';
-    else { b.disabled = true; b.textContent = '產生中…（約 5–15 秒）'; }
+    const wait = /mistral/.test(settings.aiModel || '') ? '產生中…（Mistral 會先思考，約 1–2 分鐘）' : '產生中…（約 5–15 秒）';
+    if (force) $('#ai-box').innerHTML = `<button class="ai-btn" disabled>${wait}</button>`;
+    else { b.disabled = true; b.textContent = wait; }
     const body = { action: 'aiExamples', id: w.id, force };
     if (settings.aiModel) body.model = settings.aiModel;
     try {

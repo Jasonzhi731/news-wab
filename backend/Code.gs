@@ -80,7 +80,7 @@ const CFG = {
   NVIDIA_URL: 'https://integrate.api.nvidia.com/v1/chat/completions',
   NVIDIA_DEFAULT: 'mistralai/mistral-large-4-1t-a52b',
   NVIDIA_CATALOG: [
-    { id: 'mistralai/mistral-large-4-1t-a52b',     label: 'Mistral Large 4',      note: 'NVIDIA 免費試用端點（每分鐘 40 次）；1T 參數 MoE，回應較慢' },
+    { id: 'mistralai/mistral-large-4-1t-a52b',     label: 'Mistral Large 4',      note: 'NVIDIA 免費試用端點（每分鐘 40 次）；一定會先思考，每個字約 1.5–2 分鐘' },
     { id: 'nvidia/nemotron-3.5-super-vl-120b-a12b', label: 'Nemotron 3.5 Super VL', note: 'NVIDIA 免費試用端點（每分鐘 40 次）；已關閉思考模式以加快速度' },
   ],
 };
@@ -118,6 +118,7 @@ function doPost(e) {
       case 'rebuildProgress': return withLock_(() => rebuildProgressFromLog_());
       case 'upsertWords': return withLock_(() => upsertWords_(body.words || []));
       case 'aiExamples':  return aiExamples_(String(body.id || ''), !!body.force, body.model);
+      case 'nvidiaProbe': return nvidiaProbe_(body);
       case 'saveWords':   return withLock_(() => saveWords_(body.items || []));
       default: throw apiError_(400, 'unknown action: ' + body.action);
     }
@@ -727,6 +728,13 @@ function callNvidia_(w, pick) {
   };
   // Nemotron reasons by default; switch it off so a card answers in seconds, not a minute
   if (/nemotron/.test(model)) payload.chat_template_kwargs = { enable_thinking: false };
+  // Mistral Large 4 always reasons ("none" / "minimal" and enable_thinking=false are rejected or ignored,
+  // probed 2026-11-30); "low" is the lightest level. With the full json_schema it once ran 200 s and
+  // hit max_tokens, so it gets plain JSON mode instead (about 1.5–2 min per word on the free endpoint).
+  if (/mistral/.test(model)) {
+    payload.reasoning_effort = prop_('NVIDIA_REASONING') || 'low';
+    payload.response_format = { type: 'json_object' };
+  }
   const send = p => UrlFetchApp.fetch(CFG.NVIDIA_URL, {
     method: 'post',
     contentType: 'application/json',
@@ -735,8 +743,15 @@ function callNvidia_(w, pick) {
     muteHttpExceptions: true,
   });
   let res = send(payload);
+  // The endpoint answers a bare "Invalid request" for an unsupported reasoning_effort value
+  // (e.g. a bad NVIDIA_REASONING property): retry once without it
+  const bad = r => (r.getResponseCode() === 400 || r.getResponseCode() === 422);
+  if (bad(res) && payload.reasoning_effort) {
+    delete payload.reasoning_effort;
+    res = send(payload);
+  }
   // A model or endpoint without structured output: retry once and rely on the prompt + lenient parsing
-  if ((res.getResponseCode() === 400 || res.getResponseCode() === 422) && /response_format|json_schema|guided/i.test(res.getContentText())) {
+  if (bad(res) && /response_format|json_schema|guided/i.test(res.getContentText())) {
     delete payload.response_format;
     res = send(payload);
   }
@@ -752,10 +767,63 @@ function callNvidia_(w, pick) {
     throw apiError_(502, 'NVIDIA API ' + code + ': ' + String(typeof msg === 'string' ? msg : JSON.stringify(msg)).slice(0, 300));
   }
   const choice = (body.choices || [])[0] || {};
-  if (choice.finish_reason === 'length') throw apiError_(502, 'model output was cut off (max tokens)');
   if (choice.finish_reason === 'content_filter') throw apiError_(422, 'model declined to generate examples for this word');
-  const text = (choice.message && choice.message.content) || '';
+  const msg = choice.message || {};
+  const text = msg.content || '';
+  if (choice.finish_reason === 'length') {
+    try { return { model: model, examples: parseExamples_(text) }; } catch (err) { /* really cut off */ }
+    const u = body.usage || {};
+    throw apiError_(502, 'model output was cut off (max tokens): ' + (u.completion_tokens || '?') + ' tokens, ' +
+      'reasoning ' + String(msg.reasoning_content || msg.reasoning || '').length + ' chars, ' +
+      'content starts ' + JSON.stringify(text.slice(0, 80)));
+  }
   return { model: model, examples: parseExamples_(text) };
+}
+
+/** Diagnostics (token-protected): sends small request variants to one NVIDIA model and reports
+ *  status, time and the start of each reply, to find which parameter a model rejects. */
+function nvidiaProbe_(b) {
+  const key = prop_('NVIDIA_API_KEY');
+  if (!key) throw apiError_(501, 'set NVIDIA_API_KEY first');
+  const model = cleanModel_(b.model) || CFG.NVIDIA_DEFAULT;
+  const base = () => ({ model, messages: [{ role: 'user', content: 'Reply with the JSON {"ok":true} only.' }], max_tokens: 200, stream: false });
+  const variants = {
+    minimal: {},
+    system: { messages: [{ role: 'system', content: 'You answer in JSON.' }, { role: 'user', content: 'Reply with the JSON {"ok":true} only.' }] },
+    sampling: { temperature: 0.6, top_p: 0.95 },
+    json_object: { response_format: { type: 'json_object' } },
+    json_schema: { response_format: { type: 'json_schema', json_schema: { name: 'r', schema: { type: 'object', properties: { ok: { type: 'boolean' } } } } } },
+    effort_none: { reasoning_effort: 'none' },
+    effort_low: { reasoning_effort: 'low' },
+    effort_high: { reasoning_effort: 'high' },
+  };
+  // Ad-hoc combinations: { extra: { name: {params…} } }; "examples" is the real aiExamples payload body
+  const real = { messages: [{ role: 'system', content: AI_SYSTEM_ + ' Reply with JSON only, in this shape: {"examples":[{"en":"...","zh":"...","field":"..."}]}' },
+    { role: 'user', content: 'Target word: allocated\nChinese meaning: 分配\nSeen in this news sentence: (none)' }], max_tokens: 4000 };
+  Object.keys(b.extra || {}).forEach(n => { variants[n] = Object.assign({}, b.extra[n].real ? real : {}, b.extra[n]); delete variants[n].real; });
+  const pick = Array.isArray(b.variants) && b.variants.length ? b.variants : Object.keys(variants);
+  const out = {};
+  pick.forEach(name => {
+    if (!variants[name]) return;
+    const t0 = Date.now();
+    const res = UrlFetchApp.fetch(CFG.NVIDIA_URL, {
+      method: 'post', contentType: 'application/json',
+      headers: { Authorization: 'Bearer ' + key, Accept: 'application/json' },
+      payload: JSON.stringify(Object.assign(base(), variants[name])), muteHttpExceptions: true,
+    });
+    let txt = res.getContentText(), j = null;
+    try { j = JSON.parse(txt); } catch (err) { /* keep raw */ }
+    const c = j && j.choices && j.choices[0];
+    out[name] = {
+      code: res.getResponseCode(), ms: Date.now() - t0,
+      finish: c ? c.finish_reason : undefined,
+      tokens: j && j.usage ? j.usage.completion_tokens : undefined,
+      content: c && c.message ? String(c.message.content || '').slice(0, 120) : undefined,
+      reasoning: c && c.message ? String(c.message.reasoning_content || c.message.reasoning || '').length : undefined,
+      error: c ? undefined : txt.slice(0, 300),
+    };
+  });
+  return { model, probe: out };
 }
 
 /* ---- Claude ---- */
