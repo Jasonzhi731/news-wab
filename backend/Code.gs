@@ -88,6 +88,12 @@ const CFG = {
   TTS_MAX_CHARS: 400,
   // Gemini TTS (same GEMINI_API_KEY): Interactions API, free on the free tier (docs 2026-11-30).
   GEMINI_INTERACTIONS_URL: 'https://generativelanguage.googleapis.com/v1beta/interactions',
+  // NVIDIA Magpie TTS Multilingual: build.nvidia.com hosted NIM, HTTP API (multipart form → WAV), same NVIDIA_API_KEY
+  // as the chat models. Endpoint and fields from the model's "Try API" page (2026-11-30).
+  MAGPIE_URL: 'https://877104f7-e885-42b9-8de8-f6e4c6303969.invocation.api.nvcf.nvidia.com/v1/audio/',
+  MAGPIE_MODELS: [{ id: 'magpie-tts-multilingual', label: 'Magpie TTS Multilingual' }],
+  MAGPIE_DEFAULT_VOICE: 'Magpie-Multilingual.EN-US.Aria',
+  MAGPIE_RATE: 22050,   // 16-bit mono WAV ≈ 43 KB per second
   GEMINI_TTS_MODELS: [{ id: 'gemini-3.8-flash-tts', label: 'Gemini 3.8 Flash TTS' }],
   GEMINI_TTS_DEFAULT_VOICE: 'Kore',
   GEMINI_TTS_STYLE: 'clear and natural, at a moderate pace',
@@ -140,6 +146,7 @@ function doPost(e) {
       case 'tts':         return tts_(body);    // ElevenLabs relay: returns base64 mp3, nothing stored in Sheets
       case 'ttsVoices':   return ttsVoices_(!!body.refresh);
       case 'geminiTtsProbe': return geminiTtsProbe_(body);   // token-protected: try request variants, report status codes
+      case 'magpieProbe': return magpieProbe_(body);         // token-protected: raw list_voices / synthesize responses
       case 'saveWords':   return withLock_(() => saveWords_(body.items || []));
       default: throw apiError_(400, 'unknown action: ' + body.action);
     }
@@ -871,7 +878,8 @@ function elevenVoices_() {
 }
 
 /** POST ttsVoices → ElevenLabs fields (models/defaultModel/defaultVoice/voices, empty when no key)
- *  plus `gemini` (Gemini TTS model + 30 prebuilt voices) when GEMINI_API_KEY is set. Cached 6 h. */
+ *  plus `gemini` (Gemini TTS model + 30 prebuilt voices) when GEMINI_API_KEY is set
+ *  and `nvidia` (Magpie TTS + its English voices) when NVIDIA_API_KEY is set. Cached 6 h. */
 function ttsVoices_(refresh) {
   const cache = typeof CacheService !== 'undefined' ? CacheService.getScriptCache() : null;
   if (cache && !refresh) {
@@ -880,11 +888,18 @@ function ttsVoices_(refresh) {
   }
   const hasEleven = !!prop_('ELEVENLABS_API_KEY');
   const hasGemini = !!prop_('GEMINI_API_KEY');
-  if (!hasEleven && !hasGemini) throw apiError_(503, 'no TTS key set (ELEVENLABS_API_KEY / GEMINI_API_KEY)');
+  const hasMagpie = !!prop_('NVIDIA_API_KEY');
+  if (!hasEleven && !hasGemini && !hasMagpie) throw apiError_(503, 'no TTS key set (ELEVENLABS_API_KEY / GEMINI_API_KEY / NVIDIA_API_KEY)');
   let out = { models: CFG.ELEVEN_MODELS, defaultModel: CFG.ELEVEN_MODELS[0].id, defaultVoice: '', voices: [] };
   if (hasEleven) {
-    try { out = elevenVoices_(); } catch (err) { if (!hasGemini) throw err; out.elevenError = err.message; }
+    try { out = elevenVoices_(); } catch (err) { if (!hasGemini && !hasMagpie) throw err; out.elevenError = err.message; }
   }
+  if (hasMagpie) {
+    try { out.nvidia = magpieVoices_(); } catch (err) {
+      out.nvidia = { models: CFG.MAGPIE_MODELS, defaultModel: CFG.MAGPIE_MODELS[0].id, defaultVoice: CFG.MAGPIE_DEFAULT_VOICE,
+        voices: [], error: err.message };
+    }
+  } else out.nvidia = null;
   out.gemini = hasGemini ? {
     models: CFG.GEMINI_TTS_MODELS,
     defaultModel: CFG.GEMINI_TTS_MODELS[0].id,
@@ -896,15 +911,20 @@ function ttsVoices_(refresh) {
 }
 
 /** POST tts {text, model?, voice?} → {model, voice, mime, audio: base64}. model gemini-*-tts → Gemini,
- *  anything else → ElevenLabs. Same text+model+voice is served from CacheService for 6 h when small
+ *  magpie-* → NVIDIA Magpie, anything else → ElevenLabs. Same text+model+voice is served from CacheService for 6 h when small
  *  enough (the app also keeps its own permanent copy), so credits are spent once. */
 function tts_(b) {
   const text = String(b.text || '').replace(/\s+/g, ' ').trim();
   if (!text) throw apiError_(400, 'text required');
   if (text.length > CFG.TTS_MAX_CHARS) throw apiError_(400, 'text too long (max ' + CFG.TTS_MAX_CHARS + ' chars)');
   const gemini = /^gemini-/.test(String(b.model || ''));
+  const magpie = /^magpie-/.test(String(b.model || ''));
   let model, voice;
-  if (gemini) {
+  if (magpie) {
+    magpieKey_();
+    model = CFG.MAGPIE_MODELS.some(m => m.id === b.model) ? b.model : CFG.MAGPIE_MODELS[0].id;
+    voice = /^Magpie[\w.-]{1,80}$/.test(String(b.voice || '')) ? String(b.voice) : CFG.MAGPIE_DEFAULT_VOICE;
+  } else if (gemini) {
     if (!prop_('GEMINI_API_KEY')) throw apiError_(503, 'GEMINI_API_KEY not set');
     model = CFG.GEMINI_TTS_MODELS.some(m => m.id === b.model) ? b.model : CFG.GEMINI_TTS_MODELS[0].id;
     voice = CFG.GEMINI_TTS_VOICES.some(v => v[0] === b.voice) ? b.voice : CFG.GEMINI_TTS_DEFAULT_VOICE;
@@ -919,12 +939,12 @@ function tts_(b) {
   const cache = typeof CacheService !== 'undefined' ? CacheService.getScriptCache() : null;
   const ck = 'tts:' + Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, model + '|' + voice + '|' + text)
     .map(x => ((x + 256) % 256).toString(16).padStart(2, '0')).join('');
-  const mimeOf = model => (/^gemini-/.test(model) ? 'audio/wav' : 'audio/mpeg');
+  const mimeOf = model => (/^(gemini|magpie)-/.test(model) ? 'audio/wav' : 'audio/mpeg');
   if (cache) {
     const hit = cache.get(ck);
     if (hit) return { model, voice, mime: mimeOf(model), audio: hit, cached: true };
   }
-  const out = gemini ? geminiTts_(text, model, voice) : elevenTts_(text, model, voice);
+  const out = magpie ? magpieTts_(text, voice) : gemini ? geminiTts_(text, model, voice) : elevenTts_(text, model, voice);
   if (cache && out.audio.length < 95000) { try { cache.put(ck, out.audio, 6 * 3600); } catch (err) { /* too big for cache */ } }
   return { model, voice, mime: mimeOf(model), audio: out.audio, cached: false, via: out.via, retry: out.retry };
 }
@@ -999,6 +1019,81 @@ function pcmToWav_(b64, rate) {
   str('RIFF'); u32(36 + n); str('WAVEfmt '); u32(16); u16(1); u16(1); u32(rate); u32(rate * 2); u16(2); u16(16);
   str('data'); u32(n);
   return Utilities.base64Encode(h.map(x => (x > 127 ? x - 256 : x)).concat(Array.from(pcm)));
+}
+
+/* =========================== NVIDIA Magpie TTS =========================== */
+
+function magpieKey_() {
+  const key = prop_('NVIDIA_API_KEY');
+  if (!key) throw apiError_(503, 'NVIDIA_API_KEY not set');
+  return key;
+}
+
+function magpieError_(code, text) {
+  const msg = String(text || '').slice(0, 300);
+  if (code === 429) return apiError_(429, 'Magpie TTS 請求太頻繁或已達免費額度，稍後再試');
+  if (code === 401 || code === 403) return apiError_(502, 'NVIDIA 金鑰無效或沒有權限使用 Magpie TTS（' + code + '）：' + msg);
+  return apiError_(502, 'Magpie TTS ' + code + '：' + msg);
+}
+
+function magpieFetch_(path, opt) {
+  return UrlFetchApp.fetch(CFG.MAGPIE_URL + path, Object.assign({
+    headers: { Authorization: 'Bearer ' + magpieKey_() }, muteHttpExceptions: true,
+  }, opt || {}));
+}
+
+/** English (EN-US) voices from list_voices. IDs look like Magpie-Multilingual.EN-US.Aria[.Emotion];
+ *  the response shape is not documented, so the IDs are pulled out of the raw text. */
+function magpieVoices_() {
+  const res = magpieFetch_('list_voices');
+  if (res.getResponseCode() !== 200) throw magpieError_(res.getResponseCode(), res.getContentText());
+  const ids = [];
+  const re = /Magpie-Multilingual\.EN-US\.[A-Za-z0-9_.-]*[A-Za-z0-9_]/g;
+  const text = res.getContentText();
+  let m;
+  while ((m = re.exec(text))) if (ids.indexOf(m[0]) < 0) ids.push(m[0]);
+  const voices = ids.map(id => {
+    const parts = id.split('.EN-US.')[1].split('.');
+    return { id, name: parts[0], emotion: parts.slice(1).join('.') };
+  });
+  return {
+    models: CFG.MAGPIE_MODELS,
+    defaultModel: CFG.MAGPIE_MODELS[0].id,
+    defaultVoice: ids.indexOf(CFG.MAGPIE_DEFAULT_VOICE) >= 0 ? CFG.MAGPIE_DEFAULT_VOICE : (ids[0] || CFG.MAGPIE_DEFAULT_VOICE),
+    voices,
+  };
+}
+
+/** synthesize: multipart form (UrlFetchApp sends an object payload as multipart/form-data) → WAV bytes.
+ *  Raw PCM (no RIFF header) is wrapped into a WAV. */
+function magpieTts_(text, voice) {
+  const res = magpieFetch_('synthesize', {
+    method: 'post',
+    payload: { text, language: 'en-US', voice, encoding: 'LINEAR_PCM', sample_rate_hz: String(CFG.MAGPIE_RATE) },
+  });
+  if (res.getResponseCode() !== 200) throw magpieError_(res.getResponseCode(), res.getContentText());
+  let audio = Utilities.base64Encode(res.getBlob().getBytes());
+  if (audio.length < 100) throw apiError_(502, 'Magpie TTS 沒有回傳音訊');
+  if (!/^UklGR/.test(audio)) audio = pcmToWav_(audio, CFG.MAGPIE_RATE);
+  return { audio, via: 'magpie' };
+}
+
+/** POST magpieProbe {text?, voice?} → raw list_voices text and synthesize status / type / size (debugging). */
+function magpieProbe_(b) {
+  const out = {};
+  let res = magpieFetch_('list_voices');
+  out.list = { code: res.getResponseCode(), text: res.getContentText().slice(0, 4000) };
+  res = magpieFetch_('synthesize', {
+    method: 'post',
+    payload: { text: String(b.text || 'Fab utilization climbed to ninety percent.'), language: 'en-US',
+      voice: String(b.voice || CFG.MAGPIE_DEFAULT_VOICE), encoding: 'LINEAR_PCM', sample_rate_hz: String(CFG.MAGPIE_RATE) },
+  });
+  const bytes = res.getBlob().getBytes();
+  const hdr = res.getHeaders();
+  out.synth = { code: res.getResponseCode(), type: hdr['Content-Type'] || hdr['content-type'] || '', bytes: bytes.length,
+    head: String.fromCharCode.apply(null, bytes.slice(0, 4).map(x => (x + 256) % 256)),
+    text: res.getResponseCode() === 200 ? '' : res.getContentText().slice(0, 500) };
+  return out;
 }
 
 function elevenTts_(text, model, voice) {

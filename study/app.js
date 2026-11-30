@@ -24,7 +24,7 @@
 
   const DEFAULTS = {
     apiUrl: CFG.apiUrl || '', token: '', newLimit: 20, autoSpeak: false,
-    ttsEngine: 'eleven', ttsModel: 'eleven_v4_turbo', ttsVoice: '', geminiVoice: '',
+    ttsEngine: 'eleven', ttsModel: 'eleven_v4_turbo', ttsVoice: '', geminiVoice: '', nvVoice: '',
     cat: 'all', src: 'all', aiModel: CFG.aiModel || '', chatModel: CFG.chatModel || '',
     issueUnlearnedOnly: false, issueBatch: 0,
   };
@@ -221,11 +221,17 @@
   const ttsKey = (model, voiceId, text) =>
     `https://tts.invalid/${encodeURIComponent(model)}/${encodeURIComponent(voiceId)}?t=${encodeURIComponent(text)}`;
   const GEMINI_TTS = 'gemini-3.8-flash-tts';
+  const MAGPIE_TTS = 'magpie-tts-multilingual';
+  const MAGPIE_VOICE = 'Magpie-Multilingual.EN-US.Aria';
   async function ttsBlob(text) {
     const gem = settings.ttsEngine === 'gemini';
+    const nv = settings.ttsEngine === 'nvidia';
     const gi = (ttsInfo && ttsInfo.gemini) || {};
-    const model = gem ? (gi.defaultModel || GEMINI_TTS) : (settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4_turbo');
-    const voiceId = gem ? (settings.geminiVoice || gi.defaultVoice || 'Kore') : (settings.ttsVoice || (ttsInfo && ttsInfo.defaultVoice) || '');
+    const ni = (ttsInfo && ttsInfo.nvidia) || {};
+    const model = nv ? (ni.defaultModel || MAGPIE_TTS) : gem ? (gi.defaultModel || GEMINI_TTS)
+      : (settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4_turbo');
+    const voiceId = nv ? (settings.nvVoice || ni.defaultVoice || MAGPIE_VOICE) : gem ? (settings.geminiVoice || gi.defaultVoice || 'Kore')
+      : (settings.ttsVoice || (ttsInfo && ttsInfo.defaultVoice) || '');
     let cache = null;
     try { cache = await caches.open(TTS_CACHE); } catch (e) { /* no Cache Storage */ }
     if (cache && voiceId) {
@@ -237,7 +243,7 @@
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     const blob = new Blob([bytes], { type: r.mime || 'audio/mpeg' });
-    if (!gem && !voiceId && r.voice) {   // 還沒開過設定頁：記住後端選的預設聲音，下次才查得到快取
+    if (!gem && !nv && !voiceId && r.voice) {   // 還沒開過設定頁：記住後端選的預設聲音，下次才查得到快取
       ttsInfo = Object.assign({ voices: [] }, ttsInfo, { defaultModel: ttsInfo && ttsInfo.defaultModel || 'eleven_v4_turbo', defaultVoice: r.voice });
       store.set('ttsInfo', ttsInfo);
     }
@@ -250,7 +256,7 @@
     if (!text) return;
     const seq = ++ttsSeq;
     const engine = settings.ttsEngine;
-    const ename = engine === 'gemini' ? 'Gemini' : 'ElevenLabs';
+    const ename = engine === 'gemini' ? 'Gemini' : engine === 'nvidia' ? 'Magpie' : 'ElevenLabs';
     if (audioPlay) stopAudioPlay();
     if (engine === 'device' || ttsDown[engine] || DEMO || !settings.token || !ttsAudio) { sayDevice(text); return; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -1270,7 +1276,7 @@
   // 列出這台裝置 Cache Storage（nv-tts-v1）存過的發音，換裝置就沒有。key＝ttsKey(model, voice, text)。
   // Cache 的 keys() 依存入順序排列（同一個 key 重存會移到最後）→ 反過來就是最新在上。
   const TTS_MODEL_NAMES = { eleven_v4: 'Eleven v4', eleven_v4_turbo: 'Eleven v4 Turbo', eleven_flash_v2_5: 'Eleven Flash v2.5',
-    'gemini-3.8-flash-tts': 'Gemini 3.8 Flash TTS' };
+    'gemini-3.8-flash-tts': 'Gemini 3.8 Flash TTS', 'magpie-tts-multilingual': 'Magpie TTS Multilingual' };
   let audioTab = store.get('audioTab', 'sent');
   let audioRows = null;   // { sent: [row], word: [row] }；row = { text, word, zh, versions: [{ req, model, voice, size }] }（versions 新→舊）
   let audioPlay = null;   // 連續播放 { list, i, seq }
@@ -1291,7 +1297,9 @@
   function ttsVoiceLabel(id) {
     const all = [].concat((ttsInfo && ttsInfo.voices) || [], (ttsInfo && ttsInfo.gemini && ttsInfo.gemini.voices) || []);
     const v = all.find(x => x.id === id);
-    return v ? String(v.name).split(' - ')[0] : id;
+    if (v) return String(v.name).split(' - ')[0];
+    if (/^Magpie/.test(id)) return magpieVoiceName(id);
+    return id;
   }
   const fmtSize = b => (b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB');
 
@@ -1692,7 +1700,7 @@
     $('#set-speak').checked = !!settings.autoSpeak;
     if (aiModelList) { fillAiModels(); fillChatModels(); }
     loadAiModels();
-    $('#set-tts').value = ['device', 'gemini'].includes(settings.ttsEngine) ? settings.ttsEngine : 'eleven';
+    $('#set-tts').value = ['device', 'gemini', 'nvidia'].includes(settings.ttsEngine) ? settings.ttsEngine : 'eleven';
     $('#set-tts-model').value = settings.ttsModel || (ttsInfo && ttsInfo.defaultModel) || 'eleven_v4_turbo';
     showTtsRows();
     if (ttsInfo) fillTtsVoices();
@@ -1711,6 +1719,7 @@
     settings.ttsModel = $('#set-tts-model').value;
     if (ttsInfo && ttsInfo.voices && ttsInfo.voices.length) settings.ttsVoice = $('#set-tts-voice').value;
     if (ttsInfo && ttsInfo.gemini) settings.geminiVoice = $('#set-gtts-voice').value;
+    if (ttsInfo && ttsInfo.nvidia && ttsInfo.nvidia.voices && ttsInfo.nvidia.voices.length) settings.nvVoice = $('#set-ntts-voice').value;
     ttsDown = {};   // 儲存後重新試（例如剛在後端補上金鑰）
     saveSettings();
   }
@@ -1721,6 +1730,26 @@
     const eng = $('#set-tts').value;
     document.querySelectorAll('.tts-eleven').forEach(el => { el.hidden = eng !== 'eleven'; });
     document.querySelectorAll('.tts-gemini').forEach(el => { el.hidden = eng !== 'gemini'; });
+    document.querySelectorAll('.tts-nvidia').forEach(el => { el.hidden = eng !== 'nvidia'; });
+  }
+  // Magpie 聲音代號 Magpie-Multilingual.EN-US.Aria[.Calm] → 「Aria」「Aria（平靜）」
+  const EMOTION_ZH = { Neutral: '中性', Calm: '平靜', Happy: '開心', Sad: '傷心', Angry: '生氣', Fearful: '害怕', PleasantSurprised: '驚喜' };
+  function magpieVoiceName(id) {
+    const parts = String(id).split('.EN-US.').pop().split('.');
+    const emo = parts.slice(1).join('.');
+    return parts[0] + (emo ? '（' + (EMOTION_ZH[emo] || emo) + '）' : '');
+  }
+  function fillNvVoices() {
+    const sel = $('#set-ntts-voice');
+    const n = ttsInfo && ttsInfo.nvidia;
+    if (!n) { sel.innerHTML = '<option value="">（後端還沒設定 NVIDIA 金鑰）</option>'; return; }
+    if (!n.voices || !n.voices.length) {
+      sel.innerHTML = `<option value="">（${esc(n.error ? '讀不到 Magpie 聲音清單：' + n.error : '沒有可用的聲音')}）</option>`;
+      return;
+    }
+    const cur = settings.nvVoice || n.defaultVoice || MAGPIE_VOICE;
+    sel.innerHTML = n.voices.map(v => `<option value="${esc(v.id)}">${esc(magpieVoiceName(v.id))}</option>`).join('');
+    if (n.voices.some(v => v.id === cur)) sel.value = cur;
   }
   function fillGeminiVoices() {
     const sel = $('#set-gtts-voice');
@@ -1740,25 +1769,26 @@
     }).join('') || `<option value="">（${esc(ttsInfo && ttsInfo.elevenError ? 'ElevenLabs：' + ttsInfo.elevenError : '後端還沒設定 ElevenLabs 金鑰')}）</option>`;
     if (cur && list.some(v => v.id === cur)) sel.value = cur;
     fillGeminiVoices();
+    fillNvVoices();
   }
   async function loadTtsVoices() {
     if (DEMO || !settings.token) {
       if (!ttsInfo) {
         const o = `<option value="">（${DEMO ? '示範模式不載入聲音清單' : '輸入密碼後載入'}）</option>`;
-        $('#set-tts-voice').innerHTML = o; $('#set-gtts-voice').innerHTML = o;
+        $('#set-tts-voice').innerHTML = o; $('#set-gtts-voice').innerHTML = o; $('#set-ntts-voice').innerHTML = o;
       }
       return;
     }
     try {
       const r = await apiPost({ action: 'ttsVoices' });
       ttsInfo = { models: r.models, defaultModel: r.defaultModel, defaultVoice: r.defaultVoice, voices: r.voices || [],
-        elevenError: r.elevenError || '', gemini: r.gemini || null };
+        elevenError: r.elevenError || '', gemini: r.gemini || null, nvidia: r.nvidia || null };
       store.set('ttsInfo', ttsInfo);
       fillTtsVoices();
     } catch (e) {
       if (ttsInfo && ttsInfo.gemini !== undefined) return;
       const o = `<option value="">（${esc(e.code === 503 ? '後端還沒設定語音金鑰' : '讀不到聲音清單：' + e.message)}）</option>`;
-      $('#set-tts-voice').innerHTML = o; $('#set-gtts-voice').innerHTML = o;
+      $('#set-tts-voice').innerHTML = o; $('#set-gtts-voice').innerHTML = o; $('#set-ntts-voice').innerHTML = o;
     }
   }
   $('#set-tts').addEventListener('change', () => {
