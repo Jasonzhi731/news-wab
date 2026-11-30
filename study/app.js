@@ -1513,7 +1513,7 @@
     const cur = settings.ttsVoice || (ttsInfo && ttsInfo.defaultVoice) || '';
     sel.innerHTML = list.map(v => {
       const acc = ACCENT_ZH[String(v.accent).toLowerCase()] || v.accent;
-      return `<option value="${esc(v.id)}">${esc(v.name)}${acc ? '（' + esc(acc) + '）' : ''}</option>`;
+      return `<option value="${esc(v.id)}">${esc(String(v.name).split(' - ')[0])}${acc ? '（' + esc(acc) + '）' : ''}</option>`;
     }).join('') || '<option value="">（沒有可用的聲音）</option>';
     if (cur && list.some(v => v.id === cur)) sel.value = cur;
   }

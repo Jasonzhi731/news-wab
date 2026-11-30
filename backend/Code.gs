@@ -885,15 +885,17 @@ function tts_(b) {
     method: 'post', contentType: 'application/json', headers: { 'xi-api-key': key, accept: 'audio/mpeg' },
     payload: JSON.stringify(payload), muteHttpExceptions: true,
   });
+  let via = 'tts';
   let res = send('v1/text-to-speech/' + voice, { text, model_id: model, language_code: 'en' });
   // The models page lists v4 under the Text to Dialogue API; fall back to it if plain TTS rejects the model.
   if ((res.getResponseCode() === 400 || res.getResponseCode() === 422) && /model/i.test(res.getContentText())) {
+    via = 'dialogue';
     res = send('v1/text-to-dialogue', { inputs: [{ text, voice_id: voice }], model_id: model, language_code: 'en' });
   }
   if (res.getResponseCode() !== 200) throw elevenError_(res.getResponseCode(), res.getContentText());
   const audio = Utilities.base64Encode(res.getBlob().getBytes());
   if (cache && audio.length < 95000) { try { cache.put(ck, audio, 6 * 3600); } catch (err) { /* too big for cache */ } }
-  return { model, voice, mime: 'audio/mpeg', audio, cached: false };
+  return { model, voice, mime: 'audio/mpeg', audio, cached: false, via };
 }
 
 function postJson_(url, headers, payload) {
