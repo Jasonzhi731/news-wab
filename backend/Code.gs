@@ -77,14 +77,12 @@ const CFG = {
     { id: 'nvidia/nemotron-3.5-super-vl-120b-a12b', label: 'Nemotron 3.5 Super VL', note: 'NVIDIA 免費試用端點（每分鐘 40 次）；已關閉思考模式以加快速度' },
   ],
   // ElevenLabs text-to-speech (key: Script Property ELEVENLABS_API_KEY, header xi-api-key).
-  // Price (pricing page 2026-11-30): v4 $0.08 / 1K chars; v4 Turbo and Flash v2.5 $0.04 (free plan: 20k chars / month).
-  // The first entry is the default (user's choice 2026-11-30: v4 Turbo). Flash v2.5 is flat (no expressive delivery);
-  // eleven_turbo_v2_5 is deprecated in favour of eleven_flash_v2_5.
+  // Price (pricing page 2026-11-30): v4 $0.08 / 1K chars, v4 Turbo $0.04 (free plan: 10k / 20k chars a month).
+  // The first entry is the default (user's choice 2026-11-30: v4 Turbo).
   ELEVEN_URL: 'https://api.elevenlabs.io/',
   ELEVEN_MODELS: [
     { id: 'eleven_v4_turbo',   label: 'Eleven v4 Turbo' },
     { id: 'eleven_v4',         label: 'Eleven v4' },
-    { id: 'eleven_flash_v2_5', label: 'Eleven Flash v2.5' },
   ],
   ELEVEN_FORMAT: 'mp3_44100_64',   // ~8 KB per second: a word ≈ 12 KB, an example sentence ≈ 50 KB
   TTS_MAX_CHARS: 400,

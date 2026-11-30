@@ -49,6 +49,11 @@
     settings.defaultsRev = 3;
     saveSettings();
   }
+  // Eleven Flash v2.5 已從選單移除（使用者 2026-11-30）：選過它的裝置改回預設
+  if (settings.ttsModel === 'eleven_flash_v2_5') {
+    settings.ttsModel = DEFAULTS.ttsModel;
+    saveSettings();
+  }
 
   let pending = store.get('pending', []);
   let queueData = store.get('queue', null);   // last ?action=due response
@@ -246,6 +251,7 @@
     const seq = ++ttsSeq;
     const engine = settings.ttsEngine;
     const ename = engine === 'gemini' ? 'Gemini' : 'ElevenLabs';
+    if (audioPlay) stopAudioPlay();
     if (engine === 'device' || ttsDown[engine] || DEMO || !settings.token || !ttsAudio) { sayDevice(text); return; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     ttsAudio.pause();
@@ -352,9 +358,10 @@
   window.addEventListener('online', () => sync());
 
   /* ------------------------------ routing ------------------------------ */
-  const VIEWS = ['home', 'study', 'done', 'browse', 'settings'];
+  const VIEWS = ['home', 'study', 'done', 'browse', 'audio', 'settings'];
   function show(view) {
     closeLookup();
+    if (view !== 'audio') stopAudioPlay();
     VIEWS.forEach(v => { $('#view-' + v).hidden = v !== view; });
     document.body.classList.toggle('studying', view === 'study');
     $$('#tabs a, .bottomnav a[data-view]').forEach(a => {
@@ -370,6 +377,7 @@
     if (v === 'browse') { show('browse'); loadBrowse(); }
     else if (v === 'saved') { browseFilter = 'saved'; location.replace('#browse'); }   // 快報「看全部收藏」
     else if (v === 'settings') { show('settings'); fillSettings(); }
+    else if (v === 'audio') { show('audio'); loadAudio(); }
     else if (v === 'study') {
       if (!session) {
         const ak = store.get('activeSession', null);
@@ -1258,6 +1266,204 @@
     renderChat();
   });
 
+  /* ------------------------------- 音檔頁 ------------------------------- */
+  // 列出這台裝置 Cache Storage（nv-tts-v1）存過的發音，換裝置就沒有。key＝ttsKey(model, voice, text)。
+  // Cache 的 keys() 依存入順序排列（同一個 key 重存會移到最後）→ 反過來就是最新在上。
+  const TTS_MODEL_NAMES = { eleven_v4: 'Eleven v4', eleven_v4_turbo: 'Eleven v4 Turbo', eleven_flash_v2_5: 'Eleven Flash v2.5',
+    'gemini-3.8-flash-tts': 'Gemini 3.8 Flash TTS' };
+  let audioTab = store.get('audioTab', 'sent');
+  let audioRows = null;   // { sent: [row], word: [row] }；row = { text, word, zh, versions: [{ req, model, voice, size }] }（versions 新→舊）
+  let audioPlay = null;   // 連續播放 { list, i, seq }
+  let audioArm = '';      // 按過一次「刪除」、等第二次確認的那一列
+  const normText = s => String(s || '').replace(/\s+/g, ' ').trim();
+
+  function parseTtsKey(url) {
+    try {
+      const u = new URL(url);
+      const [model, voice] = u.pathname.slice(1).split('/').map(decodeURIComponent);
+      return { model, voice: voice || '', text: u.searchParams.get('t') || '' };
+    } catch (e) { return { text: '' }; }
+  }
+  function ttsModelLabel(id) {
+    const m = ttsInfo && [].concat(ttsInfo.models || [], (ttsInfo.gemini && ttsInfo.gemini.models) || []).find(x => x.id === id);
+    return TTS_MODEL_NAMES[id] || (m && m.label) || id;
+  }
+  function ttsVoiceLabel(id) {
+    const all = [].concat((ttsInfo && ttsInfo.voices) || [], (ttsInfo && ttsInfo.gemini && ttsInfo.gemini.voices) || []);
+    const v = all.find(x => x.id === id);
+    return v ? String(v.name).split(' - ')[0] : id;
+  }
+  const fmtSize = b => (b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB');
+
+  // 例句 → { word, zh }（從 AI 例句對回單字與翻譯）；單字 → 中文
+  function audioIndex() {
+    const sent = new Map(), word = new Map();
+    const byId = new Map((wordsData || []).map(w => [w.id, w]));
+    const addEx = (wd, list) => (list || []).forEach(x => {
+      const en = x && normText(x.en);
+      if (en && !sent.has(en)) sent.set(en, { word: wd || '', zh: x.zh || '' });
+    });
+    (wordsData || []).forEach(w => { word.set(String(w.word).toLowerCase(), meaningOf(w)); addEx(w.word, w.ai_examples); });
+    Object.keys(aiCache).forEach(id => { const c = cached(id); const w = byId.get(id); addEx(w ? w.word : id, c && c.examples); });
+    return { sent, word };
+  }
+
+  async function loadAudio() {
+    $$('#audio-seg button').forEach(b => b.classList.toggle('on', b.dataset.f === audioTab));
+    let cache;
+    try { cache = await caches.open(TTS_CACHE); } catch (e) {
+      audioRows = null; $('#audio-count').textContent = '這個瀏覽器不能儲存音檔'; $('#audio-list').innerHTML = ''; return;
+    }
+    if (!audioRows) $('#audio-count').textContent = '載入中…';
+    const reqs = await cache.keys();
+    const groups = new Map();
+    for (let i = reqs.length - 1; i >= 0; i--) {
+      const k = parseTtsKey(reqs[i].url);
+      const text = normText(k.text);
+      if (!text) continue;
+      if (!groups.has(text)) groups.set(text, { text, word: '', zh: '', versions: [] });
+      groups.get(text).versions.push({ req: reqs[i], model: k.model, voice: k.voice, size: 0 });
+    }
+    await Promise.all([...groups.values()].flatMap(g => g.versions.map(async v => {
+      try { const r = await cache.match(v.req); v.size = r ? (await r.blob()).size : 0; } catch (e) { /* ignore */ }
+    })));
+    const idx = audioIndex();
+    const rows = { sent: [], word: [] };
+    groups.forEach(g => {
+      const lc = g.text.toLowerCase();
+      const ex = idx.sent.get(g.text);
+      const zh = idx.word.get(lc) || (gloss && gloss[lc]) || '';
+      // 對得到 AI 例句 → 例句；對得到單字／字典 → 單字；都對不到就看長相（句尾標點或超過 4 個字算例句）
+      const isSent = ex ? true : zh ? false : /[.!?]["'”’)]?$/.test(g.text) || g.text.split(' ').length > 4;
+      if (isSent) rows.sent.push(Object.assign(g, ex || {}));
+      else rows.word.push(Object.assign(g, { zh }));
+    });
+    audioRows = rows;
+    renderAudio();
+  }
+
+  function renderAudio() {
+    if (!audioRows) return;
+    const list = audioRows[audioTab];
+    const total = [].concat(audioRows.sent, audioRows.word).reduce((s, r) => s + r.versions.reduce((t, v) => t + v.size, 0), 0);
+    $('#audio-count').textContent = `例句 ${audioRows.sent.length} 句 · 單字 ${audioRows.word.length} 個 · 共 ${fmtSize(total)}`;
+    const all = $('#audio-all');
+    all.hidden = list.length < 2;
+    all.textContent = audioPlay ? '■ 停止' : '▶ 全部連續播放';
+    const playing = audioPlay && audioPlay.list[audioPlay.i];
+    $('#audio-list').innerHTML = list.length ? list.map(r => {
+      const v = r.versions[0];
+      const size = r.versions.reduce((t, x) => t + x.size, 0);
+      const isSent = audioTab === 'sent';
+      const meta = [isSent && r.word ? `<b lang="en">${esc(r.word)}</b>` : '', esc(ttsModelLabel(v.model)), esc(ttsVoiceLabel(v.voice)),
+        r.versions.length > 1 ? `共 ${r.versions.length} 個版本` : '', fmtSize(size)].filter(Boolean).join(' · ');
+      return `<li class="${isSent ? '' : 'is-word'}${playing === r ? ' playing' : ''}" data-t="${esc(r.text)}">
+        <button class="speak au-play" type="button" data-play aria-label="播放">${SPEAK_SVG}</button>
+        <div class="au-body">
+          <div class="au-text" lang="en">${isSent ? highlight(r.text, r.word) : esc(r.text)}</div>
+          ${r.zh ? `<div class="au-zh">${esc(r.zh)}</div>` : ''}
+          <div class="au-meta">${meta}</div>
+        </div>
+        <button class="au-del${audioArm === r.text ? ' armed' : ''}" type="button" data-del>${audioArm === r.text ? '確定刪除' : '刪除'}</button>
+      </li>`;
+    }).join('') : `<li class="au-empty">還沒有存過${audioTab === 'sent' ? '例句' : '單字'}的發音。<br>在卡片上按喇叭唸過一次，就會出現在這裡。</li>`;
+  }
+
+  // 直接播 Cache 裡的那一份（不重新產生、不花額度）。成功回傳這次的 ttsSeq，失敗回 0
+  async function playCached(v, btn) {
+    if (!ttsAudio) return 0;
+    const seq = ++ttsSeq;
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    ttsAudio.pause();
+    if (btn) btn.classList.add('busy');
+    try {
+      const r = await (await caches.open(TTS_CACHE)).match(v.req);
+      if (!r) { toast('找不到這段音檔'); return 0; }
+      const blob = await r.blob();
+      if (seq !== ttsSeq) return 0;
+      if (ttsUrl) URL.revokeObjectURL(ttsUrl);
+      ttsUrl = URL.createObjectURL(blob);
+      ttsAudio.src = ttsUrl;
+      await ttsAudio.play();
+      return seq;
+    } catch (e) {
+      if (seq === ttsSeq && !(e && e.name === 'AbortError')) toast('播放失敗：' + (e && e.message || e));
+      return 0;
+    } finally {
+      if (btn) btn.classList.remove('busy');
+    }
+  }
+
+  function stopAudioPlay() {
+    if (!audioPlay) return;
+    audioPlay = null;
+    if (ttsAudio) ttsAudio.pause();
+    if (!$('#view-audio').hidden) renderAudio();
+  }
+  async function playNext() {
+    const p = audioPlay;
+    if (!p) return;
+    if (p.i >= p.list.length) { audioPlay = null; renderAudio(); toast('全部播完了'); return; }
+    renderAudio();
+    const li = $('#audio-list li.playing');
+    if (li) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const seq = await playCached(p.list[p.i].versions[0]);
+    if (audioPlay !== p) return;
+    if (seq) p.seq = seq;
+    else { p.i++; playNext(); }
+  }
+  if (ttsAudio) ttsAudio.addEventListener('ended', () => {
+    const p = audioPlay;
+    if (!p || p.seq !== ttsSeq) return;
+    p.i++;
+    setTimeout(() => { if (audioPlay === p) playNext(); }, 700);
+  });
+
+  $('#audio-seg').addEventListener('click', e => {
+    const b = e.target.closest('button[data-f]');
+    if (!b || b.dataset.f === audioTab) return;
+    stopAudioPlay();
+    audioTab = b.dataset.f; audioArm = '';
+    store.set('audioTab', audioTab);
+    $$('#audio-seg button').forEach(x => x.classList.toggle('on', x === b));
+    renderAudio();
+  });
+  $('#audio-all').addEventListener('click', () => {
+    if (audioPlay) { stopAudioPlay(); return; }
+    const list = audioRows ? audioRows[audioTab].slice() : [];
+    if (!list.length) return;
+    audioArm = '';
+    audioPlay = { list, i: 0, seq: 0 };
+    playNext();
+  });
+  $('#audio-list').addEventListener('click', async e => {
+    const li = e.target.closest('li[data-t]');
+    if (!li || !audioRows) return;
+    const row = audioRows[audioTab].find(r => r.text === li.dataset.t);
+    if (!row) return;
+    if (e.target.closest('[data-play]')) {
+      const wasBusy = audioPlay || audioArm;
+      audioPlay = null; audioArm = '';
+      if (wasBusy) renderAudio();
+      const btn = $('#audio-list li[data-t="' + CSS.escape(row.text) + '"] [data-play]');
+      playCached(row.versions[0], btn);
+      return;
+    }
+    if (e.target.closest('[data-del]')) {
+      if (audioArm !== row.text) { audioArm = row.text; renderAudio(); return; }
+      if (audioPlay && audioPlay.list[audioPlay.i] === row) stopAudioPlay();
+      try {
+        const cache = await caches.open(TTS_CACHE);
+        await Promise.all(row.versions.map(v => cache.delete(v.req)));
+      } catch (err) { toast('刪除失敗：' + err.message); return; }
+      audioArm = '';
+      audioRows[audioTab] = audioRows[audioTab].filter(r => r !== row);
+      if (audioPlay) audioPlay.list = audioPlay.list.filter(r => r !== row);
+      renderAudio();
+      toast('已刪除，之後再唸會重新產生');
+    }
+  });
+
   /* ------------------- 共用字典（快報網站的 glossary.json） ------------------- */
   // 與快報網站點字查義是同一份字典：../data/en/glossary.json（{ 小寫單字: 中文 }）
   let gloss = null;
@@ -1482,8 +1688,6 @@
 
   /* ----------------------------- settings ------------------------------ */
   function fillSettings() {
-    $('#set-url').value = settings.apiUrl;
-    $('#set-token').value = settings.token;
     $('#set-new').value = settings.newLimit;
     $('#set-speak').checked = !!settings.autoSpeak;
     if (aiModelList) { fillAiModels(); fillChatModels(); }
@@ -1497,8 +1701,6 @@
     $('#version-label').textContent = `版本 ${CFG.version || '-'}${DEMO ? '（示範模式）' : ''} · ${pending.length} 筆作答待同步`;
   }
   function readSettings() {
-    settings.apiUrl = $('#set-url').value.trim();
-    settings.token = $('#set-token').value.trim();
     settings.newLimit = Math.max(0, Math.min(200, parseInt($('#set-new').value, 10) || 0));
     settings.autoSpeak = $('#set-speak').checked;
     if (aiModelList) {   // 清單沒載入時不要把選擇清掉
@@ -1576,29 +1778,6 @@
     syncError = '';
     sync();
     Wordbook.sync();   // 剛填好 token：把之前只存在本機的收藏補送上去
-  });
-  $('#toggle-token').addEventListener('click', e => {
-    const i = $('#set-token');
-    i.type = i.type === 'password' ? 'text' : 'password';
-    e.target.textContent = i.type === 'password' ? '顯示' : '隱藏';
-  });
-  $('#test-btn').addEventListener('click', async () => {
-    readSettings();
-    setMsg('測試中…', true);
-    try {
-      const st = await apiGet({ action: 'stats' });
-      try {
-        await apiPost({ action: 'auth' });
-      } catch (e) {
-        // An older backend without "auth" still checks the token first, so "unknown action" means the token is valid.
-        if (!(e.code === 400 && /unknown action/.test(e.message))) throw e;
-      }
-      setMsg(`連線成功：Sheet 共 ${st.total} 字，密碼正確，作答可以寫回。`, true);
-      syncError = '';
-      sync();
-    } catch (e) {
-      setMsg(e.code === 401 ? '讀取正常，但密碼不正確（或尚未輸入）。' : '連線失敗：' + e.message, false);
-    }
   });
   $('#clear-cache').addEventListener('click', () => {
     if (pending.length && !confirm(`還有 ${pending.length} 筆作答沒同步，清除快取會保留它們。繼續？`)) return;

@@ -60,6 +60,7 @@
     <nav class="tabs" id="tabs">
       <a class="tab" href="#home" data-view="home">今日練習</a>
       <a class="tab" href="#browse" data-view="browse">單字本</a>
+      <a class="tab" href="#audio" data-view="audio">音檔</a>
       <a class="tab" href="#settings" data-view="settings">設定</a>
     </nav>
 
@@ -184,18 +185,22 @@
       <button class="btn ghost" id="more-btn" type="button" hidden>顯示更多</button>
     </section>
 
+    <!-- 音檔：這台裝置存過的發音（Cache Storage nv-tts-v1），換裝置就沒有 -->
+    <section class="view" id="view-audio" hidden>
+      <div class="seg small audio-seg" id="audio-seg">
+        <button type="button" data-f="sent">例句</button>
+        <button type="button" data-f="word">單字</button>
+      </div>
+      <div class="browse-meta">
+        <p class="muted small browse-count" id="audio-count"></p>
+        <button class="browse-drill" id="audio-all" type="button" hidden></button>
+      </div>
+      <ul class="audio-list" id="audio-list"></ul>
+    </section>
+
     <!-- 設定 -->
     <section class="view" id="view-settings" hidden>
       <form class="settings" id="settings-form" autocomplete="off">
-        <label>API 網址（Apps Script 的 /exec）
-          <input type="url" id="set-url" required>
-        </label>
-        <label>密碼（只存在這台裝置）
-          <div class="row">
-            <input type="password" id="set-token" placeholder="輸入密碼">
-            <button type="button" class="btn ghost" id="toggle-token">顯示</button>
-          </div>
-        </label>
         <label>每天新字數
           <input type="number" id="set-new" min="0" max="200" step="5">
         </label>
@@ -207,7 +212,7 @@
           <select id="set-tts"><option value="eleven">ElevenLabs</option><option value="gemini">Gemini 3.8 Flash TTS</option><option value="device">裝置內建語音</option></select>
         </label>
         <label class="tts-eleven">ElevenLabs 模型
-          <select id="set-tts-model"><option value="eleven_v4_turbo">Eleven v4 Turbo</option><option value="eleven_v4">Eleven v4</option><option value="eleven_flash_v2_5">Eleven Flash v2.5</option></select>
+          <select id="set-tts-model"><option value="eleven_v4_turbo">Eleven v4 Turbo</option><option value="eleven_v4">Eleven v4</option></select>
         </label>
         <label class="tts-eleven">ElevenLabs 聲音
           <select id="set-tts-voice"><option value="">載入聲音清單中…</option></select>
@@ -223,7 +228,6 @@
         </label>
         <div class="row settings-actions">
           <button class="btn primary" type="submit">儲存設定</button>
-          <button class="btn ghost" type="button" id="test-btn">測試連線</button>
         </div>
         <p class="small" id="set-msg"></p>
       </form>
@@ -246,6 +250,10 @@
     <a href="#browse" data-view="browse">
       <span class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
       單字本
+    </a>
+    <a href="#audio" data-view="audio">
+      <span class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span>
+      音檔
     </a>
     <a href="#settings" data-view="settings">
       <span class="bn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>
