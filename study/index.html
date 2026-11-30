@@ -203,14 +203,11 @@
           <input type="checkbox" id="set-speak">
           <span>翻到新卡片時自動唸出單字</span>
         </label>
-        <label>AI 例句模型（由便宜到貴）
+        <label>AI 例句模型
           <select id="set-ai-model"><option value="">載入模型清單中…</option></select>
-          <input type="text" id="set-ai-custom" placeholder="輸入模型代號，例如 gemini-3.5-flash-lite" hidden>
-          <span class="small muted" id="ai-model-note">價格為 Google 付費方案每 100 萬 token 的輸入 / 輸出（美元）；標「免費」的模型用免費額度就能產生。</span>
         </label>
-        <label>AI 對話模型（卡片背面「問 AI」用，可和例句分開選）
+        <label>AI 對話模型
           <select id="set-chat-model"><option value="">載入模型清單中…</option></select>
-          <span class="small muted">對話內容只存在這台裝置，不會寫進 Google Sheets。</span>
         </label>
         <div class="row settings-actions">
           <button class="btn primary" type="submit">儲存設定</button>
@@ -244,6 +241,21 @@
     </a>
   </nav>
 
+  <!-- 入口：這台裝置還沒有 token（或 token 失效）時，先輸入才能使用 -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
+    <form class="gate-card" id="gate-form" autocomplete="off">
+      <img class="gate-icon" src="../assets/icons/icon.svg" alt="">
+      <h1 id="gate-title">輸入 Token 開始使用</h1>
+      <p class="gate-sub" id="gate-sub"></p>
+      <div class="row">
+        <input type="password" id="gate-token" placeholder="貼上 API_TOKEN" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="API Token">
+        <button type="button" class="btn ghost" id="gate-show">顯示</button>
+      </div>
+      <button class="btn primary big" type="submit" id="gate-go">進入</button>
+      <p class="small gate-msg" id="gate-msg" role="alert"></p>
+    </form>
+  </div>
+
   <!-- 問 AI：針對目前這個字的對話（對話只存在這台裝置，後端只負責轉送） -->
   <div class="chat-backdrop" id="chat-backdrop" hidden></div>
   <section class="chat-sheet" id="chat" role="dialog" aria-modal="true" aria-labelledby="chat-title" hidden>
@@ -262,7 +274,7 @@
       <button class="btn primary" type="submit" id="chat-send">送出</button>
     </form>
     <div class="chat-foot">
-      <span class="small muted" id="chat-note"></span>
+      <span></span>
       <button type="button" class="linkish" id="chat-clear">清除這個字的對話</button>
     </div>
   </section>

@@ -27,8 +27,8 @@
  *   AI_MODEL             Claude model, default claude-opus-5-5
  *   AI_EFFORT            Claude effort, default low
  *   NVIDIA_API_KEY       enables NVIDIA API catalog models (build.nvidia.com key, starts with nvapi-)
- *   NVIDIA_MODEL         default mistralai/mistral-large-4-1t-a52b
- *   AI_PROVIDER          gemini | claude | nvidia (default: gemini when GEMINI_API_KEY is set)
+ *   NVIDIA_MODEL         default nvidia/nemotron-3.5-super-vl-120b-a12b
+ *   AI_PROVIDER          gemini | claude | nvidia (default: nvidia when NVIDIA_API_KEY is set, then gemini)
  * The app can also pick the model per request (POST aiExamples {model}); GET ?action=aiModels
  * lists the models this key can use (cached 6 h).
  *   SPREADSHEET_ID       only needed if this script is NOT bound to the spreadsheet
@@ -71,7 +71,7 @@ const CFG = {
   // NVIDIA API catalog (build.nvidia.com): OpenAI-style chat completions, one nvapi- key for every model.
   // Free trial endpoint, rate limited to 40 requests / minute.
   NVIDIA_URL: 'https://integrate.api.nvidia.com/v1/chat/completions',
-  NVIDIA_DEFAULT: 'mistralai/mistral-large-4-1t-a52b',
+  NVIDIA_DEFAULT: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
   NVIDIA_CATALOG: [
     { id: 'mistralai/mistral-large-4-1t-a52b',     label: 'Mistral Large 4',      note: 'NVIDIA 免費試用端點（每分鐘 40 次）；一定會先思考，每個字約 1.5–2 分鐘' },
     { id: 'nvidia/nemotron-3.5-super-vl-120b-a12b', label: 'Nemotron 3.5 Super VL', note: 'NVIDIA 免費試用端點（每分鐘 40 次）；已關閉思考模式以加快速度' },
@@ -520,11 +520,12 @@ function wordRow_(id) {
 }
 
 /** Which AI writes the examples: Script Property AI_PROVIDER = gemini | claude | nvidia.
- *  Without it: Gemini when GEMINI_API_KEY is set, then NVIDIA, otherwise Claude. */
+ *  Without it: NVIDIA (Nemotron 3.5 VL, the user's default since 2026-11-30) when NVIDIA_API_KEY is set,
+ *  then Gemini, otherwise Claude. */
 function aiProvider_() {
   const p = String(prop_('AI_PROVIDER') || '').trim().toLowerCase();
   if (p === 'gemini' || p === 'claude' || p === 'nvidia') return p;
-  return prop_('GEMINI_API_KEY') ? 'gemini' : prop_('NVIDIA_API_KEY') ? 'nvidia' : 'claude';
+  return prop_('NVIDIA_API_KEY') ? 'nvidia' : prop_('GEMINI_API_KEY') ? 'gemini' : 'claude';
 }
 
 function defaultModel_() {

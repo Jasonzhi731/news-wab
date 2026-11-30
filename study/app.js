@@ -35,6 +35,13 @@
     if (s.apiUrl === DEFAULTS.apiUrl) delete s.apiUrl;
     store.set('settings', s);
   };
+  // 2026-11-30 使用者指定：例句與對話預設都改用 Nemotron 3.5 VL；舊裝置存的模型選擇一次性換成新預設
+  if ((settings.defaultsRev || 0) < 2) {
+    settings.aiModel = DEFAULTS.aiModel;
+    settings.chatModel = DEFAULTS.chatModel;
+    settings.defaultsRev = 2;
+    saveSettings();
+  }
 
   let pending = store.get('pending', []);
   let queueData = store.get('queue', null);   // last ?action=due response
@@ -231,6 +238,7 @@
         store.set('pending', pending);
         again = true;
       }
+      if (e.code === 401 && settings.token) showGate('這台裝置存的 token 已失效（可能已更換），請重新輸入。還沒同步的作答會保留。');
       syncError = e.code === 401 ? 'Token 錯誤或未設定：作答先存在這台裝置，到「設定」輸入後會自動同步'
         : e.code === -1 ? '目前離線：連上網路後會自動同步'
         : e.message;
@@ -914,6 +922,7 @@
   $('#done-home').addEventListener('click', () => { location.hash = '#home'; });
 
   document.addEventListener('keydown', e => {
+    if (!$('#gate').hidden) return;                                            // 還沒輸入 token：快捷鍵全部停用
     if (!$('#chat').hidden) { if (e.key === 'Escape') closeChat(); return; }   // 對話開著時，練習快捷鍵全部暫停
     if (!session || $('#view-study').hidden || e.target.matches('input, textarea, select')) return;
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
@@ -958,7 +967,7 @@
     if (!b || !session) return;
     const w = session.cards[session.idx].w;
     const force = b.dataset.ai === 'force';
-    const wait = /mistral/.test(settings.aiModel || '') ? '產生中…（Mistral 會先思考，約 1–2 分鐘）' : '產生中…（約 5–15 秒）';
+    const wait = '產生中…';
     if (force) $('#ai-box').innerHTML = `<button class="ai-btn" disabled>${wait}</button>`;
     else { b.disabled = true; b.textContent = wait; }
     const body = { action: 'aiExamples', id: w.id, force };
@@ -992,43 +1001,29 @@
       store.set('aiModels', aiModelList);
       aiDefault = r.default || aiDefault;
       store.set('aiDefault', aiDefault);
-      fillAiModels(r.default);
+      fillAiModels();
     } catch (e) {
-      if (aiModelList) fillAiModels('');
+      if (aiModelList) fillAiModels();
       else sel.innerHTML = '<option value="">（讀不到模型清單：後端還沒更新，或目前離線）</option>';
     }
     fillChatModels();
   }
 
-  function fillAiModels(backendDefault) {
+  // 選單只列模型名稱（使用者 2026-11-30：價格、免費／付費、說明一律不顯示）
+  function modelOptions(current) {
+    const list = aiModelList || [];
+    const extra = current && !list.some(m => m.id === current) ? `<option value="${esc(current)}">${esc(current)}</option>` : '';
+    return list.map(m => `<option value="${esc(m.id)}">${esc(m.label)}</option>`).join('') + extra;
+  }
+  // 沒選過（''）時顯示後端預設那一個
+  const pickModel = cur => cur || aiDefault || ((aiModelList || [])[0] || {}).id || '';
+
+  function fillAiModels() {
     const sel = $('#set-ai-model');
-    const fmt = m => {
-      if (m.provider === 'claude') return `${m.label}（Claude）`;
-      if (m.provider === 'nvidia') return `${m.label}（NVIDIA）　免費試用${aiBlocked[m.id] ? '・你的金鑰不能用' : ''}`;
-      const tags = [m.free ? '免費' : '需付費', aiBlocked[m.id] ? '你的金鑰不能用' : m.listed === false ? '你的金鑰看不到' : ''].filter(Boolean).join('・');
-      return `${m.label}　$${m.in.toFixed(2)} / $${m.out.toFixed(2)}　${tags}`;
-    };
-    const known = aiModelList.some(m => m.id === settings.aiModel);
-    sel.innerHTML = `<option value="">後端預設${backendDefault ? `（${esc(modelName(backendDefault))}）` : ''}</option>` +
-      aiModelList.map(m => `<option value="${esc(m.id)}">${esc(fmt(m))}</option>`).join('') +
-      '<option value="__custom">自訂模型代號…</option>';
-    sel.value = !settings.aiModel ? '' : known ? settings.aiModel : '__custom';
-    $('#set-ai-custom').hidden = sel.value !== '__custom';
-    if (sel.value === '__custom') $('#set-ai-custom').value = settings.aiModel;
-    showModelNote();
+    const cur = pickModel(settings.aiModel);
+    sel.innerHTML = modelOptions(cur);
+    sel.value = cur;
   }
-
-  function showModelNote() {
-    const m = (aiModelList || []).find(x => x.id === $('#set-ai-model').value);
-    $('#ai-model-note').textContent = m && m.note ? `${m.label}：${m.note}`
-      : '價格為 Google 付費方案每 100 萬 token 的輸入 / 輸出（美元）；標「免費」的模型用免費額度就能產生；標「NVIDIA」的模型用 build.nvidia.com 的免費金鑰。';
-  }
-
-  $('#set-ai-model').addEventListener('change', e => {
-    $('#set-ai-custom').hidden = e.target.value !== '__custom';
-    if (e.target.value === '__custom') $('#set-ai-custom').focus();
-    showModelNote();
-  });
 
   /* ------------------------- 問 AI（單字對話窗） ------------------------- */
   // 對話只存在這台裝置（localStorage nv-chat）；後端 action=chat 只負責把問題轉給模型，不寫入 Sheets
@@ -1038,8 +1033,6 @@
   let chatWord = null;
   let chatBusy = false;
   const chatCount = w => ((chatLogs[w.id] && chatLogs[w.id].m) || []).filter(m => m.role === 'user').length;
-  const isSlow = id => /mistral/.test(id || '');
-  const chatModelId = () => settings.chatModel || aiDefault;
 
   function saveChats() {
     const ids = Object.keys(chatLogs).sort((a, b) => (chatLogs[b].t || 0) - (chatLogs[a].t || 0));
@@ -1062,22 +1055,10 @@
     return out.join('');
   }
 
-  function chatModelLabel(m) {
-    return m.label + (m.provider === 'nvidia' ? '（NVIDIA）' : m.provider === 'claude' ? '（Claude）' : '');
-  }
-
   function fillChatModels() {
-    const list = aiModelList || [];
-    const opts = `<option value="">後端預設${aiDefault ? `（${esc(modelName(aiDefault))}）` : ''}</option>` +
-      list.map(m => `<option value="${esc(m.id)}">${esc(chatModelLabel(m))}</option>`).join('') +
-      (settings.chatModel && !list.some(m => m.id === settings.chatModel)
-        ? `<option value="${esc(settings.chatModel)}">${esc(settings.chatModel)}</option>` : '');
-    ['#set-chat-model', '#chat-model'].forEach(s => { const el = $(s); el.innerHTML = opts; el.value = settings.chatModel || ''; });
-    updateChatNote();
-  }
-
-  function updateChatNote() {
-    $('#chat-note').textContent = isSlow(chatModelId()) ? 'Mistral 會先思考，每次回答約 1–2 分鐘' : '對話只存在這台裝置';
+    const cur = pickModel(settings.chatModel);
+    const opts = modelOptions(cur);
+    ['#set-chat-model', '#chat-model'].forEach(s => { const el = $(s); el.innerHTML = opts; el.value = cur; });
   }
 
   function renderChat() {
@@ -1089,7 +1070,7 @@
       msgs.map(m => m.role === 'user'
         ? `<div class="bubble me">${esc(m.content)}</div>`
         : `<div class="bubble ai">${mdLite(m.content)}${m.model ? `<span class="by">${esc(modelName(m.model))}</span>` : ''}</div>`).join('') +
-      (chatBusy ? `<div class="bubble ai typing">思考中…${isSlow(chatModelId()) ? '（Mistral 約 1–2 分鐘）' : ''}</div>` : '');
+      (chatBusy ? '<div class="bubble ai typing">思考中…</div>' : '');
     $('#chat-suggest').innerHTML = chatBusy ? '' : CHAT_SUGGEST
       .filter(q => !msgs.some(m => m.role === 'user' && m.content === q))
       .slice(0, msgs.length ? 3 : 5)
@@ -1183,7 +1164,6 @@
     settings.chatModel = e.target.value;
     saveSettings();
     $('#set-chat-model').value = settings.chatModel;
-    updateChatNote();
     renderChat();
   });
 
@@ -1415,7 +1395,7 @@
     $('#set-token').value = settings.token;
     $('#set-new').value = settings.newLimit;
     $('#set-speak').checked = !!settings.autoSpeak;
-    if (aiModelList) { fillAiModels(''); fillChatModels(); }
+    if (aiModelList) { fillAiModels(); fillChatModels(); }
     loadAiModels();
     $('#set-msg').textContent = '';
     $('#version-label').textContent = `版本 ${CFG.version || '-'}${DEMO ? '（示範模式）' : ''} · ${pending.length} 筆作答待同步`;
@@ -1425,11 +1405,10 @@
     settings.token = $('#set-token').value.trim();
     settings.newLimit = Math.max(0, Math.min(200, parseInt($('#set-new').value, 10) || 0));
     settings.autoSpeak = $('#set-speak').checked;
-    const am = $('#set-ai-model').value;
-    if (am !== '' || aiModelList) {   // 清單沒載入時不要把選擇清掉
-      settings.aiModel = am === '__custom' ? $('#set-ai-custom').value.trim().toLowerCase() : am;
+    if (aiModelList) {   // 清單沒載入時不要把選擇清掉
+      settings.aiModel = $('#set-ai-model').value;
+      settings.chatModel = $('#set-chat-model').value;
     }
-    if (aiModelList) settings.chatModel = $('#set-chat-model').value;
     saveSettings();
   }
   function setMsg(text, ok) {
@@ -1476,6 +1455,60 @@
     toast('已清除快取（設定與待同步作答保留）');
   });
 
+  /* ----------------------------- token 入口 ----------------------------- */
+  // 每台裝置第一次使用（或 token 失效）時先輸入 token；通過 auth 檢查才存進這台裝置
+  function showGate(reason) {
+    if (DEMO || !$('#gate').hidden) return;
+    $('#gate-sub').textContent = reason || '第一次在這台裝置使用，請貼上 Apps Script「指令碼屬性」裡的 API_TOKEN。只會存在這台裝置，之後不用再輸入。';
+    $('#gate-token').value = '';
+    $('#gate-msg').textContent = '';
+    $('#gate').hidden = false;
+    document.body.classList.add('gated');
+    closeLookup();
+    if (!matchMedia('(pointer: coarse)').matches) setTimeout(() => $('#gate-token').focus(), 50);
+  }
+  function hideGate() {
+    $('#gate').hidden = true;
+    document.body.classList.remove('gated');
+  }
+
+  $('#gate-show').addEventListener('click', e => {
+    const i = $('#gate-token');
+    i.type = i.type === 'password' ? 'text' : 'password';
+    e.target.textContent = i.type === 'password' ? '顯示' : '隱藏';
+  });
+  $('#gate-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const token = $('#gate-token').value.trim();
+    const msg = $('#gate-msg');
+    if (!token) { msg.textContent = '請先貼上 token'; msg.className = 'small gate-msg err'; return; }
+    const prev = settings.token;
+    settings.token = token;
+    $('#gate-go').disabled = true;
+    msg.textContent = '驗證中…';
+    msg.className = 'small gate-msg';
+    let offline = false;
+    try {
+      await apiPost({ action: 'auth' });
+    } catch (err) {
+      if (err.code === -1) offline = true;   // 離線時先收下，連上網路同步時若不對會再跳出來
+      else {
+        settings.token = prev;
+        msg.textContent = err.code === 401 ? 'Token 不正確，請確認是否完整複製（不要有空白）。' : '驗證失敗：' + err.message;
+        msg.className = 'small gate-msg err';
+        $('#gate-go').disabled = false;
+        return;
+      }
+    }
+    $('#gate-go').disabled = false;
+    saveSettings();
+    hideGate();
+    toast(offline ? '目前離線，token 先存起來，連上網路後再驗證' : 'Token 正確，開始練習吧！', 2600);
+    syncError = '';
+    sync();
+    Wordbook.sync();   // 收藏用同一把 token，補送之前只存在本機的收藏
+  });
+
   /* ------------------------------- boot -------------------------------- */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(() => { /* not fatal */ });
@@ -1503,6 +1536,7 @@
     history.replaceState(null, '', location.pathname + (DEMO ? '?demo' : '') + '#home');
   }
 
+  if (!settings.token) showGate();
   updateSyncUI();
   fillSrcSelect();
   loadReports().then(() => { if (settings.src !== 'all') selectSource(settings.src); });
