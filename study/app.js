@@ -962,7 +962,7 @@
       if (session && session.cards[session.idx].w.id === w.id) $('#ai-box').innerHTML = aiHtml(w);
     } catch (err) {
       if (err.code === 404 && body.model) { aiBlocked[body.model] = Date.now(); store.set('aiBlocked', aiBlocked); }
-      const msg = err.code === 501 ? 'AI 尚未設定：在 Apps Script 的「指令碼屬性」加入 GEMINI_API_KEY 後即可使用。'
+      const msg = err.code === 501 ? `AI 尚未設定：在 Apps Script 的「指令碼屬性」加入 ${/\//.test(body.model || '') ? 'NVIDIA_API_KEY' : 'GEMINI_API_KEY'} 後即可使用。`
         : err.code === 401 ? '需要先到「設定」輸入 token。'
         : err.code === -1 ? '目前離線，連上網路再試。'
         : '產生失敗：' + err.message;
@@ -991,6 +991,7 @@
     const sel = $('#set-ai-model');
     const fmt = m => {
       if (m.provider === 'claude') return `${m.label}（Claude）`;
+      if (m.provider === 'nvidia') return `${m.label}（NVIDIA）　免費試用${aiBlocked[m.id] ? '・你的金鑰不能用' : ''}`;
       const tags = [m.free ? '免費' : '需付費', aiBlocked[m.id] ? '你的金鑰不能用' : m.listed === false ? '你的金鑰看不到' : ''].filter(Boolean).join('・');
       return `${m.label}　$${m.in.toFixed(2)} / $${m.out.toFixed(2)}　${tags}`;
     };
@@ -1007,7 +1008,7 @@
   function showModelNote() {
     const m = (aiModelList || []).find(x => x.id === $('#set-ai-model').value);
     $('#ai-model-note').textContent = m && m.note ? `${m.label}：${m.note}`
-      : '價格為 Google 付費方案每 100 萬 token 的輸入 / 輸出（美元）；標「免費」的模型用免費額度就能產生。';
+      : '價格為 Google 付費方案每 100 萬 token 的輸入 / 輸出（美元）；標「免費」的模型用免費額度就能產生；標「NVIDIA」的模型用 build.nvidia.com 的免費金鑰。';
   }
 
   $('#set-ai-model').addEventListener('change', e => {

@@ -24,7 +24,9 @@
  *   ANTHROPIC_API_KEY    enables aiExamples with Claude instead
  *   AI_MODEL             Claude model, default claude-opus-5-5
  *   AI_EFFORT            Claude effort, default low
- *   AI_PROVIDER          gemini | claude (default: gemini when GEMINI_API_KEY is set)
+ *   NVIDIA_API_KEY       enables NVIDIA API catalog models (build.nvidia.com key, starts with nvapi-)
+ *   NVIDIA_MODEL         default mistralai/mistral-large-4-1t-a52b
+ *   AI_PROVIDER          gemini | claude | nvidia (default: gemini when GEMINI_API_KEY is set)
  * The app can also pick the model per request (POST aiExamples {model}); GET ?action=aiModels
  * lists the models this key can use (cached 6 h).
  *   SPREADSHEET_ID       only needed if this script is NOT bound to the spreadsheet
@@ -73,6 +75,14 @@ const CFG = {
     { id: 'gemini-4-carbon',        label: 'Gemini 4 Carbon',         in: 4.00, out: 20.00, free: false, note: '11/30 前 $2 / $10' },
   ],
   ANTHROPIC_VERSION: '2026-10-21',
+  // NVIDIA API catalog (build.nvidia.com): OpenAI-style chat completions, one nvapi- key for every model.
+  // Free trial endpoint, rate limited to 40 requests / minute.
+  NVIDIA_URL: 'https://integrate.api.nvidia.com/v1/chat/completions',
+  NVIDIA_DEFAULT: 'mistralai/mistral-large-4-1t-a52b',
+  NVIDIA_CATALOG: [
+    { id: 'mistralai/mistral-large-4-1t-a52b',     label: 'Mistral Large 4',      note: 'NVIDIA 免費試用端點（每分鐘 40 次）；1T 參數 MoE，回應較慢' },
+    { id: 'nvidia/nemotron-3.5-super-vl-120b-a12b', label: 'Nemotron 3.5 Super VL', note: 'NVIDIA 免費試用端點（每分鐘 40 次）；已關閉思考模式以加快速度' },
+  ],
 };
 
 /* ============================== HTTP entry points ============================== */
@@ -514,25 +524,38 @@ function wordRow_(id) {
   return { sh, header, col, r, row };
 }
 
-/** Which AI writes the examples: Script Property AI_PROVIDER = gemini | claude.
- *  Without it: Gemini when GEMINI_API_KEY is set, otherwise Claude. */
+/** Which AI writes the examples: Script Property AI_PROVIDER = gemini | claude | nvidia.
+ *  Without it: Gemini when GEMINI_API_KEY is set, then NVIDIA, otherwise Claude. */
 function aiProvider_() {
   const p = String(prop_('AI_PROVIDER') || '').trim().toLowerCase();
-  if (p === 'gemini' || p === 'claude') return p;
-  return prop_('GEMINI_API_KEY') ? 'gemini' : 'claude';
+  if (p === 'gemini' || p === 'claude' || p === 'nvidia') return p;
+  return prop_('GEMINI_API_KEY') ? 'gemini' : prop_('NVIDIA_API_KEY') ? 'nvidia' : 'claude';
 }
 
-/** '' (use the default) or a model id like gemini-2.5-flash-lite / claude-haiku-5-5. */
+function defaultModel_() {
+  const p = aiProvider_();
+  if (p === 'gemini') return prop_('GEMINI_MODEL') || CFG.GEMINI_DEFAULT;
+  if (p === 'nvidia') return prop_('NVIDIA_MODEL') || CFG.NVIDIA_DEFAULT;
+  return prop_('AI_MODEL') || 'claude-opus-5-5';
+}
+
+/** '' (use the default) or a model id like gemini-2.5-flash-lite / claude-haiku-5-5 /
+ *  mistralai/mistral-large-4-1t-a52b (NVIDIA catalog ids are publisher/model). */
 function cleanModel_(m) {
   m = String(m || '').trim().toLowerCase().replace(/^models\//, '');
   if (!m) return '';
-  if (!/^(gemini|claude)-[a-z0-9][a-z0-9.\-]{0,60}$/.test(m)) throw apiError_(400, 'unknown model: ' + m);
+  if (!/^(gemini|claude)-[a-z0-9][a-z0-9.\-]{0,60}$/.test(m) &&
+      !/^[a-z0-9][a-z0-9_\-]{0,40}\/[a-z0-9][a-z0-9._\-]{0,80}$/.test(m)) throw apiError_(400, 'unknown model: ' + m);
   return m;
 }
 
 function callAi_(w, model) {
-  if (model) return /^claude-/.test(model) ? callClaude_(w, model) : callGemini_(w, model);
-  return aiProvider_() === 'gemini' ? callGemini_(w) : callClaude_(w);
+  if (model) {
+    if (model.indexOf('/') > 0) return callNvidia_(w, model);
+    return /^claude-/.test(model) ? callClaude_(w, model) : callGemini_(w, model);
+  }
+  const p = aiProvider_();
+  return p === 'gemini' ? callGemini_(w) : p === 'nvidia' ? callNvidia_(w) : callClaude_(w);
 }
 
 /** Models the app can offer, cheapest first: the curated Gemini 2.5/3/4 catalog (each marked whether
@@ -545,7 +568,7 @@ function aiModels_(refresh) {
   }
   const out = {
     provider: aiProvider_(),
-    default: aiProvider_() === 'gemini' ? (prop_('GEMINI_MODEL') || CFG.GEMINI_DEFAULT) : (prop_('AI_MODEL') || 'claude-opus-5-5'),
+    default: defaultModel_(),
     priced: '2026-11-27',
     models: [],
   };
@@ -564,6 +587,9 @@ function aiModels_(refresh) {
   if (prop_('ANTHROPIC_API_KEY')) {
     [['claude-haiku-5-5', 'Claude Haiku 5.5'], ['claude-sonnet-5-5', 'Claude Sonnet 5.5'], ['claude-opus-5-5', 'Claude Opus 5.5']]
       .forEach(([id, label]) => out.models.push({ id, label, provider: 'claude', listed: null }));
+  }
+  if (prop_('NVIDIA_API_KEY')) {
+    CFG.NVIDIA_CATALOG.forEach(m => out.models.push(Object.assign({ provider: 'nvidia', free: true, listed: null }, m)));
   }
   if (cache) cache.put('aiModels', JSON.stringify(out), 6 * 3600);
   return out;
@@ -585,7 +611,13 @@ function aiUserText_(w) {
 
 function parseExamples_(text) {
   let parsed;
-  try { parsed = JSON.parse(text); } catch (err) { throw apiError_(502, 'model did not return JSON'); }
+  try { parsed = JSON.parse(text); } catch (err) {
+    // Models without strict JSON mode may wrap the object in ```json fences, prose or <think> blocks
+    const t = String(text || '').replace(/<think>[\s\S]*?<\/think>/g, '');
+    const a = t.indexOf('{'), b = t.lastIndexOf('}');
+    if (a < 0 || b < a) throw apiError_(502, 'model did not return JSON');
+    try { parsed = JSON.parse(t.slice(a, b + 1)); } catch (err2) { throw apiError_(502, 'model did not return JSON'); }
+  }
   const ex = (parsed.examples || []).filter(e => e && e.en);
   if (!ex.length) throw apiError_(502, 'model returned no examples');
   return ex.map(e => ({ en: String(e.en), zh: String(e.zh || ''), field: String(e.field || '') }));
@@ -659,6 +691,71 @@ function callGemini_(w, pick) {
   if (cand.finishReason === 'MAX_TOKENS') throw apiError_(502, 'model output was cut off (max tokens)');
   const text = ((cand.content && cand.content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
   return { model: body.modelVersion || model, examples: parseExamples_(text) };
+}
+
+/* ---- NVIDIA API catalog (build.nvidia.com, OpenAI-compatible chat completions) ---- */
+function callNvidia_(w, pick) {
+  const key = prop_('NVIDIA_API_KEY');
+  if (!key) throw apiError_(501, 'AI not configured: set NVIDIA_API_KEY in Script Properties');
+  const model = pick || prop_('NVIDIA_MODEL') || CFG.NVIDIA_DEFAULT;
+  const schema = {
+    type: 'object',
+    required: ['examples'],
+    properties: {
+      examples: {
+        type: 'array',
+        items: {
+          type: 'object',
+          required: ['en', 'zh', 'field'],
+          properties: { en: { type: 'string' }, zh: { type: 'string' }, field: { type: 'string' } },
+        },
+      },
+    },
+  };
+  const payload = {
+    model,
+    messages: [
+      { role: 'system', content: AI_SYSTEM_ +
+        ' Reply with JSON only, in this shape: {"examples":[{"en":"...","zh":"...","field":"..."}]}' },
+      { role: 'user', content: aiUserText_(w) },
+    ],
+    max_tokens: 4000,
+    temperature: 0.6,
+    top_p: 0.95,
+    stream: false,
+    response_format: { type: 'json_schema', json_schema: { name: 'examples', schema } },
+  };
+  // Nemotron reasons by default; switch it off so a card answers in seconds, not a minute
+  if (/nemotron/.test(model)) payload.chat_template_kwargs = { enable_thinking: false };
+  const send = p => UrlFetchApp.fetch(CFG.NVIDIA_URL, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + key, Accept: 'application/json' },
+    payload: JSON.stringify(p),
+    muteHttpExceptions: true,
+  });
+  let res = send(payload);
+  // A model or endpoint without structured output: retry once and rely on the prompt + lenient parsing
+  if ((res.getResponseCode() === 400 || res.getResponseCode() === 422) && /response_format|json_schema|guided/i.test(res.getContentText())) {
+    delete payload.response_format;
+    res = send(payload);
+  }
+  const code = res.getResponseCode();
+  let body;
+  try { body = JSON.parse(res.getContentText()); } catch (err) { body = {}; }
+  if (code !== 200) {
+    const e = body.error;
+    const msg = (e && (e.message || e)) || body.detail || body.title || res.getContentText().slice(0, 300);
+    if (code === 401 || code === 403) throw apiError_(502, 'NVIDIA API key 無效或沒有權限：請到 build.nvidia.com 重新產生金鑰（nvapi- 開頭）');
+    if (code === 429) throw apiError_(429, 'NVIDIA 免費端點每分鐘限 40 次，稍後再試');
+    if (code === 404) throw apiError_(404, '這把金鑰不能使用 ' + model + '（模型不存在或已下架），請到「設定」換一個模型');
+    throw apiError_(502, 'NVIDIA API ' + code + ': ' + String(typeof msg === 'string' ? msg : JSON.stringify(msg)).slice(0, 300));
+  }
+  const choice = (body.choices || [])[0] || {};
+  if (choice.finish_reason === 'length') throw apiError_(502, 'model output was cut off (max tokens)');
+  if (choice.finish_reason === 'content_filter') throw apiError_(422, 'model declined to generate examples for this word');
+  const text = (choice.message && choice.message.content) || '';
+  return { model: model, examples: parseExamples_(text) };
 }
 
 /* ---- Claude ---- */
