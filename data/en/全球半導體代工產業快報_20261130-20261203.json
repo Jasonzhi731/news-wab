@@ -1,0 +1,352 @@
+{
+  "source": "全球半導體代工產業快報_20261130-20261203.xlsx",
+  "news": {
+    "1": {
+      "entity": "TSMC (2330) / NVIDIA (NVDA) / Apple (AAPL)",
+      "title": "TSMC Unveils Roadmap Through 2029 at Its First Munich OIP Forum: Most Customers Reportedly to Move from N2P and N2U Straight to A14, with A16 Aimed at AI; NVIDIA Rumored to Overtake Apple as First A16 Customer",
+      "summary": "Citing Germany's ComputerBase, TrendForce reported on Nov 30 that TSMC held its Open Innovation Platform (OIP) forum in Munich for the first time and laid out its process roadmap through 2029: A16 enters production in 2027, N2U and A14 arrive in 2028, and A13 and A12 follow in 2029. According to TSMC's published specifications, N2U delivers 4% higher performance at the same power or 10% lower power versus N2P; A16, which adopts Super Power Rail backside power delivery, offers up to about 10% higher performance or about 20% lower power versus N2P; and A14 offers up to 14% higher performance or 23% lower power versus N2P, with SRAM density rising 1.28x to about 48 Mb per square millimeter. TechNews added on Dec 2, citing market sources, that the long-standing practice of Apple launching each new node may change: NVIDIA is expected to become the first A16 customer with its next-generation Feynman GPU, while Apple may skip A16 and become the first A14 customer; AMD is reportedly evaluating A14 for its Zen 7 server processors.",
+      "metric": "A16: production 2027, +10% performance or -20% power vs. N2P; N2U: 2028, +4% or -10%; A14: 2028, +14% or -23%, SRAM density 1.28x (~48 Mb/mm²); A13 and A12: 2029",
+      "impact": "Last period TSMC said its A14 PDK 0.9 was ready (prior issue #8). This roadmap suggests A16 will become an AI-only node while mainstream customers stay on the 2nm family until A14, extending the 2nm family's life cycle and supporting utilization into 2028. If NVIDIA replaces Apple as the lead customer, it also shows that pricing power and priority for TSMC's leading-edge capacity now belong to AI accelerators.",
+      "conf": "Unconfirmed (process specifications and timing were presented by TSMC at OIP; NVIDIA leading A16, Apple skipping A16 and AMD adopting A14 are market rumors)",
+      "vocab": [
+        ["roadmap", "藍圖、路線圖"],
+        ["pricing power", "定價權", "fin"],
+        ["life cycle", "生命週期"],
+        ["utilization", "產能利用率", "fin"],
+        ["lead customer", "首發客戶、主要客戶"],
+        ["backside power delivery", "背面供電"],
+        ["evaluating", "評估中（evaluate 進行式）"]
+      ]
+    },
+    "2": {
+      "entity": "Samsung Foundry (005930.KS) / Amazon (AMZN) / Google / TSMC (2330)",
+      "title": "TSMC 3nm Crunch Spills Over: Korean Media Say Samsung Could Become Second Foundry for Amazon's Graviton6 and Google's Axion3 Server CPUs from 2028",
+      "summary": "Citing Korea's Economy Tribune and industry sources, TrendForce reported on Nov 30 that Samsung Foundry could become a second foundry for Arm-based server CPUs such as Amazon's Graviton6 and Google's Axion3, both expected to launch as early as the second half of 2027, with Samsung expected to win production volumes from 2028. Brokerage estimates cited in the report put unmet demand for TSMC's 3nm wafers at about 600,000 wafers in 2026; TSMC's 3nm capacity is projected to grow about 40% in 2027, with NVIDIA taking 55% to 60% of it next year. Separately, NewsPim reported that Samsung expects utilization of its 8nm and more advanced nodes to exceed 100% in 2027, is expanding 8nm, 4nm and 2nm capacity, and expects the number of 2nm projects secured in 2026 to more than double from last year.",
+      "metric": "Graviton6, Axion3: launch as early as 2H27, Samsung volume production from 2028; TSMC 3nm unmet demand ~600,000 wafers in 2026; 3nm capacity +~40% in 2027 with NVIDIA taking 55%-60%; Samsung 8nm-and-below utilization >100% in 2027",
+      "impact": "This echoes last period's report that TSMC's 3nm and CoWoS capacity are both tight as Amazon competes for Trainium supply (prior issue #10). With NVIDIA booking more than half of 3nm output, cloud providers' general-purpose CPUs are being pushed toward Samsung, making TSMC's capacity shortage Samsung Foundry's most realistic opening to win orders.",
+      "conf": "Unconfirmed (Korean media citing industry and brokerage sources; Samsung, Amazon and Google have not announced it)",
+      "vocab": [
+        ["unmet demand", "未被滿足的需求"],
+        ["brokerage", "券商"],
+        ["second foundry", "第二代工來源"],
+        ["volume production", "量產"],
+        ["capacity shortage", "產能短缺"],
+        ["spills over", "外溢（spill over 第三人稱）"],
+        ["booking", "預訂、包下（book 進行式）"]
+      ]
+    },
+    "3": {
+      "entity": "Xinde Semiconductor / TSMC (2330)",
+      "title": "US Export Controls Speed Up Localization: Newly Listed Chinese Packager Xinde Says Its 2.5D Advanced Packaging Is Close to Taiwan's, Sees Capacity Shortage Through at Least 2028",
+      "summary": "Citing an interview with the South China Morning Post, TechNews reported on Nov 30 that Zhang Guodong, chairman of Chinese packaging firm Xinde Semiconductor, said the gap between China and Taiwan in advanced packaging such as 2.5D is small, with yield and reliability 'very close'. Xinde listed in Hong Kong in early November and closed up more than 28% on its debut, becoming the city's first listed company focused on advanced packaging. Founded in 2020, it offers QFN, BGA, LGA, WLP and 2.5D/3D packaging; according to its prospectus, revenue grew to RMB 1 billion last year but it posted a full-year loss of RMB 483.1 million. About 70% of the IPO proceeds will fund expansion in Nanjing and Yangzhou, and domestic equipment already accounts for more than 50% of its tools. Zhang expects AI orders to replace lower-margin consumer orders and sees the advanced packaging capacity shortage lasting until at least 2028.",
+      "metric": "Xinde: +28% on Hong Kong debut; revenue RMB 1B last year, net loss RMB 483.1M; ~70% of IPO proceeds for Nanjing and Yangzhou expansion; domestic equipment >50%",
+      "impact": "After the US Commerce Department tightened licensing for overseas fabs making advanced chips for Chinese designers, packaging demand for China's AI chips is being forced to stay onshore. Xinde's claim that its 2.5D is close to Taiwan's is a self-assessment, but it shows a Chinese alternative to TSMC's CoWoS taking shape, complementing the shift by Chinese cloud firms to domestic chips (item 13).",
+      "conf": "Unconfirmed (the technology gap is the Xinde chairman's own assessment; revenue and loss figures are from the prospectus)",
+      "vocab": [
+        ["prospectus", "公開發行說明書"],
+        ["IPO proceeds", "首次公開發行募得資金"],
+        ["debut", "上市首日、首次亮相"],
+        ["lower-margin", "毛利較低的"],
+        ["localization", "在地化、本土化"],
+        ["self-assessment", "自我評估"],
+        ["onshore", "境內的、本土的"]
+      ]
+    },
+    "4": {
+      "entity": "ASML (ASML) / US Congress / Dutch government",
+      "title": "US MATCH Act Would Ban ASML's Immersion DUV Sales and Even Servicing in China: JPMorgan Sees ASML's 2028 Revenue Falling About 10% Short; EU and Dutch Prime Minister Push Back Hard",
+      "summary": "Citing a JPMorgan report, Cnyes reported on Nov 30 that the MATCH Act under consideration in the US Congress would restrict ASML from selling immersion DUV tools to China and ban servicing of such tools already installed there. If enacted, ASML's 2028 revenue could come in about 10% below expectations; in a worst case, about half of service revenue from China's installed immersion DUV base could be affected, and Chinese demand for lower-end tools could fall by about a third. JPMorgan kept its Overweight rating and a target price of EUR 2,100; ASML shares have fallen about a third from their June high, taking valuation to its lowest since 1997. Several EU members said on Dec 1 that they oppose the bill and that Europe's own export controls already work, and Dutch Prime Minister Rob Jetten said in Paris on Dec 2 that the unilateral, extraterritorial measure is 'extremely unwise', as the Netherlands seeks a unified EU position. According to Bloomberg, the bill has heavyweight bipartisan support and could be passed as part of a defense bill.",
+      "metric": "ASML 2028 revenue: ~10% below expectations (JPMorgan); worst case ~50% of China immersion DUV service revenue and ~1/3 of lower-end tool demand at risk; JPMorgan target price EUR 2,100; shares down ~1/3 from June high",
+      "impact": "A servicing ban would put real pressure on utilization of Chinese fabs' existing DUV tools, extending the impact from new capacity to the installed mature-node capacity of SMIC, Hua Hong and others. It also contrasts with ASML's CEO opposing a blanket DUV ban on China last period (prior issue #4), showing a widening US-Europe divide over equipment controls.",
+      "conf": "Confirmed (JPMorgan report and the Dutch Prime Minister's public remarks; the bill is still under congressional review and has not passed)",
+      "vocab": [
+        ["target price", "目標價", "fin"],
+        ["valuation", "評價、估值", "fin"],
+        ["Overweight rating", "加碼評等"],
+        ["service revenue", "維修服務收入"],
+        ["extraterritorial", "具域外效力的"],
+        ["bipartisan", "兩黨的"],
+        ["enacted", "（法案）生效、通過（enact 過去分詞）"],
+        ["installed base", "已裝機台數"]
+      ]
+    },
+    "5": {
+      "entity": "ASML (ASML) / Albany NanoTech, New York State",
+      "title": "High NA EUV Lithography Center Opens in Albany, New York, as ASML's EXE:5200B Completes First Exposure and First Wafers",
+      "summary": "New York State announced on Nov 30 that the High NA EUV lithography center in Albany has opened, and ASML's EXE:5200B scanner has completed its first exposure and processed its first batch of wafers. The tool still needs to complete qualification before it is opened to partners, so this is a research milestone rather than new production capacity. The scanner raises numerical aperture from 0.33 on current EUV to 0.55, and ASML specifies an imaging resolution of 8 nanometers (a tool resolution, not a process node). The center uses a joint-development model with participants including IBM, Micron, Tokyo Electron and Applied Materials; the US$10 billion figure cited by the state is the total of a public-private program announced in 2023, with US$1 billion from the state and US$9 billion from industry partners.",
+      "metric": "EXE:5200B: NA 0.33 to 0.55, 8nm resolution; first exposure and first wafers done; program total US$10B (state US$1B plus industry US$9B, announced 2023)",
+      "impact": "High NA EUV is the key tool for Intel 14A (item 12) and for nodes beyond TSMC's A14. A US research center running wafers should shorten the learning curve for US customers and toolmakers, and, like the larger photomask effort by TSMC and ASML (item 7), it is part of the next generation of lithography infrastructure.",
+      "conf": "Confirmed (official New York State announcement)",
+      "vocab": [
+        ["milestone", "里程碑"],
+        ["public-private", "公私合作的"],
+        ["qualification", "驗證、認證"],
+        ["joint-development", "共同開發的"],
+        ["learning curve", "學習曲線"],
+        ["numerical aperture", "數值孔徑"],
+        ["infrastructure", "基礎建設"]
+      ]
+    },
+    "6": {
+      "entity": "Nexchip (688249) / PSMC Holding",
+      "title": "Nexchip Chairman and Former PSMC President Alex Wang Reportedly Died of a Heart Problem on Nov 26, the Second Unexpected Death Among the PSMC Group's Management Recently",
+      "summary": "TechNews reported on Dec 1 that Wang Chi-kuo (Alex Wang), former president of PSMC Holding and chairman of Chinese foundry Nexchip (688249), died early on Nov 26 after sudden heart trouble, according to a notice reportedly posted by his sister and circulating online; a memorial service is scheduled for Dec 22 in Taipei. The article said he is the second member of the PSMC group's management team to die unexpectedly in recent months. Wang had 36 years of experience in semiconductor R&D and management; before joining PSMC in 2005 he was general manager of Winbond's memory products group, and he had founded Programmable Microelectronics in Silicon Valley and worked at Fairchild, Intel and Samsung. He served the PSMC group for more than 20 years.",
+      "metric": "Date of death: Nov 26, 2026 (reported); memorial on Dec 22, 2026; 36 years in the industry, more than 20 years with the PSMC group",
+      "impact": "Nexchip, which grew out of PSMC's technology licensing, is China's third-largest pure-play foundry, focused on mature nodes for DDIC and CIS. The choice of successor and governance arrangements after its chairman's sudden death will affect its technology cooperation with PSMC and its expansion pace, so the company's follow-up announcements are worth watching.",
+      "conf": "Unconfirmed (the death was reported based on a family notice circulating online; no formal Nexchip announcement had been seen as of compilation)",
+      "vocab": [
+        ["governance", "公司治理"],
+        ["successor", "接任者"],
+        ["pure-play foundry", "純晶圓代工廠"],
+        ["technology licensing", "技術授權"],
+        ["compilation", "彙整、編輯"],
+        ["memorial service", "追思禮"],
+        ["unexpectedly", "意外地"]
+      ]
+    },
+    "7": {
+      "entity": "TSMC (2330) / ASML (ASML) / HOYA / DNP / Lasertec",
+      "title": "First Photomask Size Change in 30 Years: Nikkei Says TSMC and ASML Are Developing 6x12-Inch EUV Masks, Targeting a Pilot Line by 2031 and Commercial Use by 2033",
+      "summary": "Citing Nikkei, TechNews reported on Dec 1 that ASML and TSMC are working together to enlarge the photomasks used in EUV scanners, expanding today's 6-inch square mask to a 6-by-12-inch rectangle, with Japanese mask blank makers HOYA, Dai Nippon Printing (DNP) and Lasertec also joining development. A larger mask covers more area per exposure, which is expected to double the productivity of the exposure step. The two companies plan to build a pilot line for large masks by 2031 and put the new scanners into practical use by 2033. If successful, it would be the first major change to mask specifications in more than 30 years; the article also said Samsung and Intel support the effort, without citing a source.",
+      "metric": "Mask size: 6x6 inches to 6x12 inches; exposure productivity ~2x; pilot line by 2031, commercialization by 2033",
+      "impact": "AI chip die sizes are approaching the current reticle limit. Larger masks would directly raise output per tool and reduce the need to stitch large chips, effectively adding EUV capacity, and would reshape specifications across the mask blank, inspection equipment and mask pod supply chain.",
+      "conf": "Unconfirmed (Nikkei report; TSMC and ASML have not issued a formal announcement; Samsung and Intel participation is unsourced)",
+      "vocab": [
+        ["productivity", "生產效率"],
+        ["pilot line", "試產線"],
+        ["commercialization", "商業化"],
+        ["reticle limit", "光罩尺寸上限"],
+        ["output per tool", "單機產出"],
+        ["specifications", "規格"],
+        ["reshape", "重塑"]
+      ]
+    },
+    "8": {
+      "entity": "South Korea / Samsung Electronics (005930.KS) / SK hynix (000660.KS)",
+      "title": "South Korea's November Chip Exports Soar 259% to US$62.98 Billion, Lifting Total Exports to a Record; Asian Stocks Notch Longest Winning Streak in Over Two Months",
+      "summary": "Cnyes reported on Dec 1 that South Korea's semiconductor exports jumped 259% in November to US$62.98 billion, pushing total exports to a record high. Helped by a recovery in AI trading sentiment and chip demand, Asian stocks rose for a fourth straight session on Dec 1, the longest winning streak since Sep 22. The MSCI Asia Pacific Index rose as much as 1.2% intraday, led by TSMC, SK hynix and Samsung Electronics, while Korea's KOSPI gained 2.3%. Chinese and Hong Kong stocks lagged as manufacturing PMI stayed below the expansion threshold; analysts cautioned that doubts remain over how AI capital spending translates into profits and that markets could consolidate in December.",
+      "metric": "Korea's November chip exports: US$62.98B (+259% YoY); KOSPI +2.3% on Dec 1; Asian stocks up four sessions in a row",
+      "impact": "Korean chip exports are dominated by memory, so the surge mainly reflects soaring DRAM and HBM contract prices. Much higher memory profits will support Samsung's ability to invest in foundry expansion (items 2 and 20) and are consistent with JPMorgan's view last period that the chip upcycle can last until 2028 (prior issue #14).",
+      "conf": "Confirmed (official Korean November export statistics as relayed by Cnyes; the government press release was not reviewed)",
+      "vocab": [
+        ["winning streak", "連漲紀錄"],
+        ["trading sentiment", "交易情緒"],
+        ["intraday", "盤中", "fin"],
+        ["consolidate", "盤整"],
+        ["capital spending", "資本支出", "fin"],
+        ["contract prices", "合約價", "fin"],
+        ["expansion threshold", "榮枯線"],
+        ["upcycle", "上行周期"]
+      ]
+    },
+    "9": {
+      "entity": "TSMC (2330) / The White House / NVIDIA (NVDA)",
+      "title": "Trump to Attend Groundbreaking for Phase 5 of TSMC's Arizona Expansion on Dec 4, with C.C. Wei Leading Four Co-COOs; US Media Say Jensen Huang and Elon Musk May Join",
+      "summary": "TechNews reported on Dec 1 that US President Donald Trump will travel to Phoenix, Arizona, on Dec 4 to attend the groundbreaking for Phase 5 of TSMC's Arizona expansion. TSMC Chairman C.C. Wei will attend with Executive Vice Presidents and Co-COOs Y.P. Chyn and Y.J. Mii and Senior Vice Presidents and Deputy Co-COOs Cliff Hou and Kevin Zhang, along with suppliers, customers and partners. Citing an anonymous source quoted by US outlet MS NOW, Commercial Times reported on Dec 3 that Trump and NVIDIA CEO Jensen Huang are considering appearing together, and Tesla CEO Elon Musk may also attend. The article said TSMC added another US$100 billion in July 2026, bringing its total US investment commitment to US$265 billion; the White House said the expansion is expected to create 10,000 direct jobs and about 11,000 indirect jobs, with more than 12,000 construction jobs already on site.",
+      "metric": "Groundbreaking: Phase 5 in Phoenix on Dec 4, 2026; TSMC's total US commitment US$265B (US$100B added in Jul 2026); 10,000 direct jobs, ~11,000 indirect, >12,000 construction jobs",
+      "impact": "With Jensen Huang repeatedly testifying to Congress over export controls and the Megaspeed case this period, Trump personally breaking ground for TSMC politically reinforces the 'AI chips made in America' narrative. For TSMC, continued US expansion also means overseas fabs will keep diluting gross margin beyond 2028.",
+      "conf": "Unconfirmed (Trump's attendance and TSMC's delegation are media reports; Huang and Musk appearing together comes from an anonymous source; the US$100B addition was not sourced in the article)",
+      "vocab": [
+        ["groundbreaking", "動土典禮"],
+        ["investment commitment", "投資承諾"],
+        ["gross margin", "毛利率", "fin"],
+        ["diluting", "稀釋（dilute 進行式）"],
+        ["narrative", "敘事、論述"],
+        ["testifying", "作證（testify 進行式）"],
+        ["indirect jobs", "間接就業機會"]
+      ]
+    },
+    "10": {
+      "entity": "NVIDIA (NVDA) / Ibiden (4062.T) / Unimicron (3037) / Kinsus (3189) / Intel Foundry (INTC)",
+      "title": "NVIDIA CFO: Wafers and Advanced Packaging Secured One to Two Years Out, IC Substrate Planning Stretches Beyond Five Years; Ibiden Reportedly Eyes Up to ¥2 Trillion Expansion with Some Capacity for Intel EMIB",
+      "summary": "Speaking at the UBS Technology and AI conference on Dec 1, NVIDIA CFO Colette Kress explained that within its roughly US$390 billion of purchase commitments, NVIDIA prioritizes wafers, advanced packaging and memory for current products over the next one to two years, while IC substrate planning can extend beyond five years so suppliers can prepare capacity early. In Taiwan, NVIDIA signed a capacity reservation agreement with Unimicron in October, with added supply from 2Q27 and planned capacity reached by mid-2028, and expanded cooperation with Kinsus in November, with new equipment starting production in 2H27. Ibiden's Ogaki plant is supported by NVIDIA prepayments and will ramp from 1Q28; on Nov 30 Ibiden approved about ¥171.5 billion of equipment investment, with production starting from April 2030. Citing Commercial Times, TrendForce reported on Dec 1 that Ibiden's total expansion could reach ¥2 trillion across four new buildings, with some capacity going to high-end substrates for Intel's EMIB (its Oct 29 disclosure earmarked about ¥151 billion for CPU substrates contributing from 2H29), and lead times for some FC-BGA equipment have stretched from about six months to 30 months.",
+      "metric": "NVIDIA purchase commitments ~US$390B; substrate planning horizon 5+ years; Unimicron added supply 2Q27, full capacity mid-2028; Kinsus 2H27; Ibiden approved ¥171.5B on Nov 30 (output from Apr 2030), total expansion up to ¥2T; FC-BGA tool lead time 6 to 30 months",
+      "impact": "NVIDIA locking up wafers, CoWoS and memory for one to two years, and substrates for more than five, is consistent with Kinsus's NT$60.17 billion ABF expansion last period (prior issue #12) and shows the AI supply chain has shifted from scrambling for spot supply to long-term contracts with prepayments. Ibiden allocating capacity to Intel EMIB also gives Intel's advanced packaging (item 12) substrate backing.",
+      "conf": "Confirmed (Kress's conference remarks, NVIDIA's deals with Unimicron and Kinsus, and Ibiden's ¥171.5B investment are official; the ¥2T total and EMIB allocation are media reports citing industry sources)",
+      "vocab": [
+        ["purchase commitments", "採購承諾"],
+        ["capacity reservation", "產能預留"],
+        ["prepayments", "預付款"],
+        ["lead times", "交期"],
+        ["planning horizon", "規劃期"],
+        ["spot supply", "現貨供應"],
+        ["earmarked", "指定用於（earmark 過去式）"],
+        ["ramp", "量產爬坡"]
+      ]
+    },
+    "11": {
+      "entity": "TSMC (2330) / FUJIFILM / Kinik (1560) / Song Sheng (7768) / Group Up (6664) / C Sun (2467)",
+      "title": "FUJIFILM Opens New Hsinchu Plant: TSMC's Chang Says Materials Hold the Key to the Next Generation as A16 Backside Power Lifts CMP Steps to 77; Shift from CoWoS to Rectangular CoPoS Drives New Panel-Level PI and Tool Specs",
+      "summary": "FUJIFILM held a completion ceremony on Dec 1 for its new FUJIFILM Electronic Materials plant in Hukou, Hsinchu, where TSMC Vice President Chang Hsun-ming said advanced processes push physical limits every day and materials are now key to unlocking the next generation of chips. Commercial Times reported on Dec 2 that industry data show the number of CMP (chemical mechanical polishing) steps rising from 30-40 at 5nm and 50-60 at N3E and N2P to 77 at A16, while diamond disk life falls from about 8,000 uses at 8-inch mature nodes and 2,000-3,000 at 12-inch to only about 600 at advanced nodes. FUJIFILM has invested about ¥25 billion in the Hsinchu plant since 2023, with trial production planned for April 2027, mass production in 2028 and capacity more than doubling; its local supply ratio in Taiwan already exceeds 70%. Kinik's monthly diamond disk capacity has passed 60,000 units, targeting 70,000 by end-2026 and 95,000 by end-2027. Another report said TSMC's advanced packaging is moving from round-wafer CoWoS to rectangular-panel CoPoS; FUJIFILM unveiled a panel-level dry-film photosensitive polyimide (PSPI) roadmap featuring curing below 190°C and PFAS-free formulas, and coating is shifting from spin coating to slit coating and dry-film lamination, benefiting toolmakers such as Group Up, C Sun and Yield Engineering.",
+      "metric": "CMP steps: 30-40 at 5nm to 50-60 at N3E/N2P to 77 at A16; diamond disk life: ~8,000 uses at 8-inch to ~600 at advanced nodes; FUJIFILM Hsinchu plant ~¥25B, trial output Apr 2027, mass production 2028; Kinik capacity >60,000 units/month (95,000 by end-2027)",
+      "impact": "A16's backside power (item 1) sharply raises CMP steps and shortens consumable life, meaning material costs and consumable usage per wafer climb steeply with each node, part of the cost basis for TSMC's leading-edge price hikes. CoPoS extends the materials and tooling battleground from wafers to panels, giving Taiwanese toolmakers a chance to ride TSMC's advanced packaging expansion.",
+      "conf": "Confirmed (the plant opening and Chang's speech were public events; CMP step and consumable data are industry and analyst statistics)",
+      "vocab": [
+        ["consumables", "耗材"],
+        ["cost basis", "成本基礎"],
+        ["price hikes", "漲價", "fin"],
+        ["mass production", "量產"],
+        ["completion ceremony", "竣工典禮"],
+        ["local supply ratio", "在地供應比重"],
+        ["battleground", "戰場"]
+      ]
+    },
+    "12": {
+      "entity": "Intel Foundry (INTC)",
+      "title": "Intel Pushes on Two Fronts: 18A-P and 14A Court External Customers as Granite Rapids Server CPU Output Set to Rise Sharply in 2027; 14A Could Be Paused Without a Major Outside Customer",
+      "summary": "Cnyes reported on Dec 2 that Intel CFO David Zinsner said the company is increasingly confident about attracting external customers to 18A-P and 14A, while it accelerates server CPU supply with a goal of sharply increasing Granite Rapids Xeon output in 2027. Intel's third-quarter Data Center and AI (DCAI) revenue was US$7.318 billion, up 78% year on year, and server shipments rose 10%, yet demand still exceeds supply. Intel will expand Intel 3 output in Ireland and shift some Oregon resources originally meant for 18A to Intel 3, with the new capacity starting production in 2H27. On process technology, 18A-P began risk production in June 2026, Intel released the 14A 0.9 PDK to some customers in October, and 14A is planned for risk production in 2H27 and a high-volume ramp in 2028; 18A yields improved by double digits quarter on quarter in Q3. CEO Lip-Bu Tan estimates the server CPU market could grow from about US$40 billion to more than US$200 billion over five years, but Intel warned in its filings that it may pause 14A if it cannot win a sizable external customer.",
+      "metric": "DCAI Q3 revenue US$7.318B (+78% YoY); server shipments +10% YoY; new Intel 3 capacity in 2H27; 18A-P risk production Jun 2026; 14A risk production 2H27, volume ramp 2028; server CPU market US$40B to >US$200B",
+      "impact": "With server CPU demand outrunning supply, Intel is redirecting some 18A resources back to Intel 3 for its own products, showing its fabs prioritize internal profitability. The condition that 14A will be paused without customers means whether Intel Foundry can become a second source beyond TSMC hinges on signing a large external customer before 2027 (compare Samsung courting cloud CPU orders in item 2).",
+      "conf": "Confirmed (public remarks by Intel's CFO and CEO and its financial filings)",
+      "vocab": [
+        ["year on year", "年增、與去年同期相比"],
+        ["demand exceeds supply", "供不應求"],
+        ["risk production", "風險試產"],
+        ["profitability", "獲利能力"],
+        ["filings", "（向主管機關提交的）財報文件"],
+        ["sizable", "具規模的"],
+        ["redirecting", "轉移、改變用途（redirect 進行式）"],
+        ["court", "爭取、拉攏"]
+      ]
+    },
+    "13": {
+      "entity": "Tencent (0700.HK) / Alibaba (9988.HK) / ByteDance / NVIDIA (NVDA) / SMIC (0981.HK)",
+      "title": "Reuters: Tencent, Alibaba and ByteDance Shift 2027 NVIDIA Budgets Toward Chinese Chips, with Tencent Weighing Moving Up to Half; Limited Domestic Capacity and Curbs on TSMC and SMIC Manufacturing Make the Compute Gap Hard to Fill",
+      "summary": "Citing Reuters and people familiar with the matter, Cnyes reported on Dec 2 that after the US tightened AI chip export controls, Tencent, Alibaba and ByteDance are reallocating part of their 2027 budgets for NVIDIA chips and compute services toward Chinese chips and computing equipment. Tencent is considering shifting up to half of the budget it had earmarked for renting and buying NVIDIA chips to domestic suppliers (it had planned to spend at least RMB 30 billion on NVIDIA chips next year); Alibaba is considering more spending on its T-Head unit, while ByteDance is increasing spending on its own AI chips and continuing to buy from Huawei and Cambricon. However, domestic chip capacity is limited and manufacturing by TSMC, Samsung and SMIC is also constrained, so the transition may not quickly fill the gap. Sources said overall AI investment by Chinese cloud providers will slow, with Tencent's total spending next year expected to be below this year's, and Alibaba CEO Eddie Wu said on Nov 19 that the company may lower its long-term 20GW data center capacity target.",
+      "metric": "Tencent: planned ≥RMB 30B on NVIDIA chips in 2027, considering moving up to half to domestic suppliers; Alibaba: may cut its 20GW long-term data center target",
+      "impact": "The shift in Chinese AI chip demand to domestic suppliers should most directly benefit SMIC's advanced nodes, but SMIC's 7nm and 5nm capacity is limited by equipment controls (and would be squeezed further if the MATCH Act in item 4 passes), so demand will show up as a 'localization premium' and pressure to expand. For TSMC, China's share of revenue has already declined, so the impact of this shift is limited.",
+      "conf": "Unconfirmed (Reuters citing people familiar with the matter; Tencent, Alibaba and ByteDance have not announced it)",
+      "vocab": [
+        ["reallocating", "重新分配（reallocate 進行式）"],
+        ["budget", "預算", "fin"],
+        ["compute", "算力"],
+        ["localization premium", "國產化溢價"],
+        ["export controls", "出口管制"],
+        ["people familiar with the matter", "知情人士"],
+        ["constrained", "受限的"]
+      ]
+    },
+    "14": {
+      "entity": "TSMC (2330) / UMC (2303) / PSMC (6770) / Philadelphia Semiconductor Index (SOX)",
+      "title": "Taiwan Stocks Rise 420 Points Then Fall 288 with Intraday Swings Over 1,700 Points; Foreign Investors Sell More Than 57,000 Lots of UMC over Two Days and Buy TSMC on Dec 2; SOX Jumps 4.71% on Dec 1 Before Falling 2.59% on Dec 2",
+      "summary": "TWSE data show the TAIEX surged as much as 1,171.45 points intraday on Dec 1 before paring gains to close at 41,540.04, up 420.49 points (+1.02%), with TSMC flat at NT$2,280. On Dec 2 the index gapped up to as high as 42,655.36, then turned negative with an intraday range of 1,771 points, closing down 288.03 points (-0.69%) at 41,252.01, while TSMC bucked the trend, rising 1.32% to NT$2,310. The three major institutional investors were net buyers of NT$26.544 billion on Dec 1 (investment trusts NT$24.584 billion) and net sellers of NT$1.048 billion on Dec 2. On Dec 2 foreign investors sold memory and mature-node foundry stocks while buying 6,172 lots of TSMC; foreign investors sold a combined 57,560 lots of UMC over the two days (closing at NT$92.90, -2.00% on Dec 2), and sold 9,308 lots of PSMC on Dec 2 (closing at NT$52.80, -4.00%). In the US, the Philadelphia Semiconductor Index rose 2.74% on Nov 30 and another 4.71% on Dec 1 to 9,883.19, with TSMC's ADR up 3.54% to US$378.32 and Tower up 11.03% on Dec 1, before the SOX fell 2.59% on Dec 2 as AI stocks came under renewed selling pressure.",
+      "metric": "TAIEX: 41,540.04 (+1.02%, Dec 1) to 41,252.01 (-0.69%, Dec 2); TSMC NT$2,310 (+1.32%); foreign investors bought 6,172 lots of TSMC on Dec 2 and sold 57,560 lots of UMC over two days; SOX 9,883.19 (+4.71%, Dec 1) to 9,626.80 (-2.59%, Dec 2)",
+      "impact": "After last period's post-election surge of 1,811 points (prior issue #17), the rebound ran into overhead supply from trapped holders and turned choppy. Foreign investors clearly bought TSMC while selling mature nodes, showing money remains concentrated in the leading-edge leader and cooling appetite for last period's Vanguard and PSMC price-hike story (prior issues #15 and #18).",
+      "conf": "Confirmed (TWSE closing and institutional trading data, Yahoo Finance US closing prices)",
+      "vocab": [
+        ["paring gains", "漲幅收斂（pare 進行式）"],
+        ["gapped up", "跳空開高（gap up 過去式）", "fin"],
+        ["bucked the trend", "逆勢（buck 過去式）", "fin"],
+        ["net buyers", "淨買方、買超者", "fin"],
+        ["institutional investors", "法人", "fin"],
+        ["investment trusts", "投信", "fin"],
+        ["selling pressure", "賣壓"],
+        ["overhead supply", "上檔套牢賣壓"]
+      ]
+    },
+    "15": {
+      "entity": "AWSC (8086)",
+      "title": "AWSC November Revenue NT$400 Million, Down 5.5% MoM and 4.53% YoY, as January-November Revenue of NT$4.607 Billion Rises 24.73%; Analysts Say Q4 Orders Are Fully Booked",
+      "summary": "AWSC reported self-compiled November revenue of NT$400 million on Dec 2, down 5.5% month on month and 4.53% year on year; January-November consolidated revenue totaled NT$4.607 billion, up 24.73% year on year. Although the market had expected a seasonal smartphone slowdown in the fourth quarter, analysts said AWSC's Q4 orders are fully booked, helped by rising share in China's handset market and better-than-expected shifts of mid-to-high-end handset PA orders from Korean customers, so Q4 revenue could beat Q3. Non-PA products such as optical communication VCSELs and gallium arsenide solar cells are starting to contribute in Q4, and its drone WiFi PA customers have grown from one or two to four or five. Internally, the company aims to cut the share of handset and WiFi PA revenue to below 60% from 2027.",
+      "metric": "November revenue NT$400M (MoM -5.5%, YoY -4.53%); Jan-Nov NT$4.607B (YoY +24.73%); drone customers from 1-2 to 4-5; PA revenue share target <60% from 2027",
+      "impact": "AWSC is the first tracked foundry to report November revenue this period, and the yearly decline mainly reflects the handset PA off-season and a high base last year. Compound semiconductor foundries are shifting from handset PAs toward optical communications and low-earth-orbit satellites (compare WIN Semiconductors in item 16), and the speed of that revenue mix shift will determine their 2027 valuations.",
+      "conf": "Confirmed (company-reported self-compiled November revenue; order and revenue outlook are analysts' views)",
+      "vocab": [
+        ["consolidated revenue", "合併營收", "fin"],
+        ["month on month", "月增、與上月相比"],
+        ["fully booked", "訂單全滿"],
+        ["seasonal", "季節性的"],
+        ["high base", "高基期"],
+        ["revenue mix", "營收組合", "fin"],
+        ["self-compiled", "自結的"]
+      ]
+    },
+    "16": {
+      "entity": "WIN Semiconductors (3105) / SpaceX",
+      "title": "WIN Semiconductors Rides Low-Earth-Orbit Satellite and Optical Themes, Hitting Limit-Up on Dec 1 and Gaining Another 5.03% to NT$564 on Dec 2; Plans to Introduce 6-Inch GaN in 2027",
+      "summary": "TWSE data show WIN Semiconductors closed limit-up (+9.93%) at NT$537 on Dec 1 and gained another 5.03% to NT$564 on Dec 2 even as the broader market turned lower. Cnyes reported on Dec 2 that the US Federal Communications Commission (FCC) conditionally approved at the end of last month SpaceX's plan to launch up to 1 million satellites to build an orbital data center network called Starmind, lifting satellite-related stocks. WIN continues to expand its 4-inch gallium nitride (GaN) capacity and plans to introduce a 6-inch GaN process to customers in 2027, targeting aerospace, satellite communications and infrastructure. Commercial Times added on Dec 3 that WIN makes laser components for Lumentum and is rumored to have won orders for high-speed optical receiver photodiodes. Analysts said SpaceX's actual launch pace and commercialization progress are key indicators, and WIN's shareholding structure is still adjusting after its pullback from a previous high.",
+      "metric": "WIN: NT$537 (+9.93%, limit-up on Dec 1) to NT$564 (+5.03%, Dec 2); FCC approved up to 1 million SpaceX satellites; 6-inch GaN process in 2027",
+      "impact": "Demand for GaAs and GaN foundry services is shifting from handset PAs to optical lasers and satellite RF, echoing Marvell's acquisition of Lumentum and doubling optical demand in item 18. WIN's October revenue rose 31.88% year on year, so both the theme and fundamentals are improving, though share price volatility has clearly widened.",
+      "conf": "Confirmed (TWSE closing data; the 6-inch GaN plan is cited by analysts; the PD order is a rumor)",
+      "vocab": [
+        ["limit-up", "漲停", "fin"],
+        ["fundamentals", "基本面", "fin"],
+        ["volatility", "波動"],
+        ["pullback", "回檔、修正", "fin"],
+        ["shareholding structure", "籌碼結構、持股結構"],
+        ["conditionally", "有條件地"],
+        ["indicators", "指標"]
+      ]
+    },
+    "17": {
+      "entity": "Hua Hong Semiconductor (1347.HK) / Hua Hong Grace (688347) / Shanghai Huali Microelectronics HLMC",
+      "title": "Hua Hong Grace Completes RMB 7.556 Billion Supporting Fundraising to Upgrade Huali Micro's Technology and Specialty Process R&D as the HLMC Restructuring Nears Completion",
+      "summary": "Citing Hua Hong Grace's issuance report, TrendForce reported on Dec 3 that the company has completed its private placement to raise supporting funds, issuing about 59.006 million shares at RMB 128.06 each for gross proceeds of RMB 7.556 billion and net proceeds of about RMB 7.496 billion after expenses. Investors include E Fund, China Asset Management and Southern Asset Management, as well as foreign institutions such as UBS, J.P. Morgan Securities and Morgan Stanley International. The placement supports the acquisition of a 97.4988% stake in Shanghai Huali Microelectronics (HLMC); the asset transfer and share registration were completed in September 2026, making HLMC a wholly owned subsidiary. The funds will go toward HLMC's technology upgrade and renovation, specialty process R&D and industrialization, working capital and debt repayment.",
+      "metric": "Gross proceeds RMB 7.556B (net ~RMB 7.496B); issue price RMB 128.06, ~59.006M shares; acquisition of 97.4988% of HLMC (transfer completed Sep 2026)",
+      "impact": "With HLMC folded in, the group's 12-inch mature and specialty capacity is consolidated into the listed entity and will keep upgrading with these proceeds. Against the backdrop of Chinese customers accelerating domestic substitution (item 13) and a possible US ban on DUV servicing (item 4), both the urgency and policy support for Hua Hong to expand local mature capacity are rising, creating long-term substitution pressure on Taiwanese mature-node foundries such as UMC and Vanguard that serve Chinese customers.",
+      "conf": "Confirmed (company issuance report)",
+      "vocab": [
+        ["private placement", "私募、特定對象發行"],
+        ["gross proceeds", "募資總額"],
+        ["net proceeds", "募資淨額"],
+        ["working capital", "營運資金"],
+        ["debt repayment", "償還債務"],
+        ["wholly owned subsidiary", "全資子公司"],
+        ["substitution", "替代"],
+        ["issue price", "發行價"]
+      ]
+    },
+    "18": {
+      "entity": "Marvell (MRVL) / AWS (AMZN) / TSMC (2330) / Alchip (3661)",
+      "title": "AI ASIC Double Bill: Marvell Raises FY2028 Revenue Outlook Above US$22 Billion, Up More Than 80%, with TSMC as Sole Leading-Edge Foundry Extending to 2nm; AWS Trainium4 Delivers 10x Compute and Reportedly Uses TSMC 2nm",
+      "summary": "Marvell reported record fiscal 2027 third-quarter revenue of US$3.155 billion, up 15% quarter on quarter and 52% year on year, with data center revenue of US$2.65 billion, up 75% and accounting for 84% of the total. It guided fourth-quarter revenue to US$3.9 billion (plus or minus 5%) and adjusted EPS of US$1.38-1.56, raised its fiscal 2028 revenue outlook to more than US$22 billion, up more than 80%, with custom silicon revenue expected to more than double, and pulled forward the target to complete its acquisition of Lumentum (implied enterprise value of about US$115 billion) from 1H28 to before end-2027. The company said supply chain capacity remains tight and the upgrade relies on supplier support and capacity prepayments; Commercial Times said TSMC is Marvell's sole foundry for leading-edge wafers and the partnership now extends to 2nm. Separately, AWS CEO Matt Garman said at re:Invent on Dec 1 that Trainium4 delivers 10 times the FP4 compute and 5 times the memory bandwidth of its predecessor, with servers entering production in 2H27, and reiterated plans to deploy another 2 million NVIDIA GPUs over two years; Alchip is reportedly Trainium4's sole physical design partner, with the main die on TSMC 2nm targeting mass production by the end of next year.",
+      "metric": "Marvell FY27Q3: revenue US$3.155B (QoQ +15%, YoY +52%), data center US$2.65B (YoY +75%); Q4 guidance US$3.9B ±5%; FY28 revenue >US$22B (YoY >80%); Trainium4: 10x FP4 compute, 5x bandwidth, production in 2H27",
+      "impact": "ASIC vendors' raised guidance translates directly into demand for TSMC's 3nm, 2nm and CoWoS, and capacity prepayments have become the ticket to secure supply, consistent with NVIDIA's long-term lock-ins in item 10. Trainium4 and Marvell's XPUs both converging on 2nm also explains why most customers stay on the 2nm family (item 1) and why general-purpose CPUs are being pushed to Samsung (item 2).",
+      "conf": "Confirmed (Marvell's results and guidance and AWS's keynote are official; details of TSMC 2nm cooperation and Alchip's role are media reports and unnamed sources)",
+      "vocab": [
+        ["guidance", "財測", "fin"],
+        ["adjusted EPS", "調整後每股盈餘"],
+        ["revenue outlook", "營收展望"],
+        ["enterprise value", "企業價值"],
+        ["capacity prepayments", "產能預付款"],
+        ["custom silicon", "客製化晶片"],
+        ["quarter on quarter", "季增、與上季相比"],
+        ["reiterated", "重申（reiterate 過去式）", "fin"]
+      ]
+    },
+    "19": {
+      "entity": "Rapidus",
+      "title": "Nikkei: Rapidus to Postpone Mass Production of High-End AI Chips Until Baseline Chips Are in Volume Production, Delaying Full-Scale Output to Fiscal 2028",
+      "summary": "Nikkei Asia reported exclusively on Dec 3 (07:48 Japan time) that Japanese foundry Rapidus will begin mass-producing ultra-high-performance semiconductors for AI only after establishing volume production of its baseline chips, reflecting technical challenges; the report's subheading said full-scale output has been delayed to fiscal 2028 (April 2028 to March 2029). Bloomberg reported on Nov 10 that Rapidus had yet to demonstrate working 2nm SRAM, and Jiji Press reported on Nov 11 that 2nm mass production could slip by about a year; Rapidus said in November it remains fully committed to starting mass production in the second half of fiscal 2027. As of compilation, Rapidus had not responded to the Nikkei report.",
+      "metric": "Full-scale output of high-end AI chips: delayed to fiscal 2028; original 2nm mass production target: 2H of fiscal 2027",
+      "impact": "Following November reports that SRAM had not passed and mass production could slip a year (Nov 9-12 issue), Nikkei now points to a later timeline for high-end AI chips. With TSMC's A16 and A14 scheduled for 2027-2028 (item 1) and Intel 14A ramping in 2028 (item 12), Rapidus's window to win AI chip customers is narrowing.",
+      "conf": "Unconfirmed (Nikkei exclusive not confirmed by Rapidus; the full article is paywalled, so only the lead and subheading could be verified)",
+      "vocab": [
+        ["postpone", "延後"],
+        ["fiscal 2028", "2028 會計年度"],
+        ["full-scale output", "全面量產"],
+        ["exclusively", "獨家地"],
+        ["slip", "（時程）延誤、下滑"],
+        ["paywalled", "在付費牆後的"],
+        ["baseline", "基礎的、基準的"]
+      ]
+    },
+    "20": {
+      "entity": "Samsung Foundry (005930.KS) / Tesla (TSLA)",
+      "title": "(Background: Reported Nov 8) Korean Media Say Samsung's Taylor, Texas Fab 1 Could Start Trial Runs as Early as Mid-to-Late December, Ahead of 2027 Mass Production of Tesla's AI6 Chips",
+      "summary": "Citing industry sources, The Korea Herald reported on Nov 8 that Samsung Electronics is preparing to begin trial runs at its new fab in Taylor, Texas, in mid-to-late December, though Samsung has not confirmed the date; Samsung Austin Semiconductor is hiring engineers for etch, metallization and ion implantation. Samsung spokesperson Michele Glaze confirmed in late October that Taylor Fab 1 is expected to be fully operational by year-end, with capacity ramping in 2027. The fab will produce Tesla's next-generation AI6 chips under a US$16.5 billion supply agreement, with mass production planned for 2H27, about two years later than the original 2H24 target. According to TrendForce, Samsung held a 5.9% share of global foundry revenue in the second quarter, versus TSMC's 72.5% (listed as background because the report predates this period).",
+      "metric": "Taylor Fab 1: trial runs mid-to-late December (unconfirmed), mass production 2H27; Tesla AI6 supply agreement US$16.5B; Samsung 2Q26 foundry share 5.9% vs. TSMC 72.5%",
+      "impact": "This period falls in the month Taylor Fab 1 is expected to start trial runs. Read together with Samsung courting Amazon and Google server CPU orders as a second source (item 2), whether Samsung Foundry can deliver stable 2nm yields on US soil will determine its real ability to absorb TSMC's overflow orders.",
+      "conf": "Background (original report dated Nov 8, 2026, before this period; the trial-run date comes from industry sources and is unconfirmed by Samsung)",
+      "vocab": [
+        ["trial runs", "試營運、試產"],
+        ["supply agreement", "供應協議"],
+        ["market share", "市占率", "fin"],
+        ["overflow orders", "外溢訂單"],
+        ["fully operational", "全面運作"],
+        ["yields", "良率"],
+        ["absorb", "承接、吸收"]
+      ]
+    }
+  }
+}
