@@ -1,0 +1,341 @@
+{
+  "source": "全球半導體代工產業快報_20261204-20261207.xlsx",
+  "news": {
+    "1": {
+      "entity": "UMC (2303) / WIN Semiconductors (3105)",
+      "title": "UMC November Revenue NT$24.95B, Down 1.0% MoM and Up 17.5% YoY, With Jan-Nov Revenue of NT$254.157B Up 16.4%; WIN Semiconductors November Revenue NT$2.104B, Up 2.3% MoM and 29.9% YoY",
+      "summary": "UMC (2303) reported on Dec 4 that November consolidated revenue came in at NT$24.95 billion, down 1.0% from October and up 17.5% year on year; cumulative revenue for the first 11 months reached NT$254.157 billion, up 16.4% YoY. Compound semiconductor foundry leader WIN Semiconductors (3105) reported November consolidated revenue of NT$2.104 billion on the same day, up 2.3% month on month and 29.9% YoY; January-November revenue totaled NT$19.867 billion, up 32.2% YoY. Both companies released their November figures within this period, while TSMC, Vanguard and PSMC customarily report November revenue around Dec 9-10, outside this window.",
+      "metric": "UMC Nov revenue NT$24.95B (MoM -1.0%, YoY +17.5%), Jan-Nov NT$254.157B (YoY +16.4%); WIN Nov revenue NT$2.104B (MoM +2.3%, YoY +29.9%), Jan-Nov NT$19.867B (YoY +32.2%)",
+      "impact": "UMC's monthly revenue has edged down for a second straight month (October NT$25.198B, -0.6%) while YoY growth holds at 17%-18%, consistent with concerns in item 12 of this issue that a shrinking 22/28nm share may cap 2027 price increases; WIN, driven by LEO satellites and optical communications (see prior issue #16), grew nearly 30% YoY and outpaced AWSC (prior issue #15), extending the divergence within compound semiconductors.",
+      "conf": "Confirmed (company monthly revenue announcements)",
+      "vocab": [
+        ["consolidated revenue", "合併營收", "fin"],
+        ["month on month", "月增／月減（與上月相比）"],
+        ["cumulative revenue", "累計營收"],
+        ["customarily", "依慣例地"],
+        ["divergence", "分化、背離"],
+        ["outpaced", "超越、成長快於"],
+        ["edged down", "小幅下滑"]
+      ]
+    },
+    "2": {
+      "entity": "Intel Foundry (INTC)",
+      "title": "Intel Unveils Advanced Packaging Roadmap: EMIB and Foveros Shipments Top 150 Million Units, 9x-Reticle EMIB-T Product Taped Out and in Pilot Production, Penang PG18 to Open in Jan 2027 With About US$2.7B Investment Over 2027-2028",
+      "summary": "Intel Foundry's executive vice president for advanced packaging and back-end manufacturing laid out the company's latest packaging roadmap: (1) EMIB has been in volume production for nearly a decade, and combined EMIB and Foveros shipments have exceeded 150 million units; the next-generation EMIB-T with through-silicon vias (TSVs) has completed its first customer tape-out and is expected to begin ramping in 2027, with publicly disclosed partners including AWS, Cisco and Microsoft (the Microsoft engagement involves EMIB). (2) While the industry's mainstream volume packages are about 4-5 times the reticle size, Intel has taped out a 9x-reticle (about 120x120mm) customer product and started initial pilot production using more than 20 EMIB-T bridges, with yields ahead of the year-end target; next it will push to 12-14x reticle and develop a 240x240mm quarter-panel package exceeding 40x reticle. (3) It provided more than 20 test vehicles in 2026 and has opened singulated die test services to external foundry customers. (4) Its co-packaged optics (CPO) roadmap spans three generations: the first-generation 2D photonic integrated circuit is complete, the second adds vertical beam coupling compatible with Foveros and EMIB with development targeted for 2028, and the third integrates multilayer waveguides into glass substrates. (5) The main structure of its PG18 advanced packaging plant in Penang, Malaysia is nearly complete, with an opening ceremony planned for January 2027 and roughly US$2.7 billion to be invested in tools during 2027-2028.",
+      "metric": "EMIB + Foveros cumulative shipments >150M units; EMIB-T first customer tape-out, ramp in 2027; 9x reticle (~120x120mm, >20 EMIB-T bridges) in pilot production; next 12-14x reticle and 240x240mm quarter panel (>40x reticle); PG18 opens Jan 2027, ~US$2.7B investment 2027-2028",
+      "impact": "Intel is positioning EMIB-T as a larger, lower-cost alternative to TSMC's 14x-reticle CoWoS-L path (see Goldman's forecast in item 13), but Google reportedly returned to TSMC over EMIB-T yields in the prior issue, and item 17 shows TSMC developing an EMIB-like technology in response; Intel's emphasis that 9x-reticle yields are ahead of schedule is a key selling point for winning external customers.",
+      "conf": "Confirmed (public presentation by Intel executive; only publicly disclosed customers named)",
+      "vocab": [
+        ["roadmap", "技術藍圖"],
+        ["tape-out", "設計定案"],
+        ["pilot production", "試產"],
+        ["ahead of the year-end target", "超前年底目標"],
+        ["test vehicles", "測試載具"],
+        ["selling point", "賣點"],
+        ["opening ceremony", "開幕典禮"]
+      ]
+    },
+    "3": {
+      "entity": "ASE Technology Holding (3711) / ASE Test",
+      "title": "ASE Unit ASE Test Wins Approval Under 'Taiwan Roots' Program to Invest NT$115.8B Expanding High-End Testing Capacity at Three Kaohsiung Sites, Adding 1,556 Jobs",
+      "summary": "On Dec 4, the Ministry of Economic Affairs' InvestTaiwan office approved ASE Technology Holding (3711) subsidiary ASE Test's application under the Action Plan for Accelerated Investment by Domestic Corporations. ASE Test will invest NT$115.8 billion to add production lines simultaneously at its Nanzih, Dashe and Renwu sites in Kaohsiung, expanding high-end wafer probe and final test capacity, and will hire 1,556 local employees, targeting demand from generative AI and GPUs; the expansion will adopt AI and smart manufacturing, real-time power monitoring and green power procurement. The government's three investment programs have attracted 1,849 companies with cumulative investment of NT$3.1868 trillion, of which the domestic-corporations program accounts for 242 companies and about NT$796.2 billion.",
+      "metric": "ASE Test investment NT$115.8B (Nanzih, Dashe, Renwu), 1,556 new local jobs; three Invest Taiwan programs total NT$3.1868T across 1,849 companies; domestic-corporations program NT$796.2B across 242 companies",
+      "impact": "Multi-die AI chip architectures lengthen wafer probe and final test times, making testing the second back-end bottleneck after CoWoS; following November's Renwu Plot J groundbreaking, ASE's latest NT$100B-plus commitment echoes its goal of doubling CPO and LEAP revenue (prior issue #27), as Taiwan's OSATs absorb TSMC's overflow demand with capital intensity approaching that of foundries.",
+      "conf": "Confirmed (InvestTaiwan announcement by the Ministry of Economic Affairs)",
+      "vocab": [
+        ["capital intensity", "資本密集度"],
+        ["capex", "資本支出", "fin"],
+        ["green power procurement", "綠電採購"],
+        ["absorb", "吸收、承接"],
+        ["back-end", "後段（封裝測試）"],
+        ["approaching", "接近、逼近"]
+      ]
+    },
+    "4": {
+      "entity": "TSMC (2330) / Sony",
+      "title": "Investment Commission Approves TSMC's ¥282B (About US$1.88B) Joint Venture With Sony for Image Sensors in Kumamoto, Targeting Smartphone Sensor Mass Production in 2029",
+      "summary": "At its 37th meeting on Dec 4, the Ministry of Economic Affairs' Investment Commission approved four outbound investments totaling about US$2.312 billion, including TSMC's ¥282 billion (about US$1.88 billion) investment in a joint venture with Sony, Advanced Vision Semiconductor Manufacturing Corporation, which will research, develop and manufacture image sensors in Japan. According to TSMC's August press release, the JV will be located in Koshi, Kumamoto Prefecture, with Sony as the sole controlling shareholder and the company consolidated as a Sony Group subsidiary; mass production of smartphone image sensors is targeted for 2029. The commission also approved Wiwynn's US$250 million capital injection into its US subsidiary and Compal's US$80 million acquisition of Semtech's IoT module business.",
+      "metric": "TSMC contribution ¥282B (~US$1.88B); Investment Commission approved 4 outbound deals totaling ~US$2.312B; JV solely controlled by Sony, smartphone CIS mass production in 2029",
+      "impact": "TSMC's Japan footprint is extending from JASM (Kumamoto Fabs 1 and 2) to a specialty image-sensor fab tied to Sony, a specialty process rather than leading-edge logic; as Arizona moves up to A14 (item 7), TSMC's overseas strategy shows a division of labor: leading-edge nodes in the US, specialty processes and customer lock-in in Japan.",
+      "conf": "Confirmed (Investment Commission approval and TSMC's August press release)",
+      "vocab": [
+        ["joint venture", "合資公司", "fin"],
+        ["outbound investments", "對外投資"],
+        ["controlling shareholder", "控制股東", "fin"],
+        ["consolidated", "納入合併財報的"],
+        ["capital injection", "增資、注資"],
+        ["lock-in", "綁定"],
+        ["footprint", "布局、據點"]
+      ]
+    },
+    "5": {
+      "entity": "ASML (ASML) / Dutch government",
+      "title": "Netherlands Rejects US Congressional Concessions on MATCH Act and Demands Full Withdrawal as US Moves to Attach Bill to Must-Pass Defense Legislation; JPMorgan Sees ASML 2028 Revenue About 10% Lower",
+      "summary": "Bloomberg reported on Dec 4 that Dutch Trade Minister Sjoerd Sjoerdsma said the government's position had 'not changed at all' and that it wants the MATCH Act withdrawn. The bill would broaden the range of chipmaking equipment banned from sale to China and restrict ASML from servicing tools already installed there. This week a key US lawmaker agreed to fold the bill, with minimal changes, into must-pass defense legislation; although US lawmakers softened the blanket servicing ban to allow service with a US license, the main provisions, including the expanded sales ban, remain as strict as originally proposed. Sjoerdsma said that if the bill passes, the Netherlands would have to study how to block its implementation, and Prime Minister Rob Jetten said the cabinet would write to Congress explaining its objections. JPMorgan estimates ASML's 2028 revenue could be about 10% lower than previously forecast if the restrictions take effect.",
+      "metric": "MATCH Act: wider China equipment ban, servicing shifted to US licensing; to be attached to defense bill; JPMorgan sees ASML 2028 revenue ~10% lower",
+      "impact": "Following prior issue #4, Washington has stepped back from a servicing ban to a licensing regime, but attaching the bill to the defense authorization sharply raises its odds of passage; if servicing of immersion DUV tools in China is impeded, the utilization and expansion pace of Chinese mature-node foundries such as SMIC and Hua Hong would be hit first, while the US-Dutch standoff prolongs uncertainty over equipment export rules.",
+      "conf": "Confirmed (public statements by Dutch officials; JPMorgan figure is a broker estimate)",
+      "vocab": [
+        ["concessions", "讓步"],
+        ["must-pass", "必須通過的"],
+        ["provisions", "條款"],
+        ["licensing regime", "許可制度"],
+        ["odds of passage", "通過機率"],
+        ["standoff", "僵局、對峙"],
+        ["broker estimate", "券商預估"]
+      ]
+    },
+    "6": {
+      "entity": "NVIDIA (NVDA) / TSMC ADR (TSM) / UMC ADR (UMC) / Philadelphia Semiconductor Index (SOX)",
+      "title": "NVIDIA Confirms Delayed 10-Q, Discloses 'Material Weakness' in Financial Reporting Controls and Reviews Restricted Shipments in Taiwan; SOX Plunges 6.40% on Dec 4 as TSMC ADR Falls 4.69%",
+      "summary": "After the close on Dec 4, NVIDIA filed a notice of late filing with the US SEC, saying it could not file its 10-Q for the quarter ended Oct 25 on time because an independent board investigation was still under way, and expects to file within the permitted five-calendar-day extension. The company disclosed a 'material weakness' in internal control over financial reporting and said it is reassessing whether certain restricted-product shipments in Taiwan complied with US rules and their impact on accounting and controls. The investigation, launched by the board on Nov 8, covers the relationship between Jensen Huang and a former Megaspeed executive in Singapore, a relationship between a former sales executive and a Supermicro manager, and possible export-control violations; it is NVIDIA's first missed quarterly filing since 2006. Combined with an unexpected loss of 6,000 jobs in November nonfarm payrolls and a Wall Street Journal report that OpenAI's fourth-quarter revenue would fall short of internal targets, the Philadelphia Semiconductor Index plunged 6.40% to 9,362.48 on Dec 4, NVIDIA fell 7.81% to US$138.81, TSMC's ADR dropped 4.69% to US$358.41 and UMC's ADR fell 4.35%; the Nasdaq lost 2.37% and the Dow fell 396.08 points. Markets still expect the Fed to raise rates by 25 basis points next week (probability above 94%).",
+      "metric": "SOX 9,362.48 (-6.40%, Dec 4); NVIDIA US$138.81 (-7.81%, -25% in November); TSMC ADR US$358.41 (-4.69%); UMC ADR US$13.84 (-4.35%); GlobalFoundries US$38.59 (-6.15%); Tower US$133.15 (-8.25%); Nov nonfarm payrolls -6,000, unemployment 4.0%",
+      "impact": "NVIDIA's request that suppliers halt shipments to newly controlled regions (prior issue #23) has escalated into a formal disclosure of control weaknesses and a review of Taiwan shipments, widening the risk from 'shipment delays' to 'credibility of financial statements'; foundry ADRs, GlobalFoundries and Tower all slumped, showing markets are applying NVIDIA's governance risk as a discount across the AI supply chain, which carried into Taiwan's Dec 7 open (item 18).",
+      "conf": "Confirmed (NVIDIA SEC filing; Yahoo Finance US closing prices)",
+      "vocab": [
+        ["material weakness", "重大缺失（內控）"],
+        ["internal control over financial reporting", "財務報導內部控制"],
+        ["late filing", "延遲申報"],
+        ["nonfarm payrolls", "非農就業人數"],
+        ["basis points", "基點"],
+        ["discount", "折價"],
+        ["governance", "公司治理"]
+      ]
+    },
+    "7": {
+      "entity": "TSMC (2330)",
+      "title": "TSMC Breaks Ground on Fifth Arizona Fab, Unveils South Campus and Confirms A14 for US Production With Nodes Spanning N4/N3/N2/A14; Trump Cites US$365B Investment but TSMC Clarifies Total Remains US$265B",
+      "summary": "On Dec 4 local time, TSMC held a groundbreaking ceremony for its fifth fab (Fab 5) in Phoenix, Arizona, hosted by Chairman C.C. Wei and attended by President Trump and Commerce Secretary Lutnick, and unveiled a roughly 900-acre South Campus, bringing the north and south campuses to about 2,000 acres. TSMC explicitly added A14 to its US production roadmap, so the Arizona site will span N4, N3, N2 and A14, along with at least two advanced packaging plants, for a total of 10 fabs, 2 advanced packaging facilities and 1 R&D center, though it did not disclose a US timeline for A14. Fab 1 began N4 volume production in 4Q24 with yields comparable to Taiwan, Fab 2 is slated for N3 volume production in 3Q27, and Fab 3 is planned for N2 and A16. Trump said at the ceremony that total investment had reached US$365 billion and that Fab 5 would make 1.4nm chips; TSMC later clarified the total remains US$265 billion (the 'additional US$100 billion' Wei mentioned was the plan already announced in July 2026). TSMC expects the build-out to create more than 40,000 construction jobs and 18,000 direct jobs, and confirmed it is evaluating a Texas site (Reuters earlier reported a roughly US$22.6 billion proposal in Brazos County) and is in talks with Elon Musk's Terafab.",
+      "metric": "US investment US$265B (Trump cited US$365B; company clarified); north + south campuses ~2,000 acres (South Campus ~900 acres); 10 fabs + 2 advanced packaging plants + 1 R&D center; nodes N4/N3/N2/A14; Fab 2 N3 volume production 3Q27; >40,000 construction jobs, 18,000 direct jobs",
+      "impact": "The ceremony previewed in prior issue #9 went ahead, and A14 is confirmed for the US for the first time, meaning the lag between TSMC's leading node and its overseas fabs will keep narrowing; but the US site still lacks local advanced packaging, so wafers must be shipped back to Taiwan, and the pace of packaging plants will decide whether US customers can truly claim 'Made in USA.' The gap in headline figures also shows the Trump administration continues to pressure by bidding up numbers, while TSMC sticks to its committed amount.",
+      "conf": "Confirmed (TSMC ceremony and spokesperson clarification; Trump's US$365B and 1.4nm claims not confirmed by the company)",
+      "vocab": [
+        ["groundbreaking ceremony", "動土典禮"],
+        ["investment commitment", "投資承諾"],
+        ["clarified", "澄清"],
+        ["build-out", "建置、擴建"],
+        ["headline figures", "標題數字"],
+        ["comparable", "相當的、可比的"],
+        ["direct jobs", "直接就業機會"]
+      ]
+    },
+    "8": {
+      "entity": "TSMC (2330) / Apple (AAPL) / AMD (AMD) / Broadcom (AVGO) / Qualcomm (QCOM) / equipment makers",
+      "title": "Groundbreaking Turns Into a Scramble for Capacity: C.C. Wei Says No Wafers Left to Allocate and Urges ASML, Applied Materials and Lam to Speed Deliveries; Apple Says Arizona to Make Over 100 Million Chips This Year, AMD Has Shipped Millions of EPYCs",
+      "summary": "In his speech, C.C. Wei said: 'I have to tell my customers: I don't have any more wafers to give you,' and called on ASML, Applied Materials and Lam Research executives in attendance to speed up tool deliveries, saying customers short of wafers should look to the equipment makers. AMD CEO Lisa Su then took the stage saying she could not leave without asking for more wafers, and announced that 'millions' of its top-end EPYC data center processors have been made and shipped from Arizona; Apple executive chairman Tim Cook said Apple was the fab's first customer and that TSMC Arizona will produce more than 100 million advanced chips for Apple products in 2026. Broadcom's Hock Tan likewise asked for more wafers, and Qualcomm's Cristiano Amon said the company will use Snapdragon X processors made at TSMC's US fabs. NVIDIA CEO Jensen Huang did not attend and sent other senior executives. SEMI reported on Dec 3 that global semiconductor equipment billings reached US$48.84 billion in 3Q26, up 45% YoY and 21% QoQ, a record for the third straight quarter.",
+      "metric": "Apple: TSMC Arizona to produce >100M chips in 2026; AMD: 'millions' of EPYCs shipped from Arizona; SEMI 3Q26 global equipment billings US$48.84B (YoY +45%, QoQ +21%, third straight record)",
+      "impact": "This corroborates NVIDIA locking up wafers and packaging for 1-2 years (prior issue #10) and AWS calling Taiwan's expansion conservative (prior issue #30): the leading-edge supply bottleneck has shifted from fab shells to tool lead times, and TSMC is publicly pushing the pressure onto equipment makers, suggesting the forecast of 2027 WFE above US$200B (prior issue #25) still has upside.",
+      "conf": "Confirmed (public remarks at the ceremony; official SEMI statistics)",
+      "vocab": [
+        ["scramble", "爭搶"],
+        ["allocate", "分配"],
+        ["lead times", "交期"],
+        ["billings", "出貨金額、營收"],
+        ["upside", "上行空間", "fin"],
+        ["corroborates", "印證"],
+        ["bottleneck", "瓶頸"]
+      ]
+    },
+    "9": {
+      "entity": "Intel Foundry (INTC)",
+      "title": "Intel CFO Says Foundry Customers Are Interested in Taking Equity Stakes in Exchange for Capacity; With Liquidity Near US$70B the Company 'Doesn't Need to Raise Capital,' 2026 Capex About US$20B and Rising in 2027",
+      "summary": "Speaking at the UBS Global Technology and AI Conference, Intel CFO David Zinsner said some foundry customers have expressed interest in investing, either through prepayments or equity investments. Intel 'doesn't need to raise capital,' but equity investment paired with the right business arrangement could be attractive to both the company and shareholders. At the end of fiscal 3Q26, Intel held about US$54 billion in cash plus a US$15 billion revolving credit facility, giving it liquidity of nearly US$70 billion, enough to fund fabs in Arizona, Ireland, Israel, Ohio and Oregon. Capex is about US$20 billion in 2026 and will rise in 2027 to expand Intel 3, 18A and 14A capacity; output at the Ireland fab will be raised to nearly double current levels, and Intel 3 production in Oregon will resume in the second half of 2027. The report also noted that TSMC has begun accepting customer prepayments (temporary receipts) to reserve future capacity.",
+      "metric": "Cash ~US$54B + US$15B revolving credit facility (liquidity ~US$70B); 2026 capex ~US$20B, higher in 2027; Ireland output ~2x; Oregon Intel 3 resumes in 2H27",
+      "impact": "With TSMC taking prepayments and Intel discussing customer equity stakes, tight leading-edge supply has made customers willing to trade capital for capacity; for Intel, customer equity could share 14A investment risk and address the concern in prior issue #12 that 14A might be paused without sizable external customers, forming, together with the packaging wins in item 2, two paths to landing external foundry customers.",
+      "conf": "Confirmed (public remarks by Intel's CFO; investing customers not named)",
+      "vocab": [
+        ["equity stakes", "股權"],
+        ["prepayments", "預付款"],
+        ["liquidity", "流動性"],
+        ["revolving credit facility", "循環信用額度"],
+        ["raise capital", "募資"],
+        ["capex", "資本支出", "fin"],
+        ["shareholders", "股東"]
+      ]
+    },
+    "10": {
+      "entity": "Vanguard (5347) / PSMC (6770) / UMC (2303) / TSMC (2330)",
+      "title": "Silicon Interposers Become New Battleground for Mature-Node Foundries: Vanguard Handles Most of TSMC's Outsourcing With Singapore 12-Inch Fab Ramping Next Year, Analysts See Over 10% of Revenue by End-2028; PSMC Silicon Capacitors and UMC Silicon Bridges Already Shipping",
+      "summary": "Business Weekly (republished by TechNews on Dec 5) reported that silicon interposers, a core component of TSMC's CoWoS ecosystem long made in-house by TSMC, are now being outsourced because demand is too large; in early October TSMC signed a five-year, US$2 billion agreement with GlobalFoundries, its first outsourcing of interposers to the former rival. Vanguard currently handles the largest share of TSMC's interposer outsourcing, with its Singapore 12-inch fab entering volume production next year, and analysts estimate interposers could exceed 10% of its revenue by end-2028; PSMC's silicon capacitors are in volume production with gross margins above 40%; UMC focuses on silicon capacitors and is the first Taiwanese mature-node foundry to mass-produce photonic integrated circuits (PICs). Analysts say interposer gross margins are in the low-40% range, above the roughly 30% average for mature nodes, with ASPs more than twice those of comparable chips; Fortune Business Insights expects the global silicon interposer market to grow from over US$3.2 billion in 2026 to over US$15.5 billion in 2034 (CAGR near 22%). A brokerage cautioned, however, that most related capacity will not come online until after 2027 and will account for at most just over 10% of revenue.",
+      "metric": "Silicon interposer market >US$3.2B (2026) to >US$15.5B (2034), CAGR ~22%; gross margin ~40%+ (mature-node average ~30%); Vanguard interposers >10% of revenue by end-2028 (analyst estimate); TSMC-GlobalFoundries 5-year US$2B outsourcing deal (Oct 2026)",
+      "impact": "As mature-node foundries face slowing momentum in 2027 after this year's price hikes (item 12), interposers, silicon capacitors and silicon bridges offer an entry ticket into advanced packaging; with Goldman forecasting CoWoS to grow to 14x reticle after 2028 (item 13), interposer area will expand accordingly, and outsourcing volumes could exceed brokers' current conservative estimates.",
+      "conf": "Unconfirmed (revenue share and margins are analyst estimates; TSMC-GlobalFoundries deal cited from media reports)",
+      "vocab": [
+        ["outsourcing", "委外、外包"],
+        ["gross margin", "毛利率", "fin"],
+        ["ASP", "平均售價", "fin"],
+        ["CAGR", "年複合成長率", "fin"],
+        ["come online", "開出、投產"],
+        ["entry ticket", "敲門磚"],
+        ["in-house", "自製的、內部的"]
+      ]
+    },
+    "11": {
+      "entity": "Samsung Electronics (005930.KS)",
+      "title": "Samsung Validates CPO Optical Engine Prototype Combining 4nm Electronic Chip and Silicon Photonics Chip, With 224 Gbps Across Seven Channels, to Be Presented at IEDM on Dec 14; No Customers or Production Timeline Yet",
+      "summary": "Samsung Electronics and the Samsung Advanced Institute of Technology have completed prototype validation of a co-packaged optics (CPO) optical engine, to be presented at the International Electron Devices Meeting (IEDM) on Dec 14 US time. The prototype packages a 4nm electronic chip together with a silicon photonics chip and transmits signals on different wavelengths, with seven data channels designed for a combined 224 Gbps plus one channel carrying the clock; the team published optical signal measurements for eight channels and verified 32 Gbps end-to-end transmission on a single channel. Samsung used in-house technology for everything from the electronic and photonic chips to packaging, assembly and test, but has disclosed only prototype results, with no customer orders or production timeline. TSMC, by contrast, integrates silicon photonics and electronic chips on its COUPE platform and plans to begin producing CPO solutions in 2026.",
+      "metric": "4nm electronic chip + silicon photonics chip in one package; 7 data channels totaling 224 Gbps, 32 Gbps single-channel end-to-end; to be presented at IEDM on Dec 14",
+      "impact": "Samsung is pursuing CPO through a turnkey foundry-packaging-memory offering, but MediaTek has already taped out multiple optical engines on TSMC's COUPE (prior issue #20) and ASE targets over US$500M in CPO revenue in 2027 (prior issue #27); with the TSMC camp already at tape-out while Samsung remains at prototype validation, Samsung trails by roughly one generation.",
+      "conf": "Confirmed (Samsung IEDM paper; no customers or production timeline yet)",
+      "vocab": [
+        ["prototype", "原型"],
+        ["validation", "驗證"],
+        ["end-to-end", "端到端"],
+        ["turnkey", "一條龍、統包"],
+        ["trails", "落後"],
+        ["wavelengths", "波長"]
+      ]
+    },
+    "12": {
+      "entity": "UMC (2303)",
+      "title": "Business Today Analyzes UMC Share Price Halving: After Topping NT$180 in June It Fell to Around NT$80 in Late November; JPMorgan Sees 2027 Price Hikes of Only 10%, Below Market Expectations of 15%-20%, as Falling 22/28nm Share Weighs on ASP",
+      "summary": "Business Today (republished by TechNews on Dec 6) reported that UMC shares, around NT$50 at the start of the year, topped NT$180 in June for a 37-year high, then fell to around NT$80 at their late-November low, a peak-to-trough decline of more than 55%, before closing at NT$94.8 on Dec 1. Operationally, January-October revenue of NT$229.2 billion, up 16.3% YoY, was the second-highest on record, and EPS for the first three quarters was NT$6, more than double a year earlier. JPMorgan said consumer electronics demand will be under pressure next year, so UMC's 2027 price increases may be only about 10%, below market expectations of 15%-20%; in the third quarter the revenue share of 22/28nm fell from 37% to 35%, weighing on wafer ASP, which stayed flat sequentially even with utilization above 90%. UMC's AI strategy centers on advanced packaging: 55/65nm silicon interposers and silicon bridges are already shipping and embedded silicon capacitors have been qualified, while it is also using a 12-inch thin-film lithium niobate (TFLN) process and imec's silicon photonics technology to develop optical modulators.",
+      "metric": "Share price: ~NT$50 at start of year to >NT$180 in June to ~NT$80 in late Nov (-55%+ from peak), NT$94.8 on Dec 1; Jan-Oct revenue NT$229.2B (YoY +16.3%); 9M EPS NT$6; JPMorgan sees 2027 price hikes ~10% (market expected 15%-20%); 22/28nm share 37% to 35%",
+      "impact": "Consistent with UMC's second straight monthly revenue decline in item 1: the 2026 price-hike windfall for mature nodes is largely priced in, and the market is now questioning 2027 pricing momentum; the interposer and silicon photonics businesses UMC is counting on face competition from TSMC and Vanguard (item 10), making them unlikely to support its valuation in the near term.",
+      "conf": "Unconfirmed (2027 price hike estimate is from JPMorgan; revenue and share price are public data)",
+      "vocab": [
+        ["peak-to-trough", "高點到低點"],
+        ["EPS", "每股盈餘", "fin"],
+        ["price hikes", "漲價", "fin"],
+        ["utilization", "產能利用率", "fin"],
+        ["priced in", "已反映在股價中", "fin"],
+        ["valuation", "評價、估值", "fin"],
+        ["windfall", "意外之財、紅利", "fin"]
+      ]
+    },
+    "13": {
+      "entity": "TSMC (2330) / UMC (2303) / Vanguard (5347) / Goldman Sachs",
+      "title": "Goldman Sachs Names Five AI Semiconductor Investment Themes Beyond 2028: Favors TSMC's A16 Backside Power and Advanced Packaging With Operating Margin Above 50%; Sees ASICs at About 60% of AI Accelerator Units in 2028",
+      "summary": "Goldman Sachs' latest semiconductor report says the industry is shifting from pure transistor scaling to system-technology co-optimization (STCO), which could deliver 15%-20% power and performance gains, and that post-2028 investment opportunities will center on five areas: foundry, custom ASICs, advanced packaging, equipment and memory. Goldman favors TSMC's A16 Super Power Rail and leading advanced packaging capacity, saying it can sustain an operating margin above 50%; mature-node foundries are turning to niches, with UMC pursuing a 400G-per-lane pure silicon photonics platform, thin-film lithium niobate and advanced packaging, and Vanguard expanding 12-inch capacity for power management and silicon interposers. Goldman forecasts global AI accelerator demand of 18 million, 29 million and 38 million units in 2026-2028, with ASICs taking about 60% of units in 2028 while GPUs still account for about 75% of revenue (about 85% in 2026). On packaging, CoWoS will grow from about 3.3-5.5 times the reticle today to more than 14 times in 2028-2029, integrating up to 20-24 HBM stacks; CoPoS panels can lift effective area utilization from about 60% to over 85%; and CMP steps will rise from 32-40 layers in 2025 to 44-50 layers in 2030.",
+      "metric": "AI accelerator demand: 18M (2026) to 29M (2027) to 38M units (2028); 2028 ASICs ~60% of units, GPUs ~75% of revenue; CoWoS >14x reticle in 2028-2029 with 20-24 HBM stacks; CoPoS area utilization ~60% to >85%; TSMC operating margin >50%",
+      "impact": "Goldman's 14x-reticle CoWoS and panel-level roadmap is exactly the market contested by Intel's EMIB-T (item 2) and TSMC's EMIB-like technology (item 17); ASICs taking over half of units is also consistent with Marvell and AWS flocking to TSMC 2nm (prior issue #18), so foundry gains hold regardless of the GPU-ASIC mix.",
+      "conf": "Confirmed (contents of Goldman Sachs research report; figures are broker forecasts)",
+      "vocab": [
+        ["operating margin", "營業利益率", "fin"],
+        ["investment themes", "投資主題"],
+        ["niches", "利基市場"],
+        ["co-optimization", "協同最佳化"],
+        ["area utilization", "面積利用率"],
+        ["contested", "競逐的"],
+        ["mix", "組合、占比"]
+      ]
+    },
+    "14": {
+      "entity": "SK hynix (000660.KS) / Solidigm / Samsung Electronics (005930.KS)",
+      "title": "Trump Renews Threat of 100%-300% Tariffs on Firms Not Building US Plants and Singles Out South Korea; Reuters Says SK hynix's Solidigm Drops US$45B New York NAND Plan After US License for Dalian Tools Stalls",
+      "summary": "The Korea Herald reported on Dec 6 that Trump, speaking at the Reagan National Defense Forum on Dec 5, repeated that companies selling into the US without building factories or hiring American workers would face tariffs of 100%, 200% or 300% depending on the industry, naming South Korea alongside China, Japan, Mexico and Canada; earlier that day he attended TSMC's Arizona groundbreaking and credited his tariff policy for the investment. A day earlier the USTR released Section 301 findings accusing Korea of artificially expanding manufacturing capacity, noting that two Korean firms hold more than 70% of the global DRAM market and 51% of NAND. Reuters reported the same day that SK hynix's US subsidiary Solidigm had abandoned a plan to spend US$45 billion on two NAND flash fabs in Marcy, New York (with long-term investment of up to US$100 billion), because the US government had not approved SK hynix's request to ship US-made tools to its Dalian, China fab (still unapproved as of Dec 4); SK hynix said it is exploring various options and nothing has been finalized. TrendForce separately noted NAND prices fell across the board in November and expects oversupply in 2027.",
+      "metric": "Trump: 100%/200%/300% tariffs on firms not building in US; USTR Section 301: Korean firms hold >70% of DRAM and 51% of NAND; Solidigm New York plan US$45B (up to US$100B long term), Dalian tool license still unapproved as of Dec 4",
+      "impact": "Washington is pressing with both 'tariffs to force US plants' and 'export controls on China fabs'; the SK hynix case shows that when the two conflict, companies shelve US investment. In contrast to TSMC's continued Arizona build-out (item 7), further expansion at Samsung's Taylor fab (prior issue #32, #33) and Korean memory makers' US investment will be focal points of US-Korea talks around the G20.",
+      "conf": "Unconfirmed (Solidigm abandoning the plan is a Reuters report, and SK hynix says nothing is finalized; Trump's tariff remarks and the USTR probe are public)",
+      "vocab": [
+        ["tariffs", "關稅"],
+        ["oversupply", "供過於求"],
+        ["export license", "出口許可"],
+        ["shelve", "擱置"],
+        ["findings", "調查結果"],
+        ["across the board", "全面地"],
+        ["finalized", "定案的"]
+      ]
+    },
+    "15": {
+      "entity": "Ministry of Economic Affairs / NVIDIA (NVDA) / Compal (2324) / ASUS (2357)",
+      "title": "Foreign Media Say NVIDIA Asked Compal and ASUS to Halt AI Server Shipments, Both Deny; Ministry of Economic Affairs Issues Three-Point Statement on Studying Broader High-End Chip Export Controls and Joint Probes of Illegal Transshipment",
+      "summary": "After NVIDIA disclosed on Dec 4 that it was reassessing restricted-product shipments in Taiwan, foreign media reported that NVIDIA had asked Compal and ASUS to halt shipments of AI servers with its advanced chips, estimating that delays could put US$3-4 billion of Taiwan supply-chain revenue at risk each quarter. Compal issued a material announcement on Dec 6 calling the report 'not true' and saying its server business is operating normally, and ASUS also denied it. On the evening of Dec 6 the Ministry of Economic Affairs issued a three-point statement: (1) it is cooperating with the US on suspected illegal transshipment cases, several of which are now under judicial investigation; (2) under its commitments in the Taiwan-US Agreement on Reciprocal Trade (ART) and the Foreign Trade Act, it is studying broader export-control measures for high-end chips and other high-tech goods; (3) it will continue compliance outreach, having held 18 sessions this year. The Commercial Times on Dec 7 cited supply-chain sources as saying Taiwanese server makers have halted controlled-product shipments only to the five countries newly covered by US rules, Thailand, Singapore, Malaysia, Indonesia and Brazil, with other orders shipping normally and Foxconn and Wistron not directly affected.",
+      "metric": "Foreign media estimate US$3-4B per quarter of Taiwan supply-chain revenue at risk; MOEA: several transshipment cases under judicial investigation, 18 outreach sessions this year; halts limited to Thailand, Singapore, Malaysia, Indonesia and Brazil (supply-chain sources)",
+      "impact": "The focus of controls is the destination of downstream server systems, not upstream wafer manufacturing; but with Taiwan's government itself studying broader high-end chip export controls, compliance costs will move up the supply chain, and know-your-customer (KYC) requirements at TSMC and OSATs may tighten further, extending the eight-week re-review effect from prior issue #23.",
+      "conf": "Unconfirmed (NVIDIA's halt request is a foreign media report denied by Compal and ASUS; the MOEA statement is official)",
+      "vocab": [
+        ["transshipment", "轉運"],
+        ["material announcement", "重大訊息公告"],
+        ["compliance", "合規"],
+        ["judicial investigation", "司法調查"],
+        ["at risk", "面臨風險"],
+        ["know-your-customer", "客戶身分審查"],
+        ["downstream", "下游"]
+      ]
+    },
+    "16": {
+      "entity": "Samsung Foundry (005930.KS) / AWS (AMZN) / NVIDIA (NVDA) / TSMC (2330)",
+      "title": "TrendForce Cites Korean Media: AWS and NVIDIA SRAM Inference Push Could Favor Samsung 4nm, With Yields Above 80%, Amid Pricey 2nm Wafers and Tight TSMC Capacity",
+      "summary": "TrendForce reported on Dec 7, citing Korea's Newspim, that Amazon unveiled Trainium3SR, combining Trainium3 with SRAM-based chips, on Dec 1, and NVIDIA announced a multiyear strategic partnership with SRAM-based AI chipmaker Cerebras the same day, underscoring SRAM's growing importance in AI inference chips. SRAM can be built directly into the compute die, and it accounts for 70%-80% of die area in NVIDIA's Groq chips, adding foundry demand; but SRAM cells barely shrink between TSMC's 5nm and 3nm and shrink only about 17% at 2nm, while 2nm wafers reportedly cost about 50% more than 3nm, making 4nm a more economical option. Samsung's 4nm reportedly yields above 80%, NVIDIA's Groq3 LPU is made exclusively on Samsung 4nm and is in full-scale production, and Samsung expects foundry revenue to grow at least double digits in 2026. However, Samsung's 4nm lines are already full because of HBM4 base die demand and it is reviewing expansion; Amazon has not identified the foundry for its SRAM chip.",
+      "metric": "SRAM is 70%-80% of Groq die area; SRAM cells shrink only ~17% at 2nm and 2nm wafers cost ~50% more than 3nm; Samsung 4nm yield >80% (Korean media); Samsung expects at least double-digit foundry revenue growth in 2026",
+      "impact": "The same logic as Samsung's bid to become second source for Amazon and Google server CPUs (prior issue #2): TSMC's full and expensive leading-edge capacity is pushing cost-sensitive inference chips back to a prior-generation node, making Samsung 4nm a 'price plus capacity' alternative; but Samsung's own capacity is also tied up by HBM4 base dies, so whether it can take the business depends on expansion.",
+      "conf": "Unconfirmed (Korean media analysis and reports; yields and wafer price gap not confirmed by the companies)",
+      "vocab": [
+        ["inference", "推論"],
+        ["economical", "經濟實惠的"],
+        ["double digits", "雙位數"],
+        ["cost-sensitive", "對成本敏感的"],
+        ["strategic partnership", "策略合作"],
+        ["full-scale production", "全面量產"],
+        ["tied up", "被占用"]
+      ]
+    },
+    "17": {
+      "entity": "MediaTek (2454) / TSMC (2330) / Intel Foundry (INTC) / Google / Kinsus (3189)",
+      "title": "MediaTek Patent Reveals Hybrid Package Combining TSMC CoWoS-L With Intel Co-EMIB; Supply Chain Says Google Asked TSMC to Develop 'EMIB-Like' Technology, With TSMC Teaming Up With Kinsus",
+      "summary": "The Commercial Times reported that a MediaTek US patent application, filed in April and published in October, proposes embedding EMIB silicon bridges in an organic substrate with a CoWoS-L redistribution layer (RDL) interposer on top, and moving some or all HBM onto the substrate to free up room for compute dies; MediaTek has also filed patents on custom HBM, memory-channel fault tolerance and CPO, and its second-generation AI ASIC is slated for volume production in 1Q28, prompting speculation it is preparing for later Google TPU generations. Foundry sources said Google looked at Intel packaging mainly for cost, but EMIB-T still faces yield challenges on very large substrates, so Google also asked TSMC to develop an EMIB-like technology, with solutions expected to emerge in 2028-2029; supply-chain sources said TSMC chose Kinsus as a partner, and EMIB-like packaging could be an important option before TSMC moves to panel-level CoPoS.",
+      "metric": "MediaTek patent: EMIB bridges in organic substrate + CoWoS-L RDL interposer, HBM moved onto substrate; MediaTek 2nd-gen AI ASIC volume production 1Q28; TSMC EMIB-like solution to emerge 2028-2029 (supply chain)",
+      "impact": "Following the prior report that Google returned to TSMC over EMIB-T yields, CSPs are now directly shaping packaging choices: TSMC is answering cost pressure with an EMIB-like approach to retain customers, while Intel is seeking trust with its 9x-reticle yields (item 2); competition in advanced packaging is shifting from capacity to cost and yield, and substrate maker Kinsus could move from ABF supplier into heterogeneous integration.",
+      "conf": "Unconfirmed (MediaTek patent is a public application; Google-TSMC-Kinsus cooperation is supply-chain information not confirmed by the companies)",
+      "vocab": [
+        ["patent application", "專利申請案"],
+        ["substrate", "載板"],
+        ["fault tolerance", "容錯"],
+        ["speculation", "揣測"],
+        ["cost pressure", "成本壓力"],
+        ["heterogeneous integration", "異質整合"],
+        ["free up", "騰出"]
+      ]
+    },
+    "18": {
+      "entity": "TSMC (2330) / UMC (2303) / ASE Technology Holding (3711)",
+      "title": "Hit by NVIDIA's Delayed Filing, Taiwan Stocks Plunge as Much as 2,057 Points Early Dec 7 and Lose the 39,000 Level; TSMC Falls NT$95 to NT$2,165, UMC Drops Over 7% and ASE Over 8% (Intraday)",
+      "summary": "Taiwan stocks opened lower on Dec 7 and slid as AI electronics came under selling pressure, with the TAIEX falling as much as 2,057 points to an intraday low of 38,905.65, breaking below 40,000, 39,000 and its annual moving average; TSMC fell NT$95 intraday to NT$2,165, below its monthly moving average, UMC dropped more than 7%, ASE Technology Holding fell more than 8%, MediaTek lost 6.88% and Delta briefly hit limit-down, while Compal and ASUS, named in foreign reports, fell more than 7% and 9% respectively and cybersecurity stocks rose limit-up against the trend. By around 10:30 the decline had narrowed to about 1,300 points (-3.17%) at 39,672. Institutional analysts said US export-control scrutiny targets the destination of downstream AI server systems, with limited direct impact on upstream foundries and OSATs; TSMC's leading-edge and CoWoS capacity remain sold out, and ASIC customers such as Google and AWS diversify single-customer risk. Assemblers such as Gigabyte, ASUS and ASRock account for about 10%-15% of rack shipments, and the real thing to watch is whether US CSPs cut capital spending.",
+      "metric": "TAIEX down as much as 2,057 points intraday, low 38,905.65; TSMC NT$2,165 intraday (-NT$95); UMC -7%+, ASE Holding -8%+ (intraday); analysts estimate non-tier-one assemblers at 10%-15% of rack shipments",
+      "impact": "The SOX's 6.4% drop in item 6 spilled over into Taiwan, but the analyst consensus is that the impact lies in downstream shipment and revenue recognition timing rather than a shift in AI demand; combined with foreign ownership of TSMC at its lowest since 2005 (prior issue #28), positioning remains weak, and the Dec 7 close and institutional flows will be covered in the next issue.",
+      "conf": "Confirmed (intraday market data, not closing figures; institutional views are analysis)",
+      "vocab": [
+        ["intraday", "盤中", "fin"],
+        ["limit-down", "跌停", "fin"],
+        ["moving average", "移動平均線", "fin"],
+        ["revenue recognition", "營收認列"],
+        ["capital spending", "資本支出", "fin"],
+        ["positioning", "籌碼、持倉"],
+        ["consensus", "共識", "fin"]
+      ]
+    },
+    "19": {
+      "entity": "TSMC (2330) / GlobalFoundries (GFS)",
+      "title": "(Background: Early Oct 2026) TSMC Signs Five-Year, US$2B Agreement With GlobalFoundries, Outsourcing CoWoS Silicon Interposers to a Former Rival for the First Time",
+      "summary": "Business Weekly recalled in a Dec 5 report that in early October 2026 TSMC signed a five-year, US$2 billion agreement with GlobalFoundries, outsourcing silicon interposer production to it for the first time. A silicon interposer is a silicon base that sits beneath AI chips and HBM to let them exchange data at high speed and is a core component of the CoWoS ecosystem; it was long made mainly by TSMC itself but is now being outsourced because demand is too large. Besides GlobalFoundries, Vanguard currently handles the largest share of TSMC's interposer outsourcing. Because the agreement was signed before the start of this period, it is listed as background.",
+      "metric": "TSMC-GlobalFoundries: five-year, US$2B silicon interposer outsourcing agreement (early Oct 2026)",
+      "impact": "This is the premise behind mature-node foundries' push into interposers in item 10: TSMC is outsourcing lower-margin, lower-barrier interposers to free up its own capacity for CoWoS front-end and SoIC; GlobalFoundries becoming the only US-based contractor also fits TSMC's need to build a local packaging supply chain in the US (item 7).",
+      "conf": "Background (agreement signed in early Oct 2026, before this period; cited from a media retrospective without an official announcement)",
+      "vocab": [
+        ["agreement", "協議"],
+        ["former rival", "昔日對手"],
+        ["premise", "前提"],
+        ["lower-margin", "毛利較低的"],
+        ["contractor", "承包商、受託廠"],
+        ["retrospective", "回顧"]
+      ]
+    },
+    "20": {
+      "entity": "Intel Foundry (INTC)",
+      "title": "(Background: Dec 3 US Time) A Day Before TSMC's Groundbreaking, Intel Foundry Chief Chandrasekaran Writes That the US Must Invent Its Own Transistors, Interconnects and Packaging",
+      "summary": "Anue reported on Dec 5 that on the day before TSMC's Arizona groundbreaking (Dec 3 US time), Intel Foundry chief Naga Chandrasekaran published a post on the company's website stressing the importance of US ownership of intellectual property: 'To lead the future, the US must also invent the transistors, interconnects and packaging technologies used in its factories.' Intel is the only US-headquartered company with leading-edge chip manufacturing capability, and its new Arizona fab began production in 2025, but its foundry business has yet to announce a marquee external customer. Because the post predates the start of this period, it is listed as background.",
+      "metric": "Intel Foundry chief's website post (Dec 3 US time); Intel's new Arizona fab began production in 2025",
+      "impact": "As TSMC brings A14 to the US (item 7), Intel is contrasting 'American-owned technology' with 'foreign companies manufacturing in America' to win policy and customer support; together with customer equity stakes (item 9) and its packaging roadmap (item 2), Intel is pursuing external foundry orders on policy, capital and technology fronts.",
+      "conf": "Background (original post predates this period; cited from Anue report)",
+      "vocab": [
+        ["intellectual property", "智慧財產權"],
+        ["headquartered", "總部設於"],
+        ["marquee", "具代表性的、指標性的"],
+        ["predates", "早於"],
+        ["interconnects", "互連技術"],
+        ["fronts", "面向、戰線"]
+      ]
+    }
+  }
+}
