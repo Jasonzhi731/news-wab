@@ -14,6 +14,18 @@
 
 ---
 
+## 雙端協作防衝突守則（本機 Claude Code ↔ 雲端 Antigravity）
+
+本專案同時會在「本機電腦（Claude Code）」與「雲端環境（Antigravity）」進行更新與出刊：
+
+1. **每次作業前必先 `git pull`**：出刊、修改 `data/` 或編輯網站程式碼前，先執行 `git pull --rebase origin main`，確保 `data/reports.json`、`data/*.xlsx`、`data/en/*.json` 與 `data/en/glossary.json` 為最新版。
+2. **不要同一期雙端同時出刊**：以 `data/reports.json` 第一筆與 `build_weekly.py --plan` 判斷最新進度；若遠端已比本機多出新一期，請直接從該期之後續接。
+3. **同一期的併入更新（`merge_into`）請在同一端完成**：`tools/content_<起>-<迄>.json` 與 `tools/glossary_meta.json` 放在 `tools/`（未進 Git），兩端不會自動即時同步。若本機缺另一端剛發布那期的 `content_*.json`，查重請直接比對 `data/*.xlsx` 與 `data/en/*.json`，且不要執行 `merge_into`。
+4. **腳本或規則檔有修改時同步備份**：修改 `tools/` 內的 `build_weekly.py`、`fetch_period.py`、`publish_report.py`、`finance_terms.json`、`vocab/export_vocab.py` 後，記得同步更新到 Google Drive 的 `news-wab-tools`（**切勿上傳 `vocab_api.json`**）。
+5. **Google Sheet 單字庫可安全雙端共用**：`upsertWords` 為冪等合併且不覆蓋複習進度與手改中文，雙端輪流推送不會衝突。
+
+---
+
 ## 目錄結構
 
 ```
