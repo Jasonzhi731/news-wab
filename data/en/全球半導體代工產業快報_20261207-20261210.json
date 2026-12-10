@@ -1,0 +1,331 @@
+{
+  "source": "全球半導體代工產業快報_20261207-20261210.xlsx",
+  "news": {
+    "1": {
+      "entity": "TSMC (2330) / SK hynix (000660.KS) / NVIDIA (NVDA)",
+      "title": "FT Analyzes Over-Reliance Risks on NVIDIA: Estimated ~19% of TSMC Revenue and Up to 70% of SK hynix HBM Revenue; Custom ASIC Diversification Cushions TSMC via Packaging Moat",
+      "summary": "The Financial Times (cited by TechNews on Dec 7) analyzed how NVIDIA CEO Jensen Huang's governance turmoil highlights customer concentration risk across the AI chip supply chain. Bloomberg estimates NVIDIA accounted for about 19% of TSMC revenue last year; NVIDIA made up roughly 15% of SK hynix's third-quarter total revenue (down from 27% in the prior quarter), but CLSA's North Asia semiconductor research head estimates NVIDIA could account for up to 70% of SK hynix's HBM revenue, giving NVIDIA substantial pricing power. As NVIDIA moves to design custom HBM base dies and redefine memory specifications in-house, Sungkyunkwan University professor Kwon Seok-joon warned SK hynix faces greater exposure, whereas TSMC is shielded by proprietary advanced packaging technology that NVIDIA cannot manufacture without. Analysts also expect custom processors from Amazon, Google and Microsoft—projected by Counterpoint Research to drive a 35-fold jump in HBM demand between 2024 and 2028—to gradually dilute single-customer reliance.",
+      "metric": "NVIDIA ~19% of TSMC revenue (Bloomberg est.); ~15% of SK hynix 3Q total revenue and up to ~70% of HBM revenue (CLSA est.); custom-processor HBM demand seen rising 35x from 2024 to 2028 (Counterpoint)",
+      "impact": "Extending last period item 6 alongside NVIDIA's delayed 10-Q fallout (item 15), investors are repricing customer-concentration exposure across AI suppliers: TSMC's advanced packaging moat and hyperscaler ASIC orders strengthen its bargaining leverage, whereas memory suppliers must defend against customer-led custom HBM architecture shifts.",
+      "conf": "Confirmed (citing Financial Times, Bloomberg, CLSA and Counterpoint public research estimates; individual revenue shares are institutional estimates)",
+      "vocab": [
+        ["concentration risk", "集中度風險"],
+        ["shielded", "受到保護、免疫"],
+        ["pricing power", "定價能力", "fin"],
+        ["proprietary", "獨有的、專有的"],
+        ["dilute", "稀釋、分散"],
+        ["bargaining leverage", "議價籌碼"],
+        ["accounted for", "占（比例）"]
+      ]
+    },
+    "2": {
+      "entity": "TSMC (2330) / Japanese Materials & Equipment Supply Chain",
+      "title": "Taiwan-Japan Semiconductor Materials Forum Convenes in Tokyo: ITRI Sees Taiwan 2026 IC Output Topping NT$9T, While TSMC Targets 60% Local Parts Sourcing by 2030",
+      "summary": "PwC and SEMI co-hosted a Taiwan-Japan Semiconductor Materials Cooperation Forum in Tokyo on Dec 8. PwC Japan noted that driven by AI and HPC demand, ITRI projects Taiwan's IC industry output to exceed NT$9 trillion in 2026, while TSMC plans to raise its Taiwan local procurement ratio for parts and components to 60% by 2030. SEMI emphasized that transitioning from 2nm to chiplets and 3D packaging requires materials suppliers to engage early alongside equipment makers and foundries to shorten qualification cycles, with PwC highlighting collaboration across chiplets, HBM, substrates, redistribution layers (RDL), bonding and thermal materials. Participating executives from LCY Group, FST and FUJIFILM Electronic Materials Taiwan discussed equity investments, joint ventures and local factories to shift the bilateral model from exporting Japanese R&D into co-developing and qualifying products in Taiwan for global hubs including Kyushu and Arizona.",
+      "metric": "ITRI projects 2026 Taiwan IC output >NT$9T; TSMC targets 60% Taiwan local procurement ratio for parts/components by 2030; upgrading Japan-Taiwan supply ties to local co-development and validation",
+      "impact": "In tandem with TSMC pressuring equipment vendors for faster US tool deliveries (last period item 8), TSMC is running a dual-track supply strategy—expanding overseas fabs (item 16) while localizing 60% of critical parts and Japanese material qualification in Taiwan to mitigate geopolitical and lead-time disruptions.",
+      "conf": "Confirmed (PwC and SEMI Tokyo forum public presentations; 2026 Taiwan IC output is an ITRI projection)",
+      "vocab": [
+        ["local procurement", "在地採購"],
+        ["qualification", "驗證、認證"],
+        ["redistribution layers", "重布線層"],
+        ["joint ventures", "合資企業"],
+        ["lead-time", "交期"],
+        ["bilateral", "雙邊的"]
+      ]
+    },
+    "3": {
+      "entity": "TSMC (2330) / Samsung Foundry (005930.KS) / Progate (8227)",
+      "title": "US BIS Curbs Hit Design & Auto Foundries: Progate Nov Revenue Drops 39.2% MoM, While Reports Say TSMC and Samsung Pause Chinese 4nm/5nm Auto Chip Projects Amid >300 License Backlog",
+      "summary": "Effects from the US Bureau of Industry and Security (BIS) export controls that took effect Nov 19 are widening across foundry customers. Taiwanese ASIC design-service house Progate (8227) reported Dec 7 that shipment deferrals on projects at 16nm and below awaiting US approval pushed November revenue down 39.2% MoM and 48.6% YoY to NT$110 million (though 11-month revenue remained up 38.6% YoY at NT$1.711 billion, with affected wafers non-cancellable and fully prepaid). Subsequently, TrendForce (Dec 8–9) cited the Commercial Times and Chinese media reports saying TSMC halted certain China-bound shipments—putting 1Q27 wafer starts at risk if approvals lag—and that TSMC and Samsung paused or froze Chinese 4nm/5nm autonomous driving and smart-cockpit chip projects (including NIO's 5nm effort alongside XPeng and Li Auto plans). Industry estimates point to more than 100 Chinese firms awaiting BIS licenses across over 300 advanced chips, with review queues potentially stretching 8 to 12 months versus 4 to 6 months of chip inventory, while switching to domestic foundries takes over a year due to 12nm ramps and full PDK redesigns.",
+      "metric": "Progate Nov revenue NT$110M (-39.2% MoM, -48.6% YoY); >100 Chinese firms with >300 projects awaiting BIS licenses; 8–12 month review backlog vs. 4–6 months inventory; TSMC 1Q27 China-bound wafer starts at risk",
+      "impact": "Whereas investors earlier expected the Nov 19 rules to affect mostly high-end AI GPUs, actual shipment holds are now hitting Chinese 4nm/5nm automotive chips and Taiwanese sub-16nm ASIC houses; because non-US fabs cannot quickly match TSMC and Samsung yields, license turnaround will shape 1H27 leading-edge fab loading.",
+      "conf": "Partially confirmed (Progate Nov revenue and prepayments are official filings; TSMC/Samsung pauses, >300 license backlog and review duration are media/supply-chain reports not confirmed by the foundries)",
+      "vocab": [
+        ["deferrals", "遞延"],
+        ["non-cancellable", "不可取消的"],
+        ["backlog", "積壓件、塞車件數"],
+        ["autonomous driving", "自動駕駛"],
+        ["wafer starts", "投片量"],
+        ["turnaround", "審核／處理週期"],
+        ["loading", "產能稼動率"]
+      ]
+    },
+    "4": {
+      "entity": "ASML (ASML) / Dutch Government / US Congress",
+      "title": "US Lawmakers Move to Attach MATCH Act to Defense Bill: ASML Warns of Unintended Ecosystem Consequences, Bernstein Sees Worst-Case 16% Revenue Risk as Dutch Minister Lobbies Washington",
+      "summary": "Citing foreign reports on Dec 9–10, Anue and TechNews reported that US lawmakers are moving to attach three China export-control measures—including the MATCH Act—to annual must-pass defense legislation, expanding banned tools and requiring US licenses even to service, maintain or supply parts for installed tools in China under a 150-day rollout window plus one possible 90-day extension. ASML warned that stricter unilateral restrictions could trigger unintended consequences across China and the broader semiconductor ecosystem and weaken oversight of intellectual property and innovation. Bernstein analysts estimated that with China contributing about 20% of ASML's 2026 revenue, roughly 16% of revenue could be at risk in a worst-case scenario (exceeding JPMorgan's earlier ~10% 2028 revenue impact estimate). Dutch Trade Minister Sjoerd Sjoerdsma canceled a trip to Qatar to lobby Washington directly, and Prime Minister Rob Jetten plans to press President Trump at this week's Miami G20 summit to drop the provision, though analysts note EU retaliatory options remain limited.",
+      "metric": "3 export-control measures attached to US defense bill (150-day rollout + 90-day extension); China ~20% of ASML revenue; Bernstein worst-case ~16% revenue at risk (prior JPMorgan ~10% 2028 est.)",
+      "impact": "Extending last period item 5, the US-Dutch dispute has escalated from diplomatic opposition into acute revenue stress-testing; if installed-base servicing in China becomes restricted, utilization and tool uptime at SMIC and Hua Hong mature fabs will take a direct hit while straining transatlantic equipment trust.",
+      "conf": "Confirmed (legislative developments, ASML public warning and Dutch official travel are media-reported; 16% revenue risk is a Bernstein worst-case estimate)",
+      "vocab": [
+        ["legislation", "法案、立法"],
+        ["unilateral", "單邊的"],
+        ["unintended consequences", "非預期後果"],
+        ["worst-case", "最壞情境"],
+        ["retaliatory", "報復性的、反制的"],
+        ["installed-base", "既有裝機量"],
+        ["transatlantic", "跨大西洋的（美歐間）"]
+      ]
+    },
+    "5": {
+      "entity": "GlobalFoundries (GFS) / US Department of Commerce NIST",
+      "title": "US Commerce Finalizes Up to US$300M CHIPS R&D Award for GlobalFoundries to Build Photonics Center for 5x More Energy-Efficient Next-Gen CPO; GF Extends PsiQuantum Tie and Supports DOE Genesis Mission",
+      "summary": "The US Department of Commerce's National Institute of Standards and Technology (NIST) announced on Dec 9 the finalization of a five-year, up to US$300 million CHIPS R&D award enabling GlobalFoundries (GFS) to establish a US Photonics Technology Center alongside industry, university and government partners. The facility focuses on co-packaged optics (CPO) and advanced packaging that replace traditional copper links with optical interconnects, targeting up to five times greater energy efficiency and higher bandwidth for AI infrastructure while bolstering domestic supply-chain resilience; NIST also signed a Cooperative Research and Development Agreement (CRADA) with GF on silicon photonics, standardization and packaging. Separately, GF highlighted on Dec 7 its support for the US Department of Energy's Genesis Mission for super-intelligence infrastructure alongside an extended silicon photonics partnership with quantum computing firm PsiQuantum.",
+      "metric": "Up to US$300M five-year CHIPS R&D award finalized; next-gen CPO targeting 5x energy efficiency; NIST CRADA signed alongside PsiQuantum silicon photonics and DOE Genesis Mission partnerships",
+      "impact": "Having exited sub-7nm logic competition, GlobalFoundries is deploying federal R&D backing into two differentiated growth pillars: taking on TSMC's five-year, US$2 billion silicon interposer outsourcing contract (last period item 19) and scaling onshore US silicon photonics and CPO packaging against TSMC, ASE and UMC.",
+      "conf": "Confirmed (official US Commerce/NIST award finalization release and GlobalFoundries announcements)",
+      "vocab": [
+        ["finalization", "最終敲定"],
+        ["optical interconnects", "光學互連"],
+        ["energy efficiency", "能源效率"],
+        ["standardization", "標準化"],
+        ["differentiated", "差異化的"],
+        ["onshore", "美國境內的、本土的"]
+      ]
+    },
+    "6": {
+      "entity": "Samsung Foundry (005930.KS)",
+      "title": "Korean Media: Samsung Foundry Faces Two Straight Years of Losses as Taylor Fab Depreciation Bites With 2028 Breakeven Target; Samsung Reportedly Exits SiC/GaN Power Chips to Focus on HBM and 2nm",
+      "summary": "Two Dec 9 Korean media roundups underscored difficult structural trade-offs at Samsung Electronics. TechNews reported that despite profits at mature 28nm nodes like PMICs and display drivers, Samsung Foundry remains dragged down by internal Exynos and advanced-node costs; while Taylor Fab 1 in Texas began cleanroom and wafer runs in Q3 for Tesla's US$16.5 billion AI6 chip contract, full depreciation hitting in 2027 means Samsung Foundry faces consecutive losses across 2026 and 2027, pushing breakeven toward 2028 (though 2nm project wins are projected to more than double in 2027, and Samsung plans to pay shared bonuses even to loss-making units if DS operating profit tops KRW 200 trillion). Separately, ZDNet and TrendForce reported Samsung is pulling back from the ~KRW 2 trillion SiC/GaN power semiconductor business—dissolving its CSS management team in the 2027 reshuffle, suspending its 8-inch S6-2 Giheung line and selling equipment to DB HiTek—to prioritize HBM and 2nm foundry capacity as Chinese suppliers aggressively scale 8-inch SiC output (Silan ramping 5k to 10k wafers/month, UNT ramping 2k wafers/month, with Chinese SiC wafers priced around US$400 versus US$1,200 in the West).",
+      "metric": "Samsung Foundry faces 2026–2027 losses, 2028 breakeven window; Taylor Fab 1 tied to US$16.5B Tesla deal, 2027 depreciation; 2nm projects forecast >2x in 2027; Korea holds 1%–2% of power chip market, Chinese 8-inch SiC wafers ~US$400 (~1/3 of Western US$1,200)",
+      "impact": "Consistent with last period background items, Samsung is cutting sub-scale power chip lines (mirroring SK Siltron's July liquidation of its SiC subsidiary) to marshal capital behind Taylor Fab 1, HBM4 and 2nm customers—leaving power and compound-semiconductor growth increasingly to Chinese 8-inch producers and Taiwanese RF/optical foundries (item 11).",
+      "conf": "Unconfirmed (consecutive losses, Giheung S6-2 suspension, 2nm project doubling and SiC/GaN retreat are cited from Korean media and ZDNet; Tesla contract value is prior public news)",
+      "vocab": [
+        ["depreciation", "折舊"],
+        ["breakeven", "損益兩平", "fin"],
+        ["consecutive", "連續的"],
+        ["reshuffle", "人事／組織改組"],
+        ["marshal", "集中調動"],
+        ["sub-scale", "規模不足的"]
+      ]
+    },
+    "7": {
+      "entity": "ASE Technology Holding (3711)",
+      "title": "ASE Nov Revenue Hits NT$95.03B (+61.56% YoY) for 5th Monthly Record; Unveils 1-Second Package Failure Localization Platform Lifting Accuracy Above 90% Amid NT$366.3B Renwu Expansion",
+      "summary": "ASE Technology Holding (3711) reported Dec 9 that November consolidated revenue reached NT$95.03 billion, up 7.24% MoM and 61.56% YoY, marking a fifth consecutive monthly record and bringing 11-month cumulative revenue to NT$792.532 billion (+35.12% YoY). On the same day, ASE Semiconductor unveiled a proprietary online failure-analysis workflow platform that locates open and short (O/S) defects in low-power multi-die stacked BGA packages in under one second—replacing roughly 100 minutes of physical preparation—while raising localization accuracy from roughly 50% to over 90%, with plans to expand into flip-chip and FOCoS advanced packaging lines. In Kaohsiung, the Ministry of Economic Affairs and city officials highlighted Dec 7 that ASE's Renwu K and J campuses total NT$366.3 billion in phased investments spanning 2027 to 2029 alongside WinWay (NT$3.49 billion) and HungTeng.",
+      "metric": "ASE Nov revenue NT$95.03B (+7.24% MoM, +61.56% YoY, 5th record); Jan–Nov NT$792.532B (+35.12% YoY); failure analysis time ~100 min to <1 sec, accuracy ~50% to >90%; Renwu K+J investment NT$366.3B",
+      "impact": "With monthly revenue nearing NT$100 billion, testing and root-cause debug speed are becoming critical bottlenecks alongside packaging tool capacity; pairing ASE's NT$115.8B test expansion (last period item 3) and NT$366.3B Renwu hubs with AI-driven sub-second defect isolation strengthens its lead in capturing spillover 2.5D and FOCoS orders.",
+      "conf": "Confirmed (official Nov monthly revenue filing, ASE technical announcement and MOEA Renwu investment briefing)",
+      "vocab": [
+        ["failure analysis", "失效分析"],
+        ["localization", "定位"],
+        ["flip-chip", "覆晶封裝"],
+        ["multi-die", "多晶粒"],
+        ["phased", "分期的"],
+        ["root-cause", "根本原因的"]
+      ]
+    },
+    "8": {
+      "entity": "Intel Foundry (INTC) / Microsoft (MSFT)",
+      "title": "Intel CFO at Barclays Conference: AI CPU Demand Outstrips Depleted Supply While DRAM Hikes Squeeze PC TAM -12%/-10%; Microsoft EMIB Deal Eyes Multi-Billion Annual Scale as 14A Defect Density Drops",
+      "summary": "Speaking at the Barclays Global Technology Conference on Dec 9, Intel CFO Dave Zinsner said server CPU demand tied to agentic and inference AI workloads is outpacing supply after finished-goods inventory was largely depleted, making supply—not demand—Intel's main near-term revenue cap. Conversely, elevated DRAM costs are curbing PC unit volumes, prompting Intel to forecast a 12% PC TAM decline in 2026 and a further 10% drop in 2027 (echoing IDC's warning the same day that memory shortages could pull 2027 global smartphone shipments down 12.6% below one billion units for the first time in 15 years). On foundry progress, Zinsner highlighted Microsoft's selection of EMIB advanced packaging—which could become a multi-billion-dollar annual revenue stream at full ramp, constrained mainly by substrate supply rather than fab space—and noted multiple customers are actively evaluating 14A under 6-to-9-month PDK reviews after 14A posted the sharpest defect-density drop since 22nm with SRAM yields exceeding expectations. Management also detailed specialized fab roles—Intel 3 in Ireland, 18A in Arizona, and 14A in Oregon (with optional Ohio expansion)—while affirming TSMC and Samsung remain key external manufacturing partners.",
+      "metric": "PC TAM seen -12% in 2026 and -10% in 2027 (IDC sees 2027 smartphone units -12.6% to <1B); Microsoft EMIB multi-billion annual potential; 14A defect density drop steepest since 22nm, 6–9 month PDK evaluation",
+      "impact": "Aligning with last period items 2 and 9, Intel is shifting wafer capacity away from sluggish consumer PCs toward data-center CPUs and foundry services, using site specialization to tame depreciation while leveraging 14A yield gains and Microsoft's EMIB scale to court external investors and leading-edge customers.",
+      "conf": "Confirmed (Intel CFO conference remarks and IDC public forecast; Microsoft annual revenue scale represents company ramp potential)",
+      "vocab": [
+        ["depleted", "耗盡的"],
+        ["defect density", "缺陷密度"],
+        ["TAM", "整體潛在市場"],
+        ["revenue stream", "營收來源"],
+        ["specialization", "專業化分工"],
+        ["sluggish", "疲軟的"]
+      ]
+    },
+    "9": {
+      "entity": "TSMC (2330)",
+      "title": "TSMC Nov Revenue Reaches NT$561.91B (-4.3% MoM, +63.5% YoY), Second-Highest on Record; Jan-Nov Revenue Tops NT$5T Milestone at NT$5.0475T With Q4 Guidance Nearly 70% Met",
+      "summary": "TSMC (2330) reported Dec 10 that November consolidated revenue reached NT$561.907 billion, easing 4.3% from October's record NT$586.89 billion while accelerating to a 63.5% YoY gain (up from 59.7% in October), marking its second-highest monthly result and fourth straight month above NT$500 billion. Cumulative January-November revenue rose 45.3% YoY to NT$5,047.524 billion—surpassing the NT$5 trillion milestone in 11 months for the first time in history (note: an earlier media summary misstated NT$5.5T, which has been corrected to TSMC's official filing). Based on Q4 guidance of US$52.3B to US$54.3B (NT$1.663T–1.727T at NT$31.8/USD), combined October-November sales of roughly NT$1.1488 trillion already achieved 66.5% to 69.1% of the quarterly target, meaning December requires just ~NT$514.3 billion to clear the low end.",
+      "metric": "Nov revenue NT$561.907B (-4.3% MoM, +63.5% YoY, 2nd highest ever); Jan–Nov NT$5.0475T (+45.3% YoY, first time >NT$5T); Oct+Nov ~NT$1.1488T = 66.5%–69.1% of Q4 guidance",
+      "impact": "Even as NVIDIA's delayed 10-Q and China 4nm/5nm auto pauses stoked headline nerves (items 3 and 15), TSMC's 63.5% YoY acceleration driven by AI GPUs, custom ASICs and 2nm ramp validates CEO C.C. Wei's warning in Arizona that leading-edge wafers remain fully spoken for.",
+      "conf": "Confirmed (official TSMC monthly revenue release; TWD guidance range converted using company's exchange-rate assumption)",
+      "vocab": [
+        ["consolidated revenue", "合併營收", "fin"],
+        ["milestone", "里程碑"],
+        ["accelerating", "加速成長"],
+        ["quarterly target", "單季目標"],
+        ["low end", "財測低標"],
+        ["spoken for", "已被預訂一空的"]
+      ]
+    },
+    "10": {
+      "entity": "Vanguard (5347) / PSMC (6770)",
+      "title": "Mature Foundries Shine in Nov: Vanguard Revenue Hits Record NT$5.302B (+41.2% YoY) Ahead of Q1 VSMC Ramp, While PSMC Doubles to NT$8.311B (+103.11% YoY) Eyeing 10%-20% 2027 Hikes",
+      "summary": "Vanguard International Semiconductor (5347) reported Dec 9 that November revenue jumped 12.54% MoM and 41.20% YoY to an all-time November high of NT$5.302 billion on higher wafer shipments and strong AI power-management IC demand (82% of Q3 sales), taking 11-month revenue to NT$52.492 billion (+20.22% YoY). Management sees Q4 utilization rising above 90% with ASPs up 3%–5% QoQ, while its Singapore 12-inch JV fab VSMC ramps in 1Q27 toward 44,000 wafers/month in 2029 alongside CoWoS silicon interposer services. Separately, Powerchip Semiconductor Manufacturing (6770) posted November revenue of NT$8.311 billion—up 3.53% MoM and 103.11% YoY for a ninth straight monthly rise and third consecutive record—with Jan–Nov sales up 61.43% YoY to NT$68.544 billion, targeting another 10% to 20% foundry price hike in 2027.",
+      "metric": "Vanguard Nov NT$5.302B (+12.54% MoM, +41.20% YoY), Jan–Nov NT$52.492B (+20.22% YoY), VSMC 44k wpm in 2029; PSMC Nov NT$8.311B (+3.53% MoM, +103.11% YoY), Jan–Nov NT$68.544B (+61.43% YoY)",
+      "impact": "In sharp contrast to UMC's consecutive MoM dips and analyst skepticism over its 2027 pricing (last period items 1 and 12), mature-node performance is diverging cleanly: Vanguard is capturing AI PMIC and interposer niches while PSMC rides surging memory foundry pricing and high-margin silicon capacitors, lifting both shares against market turbulence.",
+      "conf": "Confirmed (company November revenue filings; 2027 price targets and Q4 guidance reflect management statements)",
+      "vocab": [
+        ["all-time", "歷來、史上的"],
+        ["silicon interposer", "矽中介層"],
+        ["diverging", "分歧"],
+        ["skepticism", "質疑"],
+        ["wafer shipments", "晶圓出貨量"],
+        ["turbulence", "劇烈震盪"]
+      ]
+    },
+    "11": {
+      "entity": "WIN Semiconductors (3105) / Episil (3707)",
+      "title": "Compound Semis Deliver Earnings Proof: WIN Semi Posts Oct Net Profit Up 316.75% YoY (NT$2.00 EPS) Sparking Limit-Up Rebound; Episil Nov Revenue Climbs 28.9% YoY to NT$685M",
+      "summary": "Taiwan's compound-semiconductor foundries reinforced demand momentum this week. Gallium arsenide leader WIN Semiconductors (3105) disclosed Dec 7 that self-reported October net profit soared 316.75% YoY to NT$846 million, or NT$2.00 per share—nearly matching multi-quarter historical totals—triggering a 9.89% limit-up surge to NT$578 on Dec 8 immediately after Monday's broad market selloff; WIN continues adding 4-inch GaN capacity and plans to roll out 6-inch lines in 2027 for LEO satellite, aerospace, optical and AI data-center links. Meanwhile, Episil (3707) reported Dec 10 that November consolidated revenue grew 5.56% MoM and 28.88% YoY to NT$685 million, bringing 11-month cumulative sales to NT$6.634 billion. (November monthly revenues for UMC, WIN Semi, VPEC and AWSC were previously covered in the prior two reports.)",
+      "metric": "WIN Semi Oct net profit NT$846M (+316.75% YoY), EPS NT$2.00, 6-inch GaN targeted in 2027; Episil Nov revenue NT$685M (+5.56% MoM, +28.88% YoY), Jan–Nov NT$6.634B",
+      "impact": "As Samsung retreats from SiC and GaN power chips (item 6), Taiwanese compound-semiconductor foundries and epitaxy suppliers tied to optical interconnects, aerospace and satellite arrays are widening both margin and growth gaps over handset-bound pure PA peers facing off-season softness.",
+      "conf": "Confirmed (WIN Semi statutory monthly earnings disclosure and Episil official monthly revenue filing)",
+      "vocab": [
+        ["compound-semiconductor", "化合物半導體"],
+        ["self-reported", "自結公告的"],
+        ["limit-up", "漲停板", "fin"],
+        ["aerospace", "航太"],
+        ["epitaxy", "磊晶"],
+        ["off-season", "淡季"]
+      ]
+    },
+    "12": {
+      "entity": "TSMC / Samsung / SMIC / UMC / GlobalFoundries / Hua Hong / Tower / Nexchip / Vanguard / PSMC",
+      "title": "TrendForce 3Q26 Top 10 Global Foundries Surge 13.9% QoQ to Record US$60.94B: TSMC Alone Gains Share Reaching 74.0%, While Nexchip Overtakes Vanguard to Claim #8",
+      "summary": "TrendForce reported Dec 10 that global top-10 foundry output climbed 13.9% QoQ to an all-time quarterly high of US$60.94 billion in 3Q26, fueled by new iPhone builds, AI/HPC leading-edge ramps and second-half mature-node price increases taking effect. All ten ranked foundries expanded sequentially, yet TSMC was the sole company to expand market share—jumping from 72.5% to 74.0% as revenue rose 16.2% QoQ past US$46.7 billion. Rounding out the top six were #2 Samsung Foundry at US$3.43B (+5.2% QoQ, 5.4% share, aided by HBM4 4nm base dies), #3 SMIC at US$3.19B (+6.1%, 5.1%), #4 UMC at US$2.32B (+6.7%, 3.7%), #5 GlobalFoundries near US$1.9B (+6.3%, 3.0%, driven by SiGe/SiPho), and #6 Hua Hong Group near US$1.42B (+11.3%, 2.2%). Lower down, #7 Tower grew 14.4% to US$526 million on SiGe/SiPho long-term agreements, while China's Nexchip climbed 11.2% to US$498 million to claim #8 for the first time, overtaking #9 Vanguard (US$491M, +8.9%) and ahead of #10 PSMC (US$467M, +8.0%).",
+      "metric": "3Q26 Top-10 record US$60.94B (+13.9% QoQ): #1 TSMC >US$46.7B (+16.2%, 74.0%); #2 Samsung US$3.43B (5.4%); #3 SMIC US$3.19B (5.1%); #4 UMC US$2.32B (3.7%); #5 GF ~US$1.9B (3.0%); #6 Hua Hong ~US$1.42B (2.2%); #7 Tower US$526M; #8 Nexchip US$498M; #9 Vanguard US$491M; #10 PSMC US$467M",
+      "impact": "Holding 74.0% share underscores TSMC's unmatched leading-edge and CoWoS pricing lock-in; meanwhile, double-digit QoQ gains at Tower (+14.4%), Hua Hong (+11.3%) and Nexchip (+11.2%) show Chinese localization rush orders and optical transceiver SiGe/SiPho demand heating up second-tier rankings, heightening pressure on Vanguard's 2027 VSMC ramp.",
+      "conf": "Confirmed (official TrendForce 3Q26 quarterly industry statistical ranking)",
+      "vocab": [
+        ["all-time quarterly high", "歷史單季新高"],
+        ["sequentially", "季增、較前季"],
+        ["sole", "唯一的"],
+        ["long-term agreements", "長期協議"],
+        ["overtaking", "超越"],
+        ["lock-in", "鎖定、不可取代優勢"]
+      ]
+    },
+    "13": {
+      "entity": "Rapidus / NVIDIA (NVDA) / M31 (6643) / InPsyTech (7898) / MIPS by GF",
+      "title": "Rapidus Doubles 2nm CORE Ecosystem to 37 Partners Adding Taiwan IP Firms M31 and InPsyTech Plus MIPS by GF MOU; Unveils DREAM Digital Twin With NVIDIA at SEMICON Japan",
+      "summary": "At SEMICON Japan 2026 from Dec 8 to 10, Japanese 2nm challenger Rapidus rolled out twin ecosystem and manufacturing announcements. First, Rapidus more than doubled its CORE collaborative ecosystem from 17 to 37 companies across five pillars—expanding design-service partners to 19 and unveiling an inaugural cohort of 13 IP partners alongside EDA, cloud and chiplet categories. Taiwanese IP providers M31 (6643, foundation IP and high-speed interfaces; Nov revenue NT$132M with nearly 80% of 3Q royalties from ≤16nm) and Energetic/Egis subsidiary InPsyTech (7898, UCIe and DDR/LPDDR die-to-die interfaces; 11M revenue up 63.88% YoY to NT$667M) joined Arm, Synopsys and Cadence, while GF subsidiary MIPS by GF also signed a RISC-V collaboration MOU. Second, Rapidus teamed up with NVIDIA to launch DREAM, an Omniverse and physical-AI digital twin engine aiming to turn its Chitose IIM-1 site into an autonomous fab with compressed yield-learning cycles. Still, analysts note that despite over ¥2 trillion (~US$13 billion) in Japanese state backing, commercial AI datacenter production remains pushed to FY2028 or later (last period item 22).",
+      "metric": "CORE expanded 17 → 37 partners across 5 pillars (19 design service + 13 IP incl. M31, InPsyTech & MIPS by GF); >¥2T (~US$13B) Japanese subsidies; Rapidus DREAM NVIDIA digital twin",
+      "impact": "Rapidus is addressing two commercial hurdles simultaneously—recruiting Arm, Synopsys, M31 and InPsyTech so fabless clients can actually design on its 2nm PDK, and deploying NVIDIA digital twins to accelerate single-wafer learning; yet delivering reliable high-volume silicon on time in FY2027–2028 remains the decisive test.",
+      "conf": "Confirmed (Rapidus official SEMICON Japan announcements, M31/InPsyTech and MIPS by GF releases)",
+      "vocab": [
+        ["collaborative", "協作的"],
+        ["inaugural", "首批的、創始的"],
+        ["royalties", "權利金"],
+        ["die-to-die", "晶粒對晶粒（互連）"],
+        ["digital twin", "數位孿生"],
+        ["hurdles", "障礙、門檻"],
+        ["subsidies", "補貼", "fin"]
+      ]
+    },
+    "14": {
+      "entity": "TSMC (2330) / Intel Foundry (INTC) / Samsung Foundry (005930.KS)",
+      "title": "SemiAnalysis VLSI 2026 Node Comparison: TSMC A16 Demos Working 224G PAM-4 Silicon With Direct Backside Contacts; Intel 18A-P Cuts Power >18% and Thermal Resistivity 20% Without 224G Demo; Samsung SF2P Keeps Frontside Power",
+      "summary": "In a Dec 10 VLSI 2026 technical roundup, SemiAnalysis contrasted the GAA half-node updates from all three leading logic foundries. TSMC jumped from frontside power on N2 straight to direct backside contacts (DBC) across logic and SRAM on A16, demonstrating a working 224G PAM-4 receiver with 7% higher CTLE bandwidth and 0.3 ps lower 4.8 GHz PLL jitter alongside a 256Mb SRAM test chip averaging ~95% unrepaired yield down to 0.4V and passing 1,000-hour HTOL with 183 mV margin. Intel's 18A-P retains indirect PowerVia as baseline while adding a dual backside source contact on top performance cells to run 12% faster at iso-leakage (and cut power over 18% vs. 18A), paired with a new Applied Materials wafer bonding layer reducing effective thermal resistivity by 20% to curb backside self-heating—though Intel still lacks a public 224G SerDes silicon demo on 18A. Meanwhile, Samsung's SF2P keeps full frontside power delivery, relying on Hyper Cells and low-k interconnect tuning to lower operating Vmin by 14% and intrinsic SRAM Vmin by 18%.",
+      "metric": "TSMC A16: working 224G PAM-4 receiver (+7% CTLE bandwidth), 256Mb SRAM ~95% unrepaired yield at 0.4V; Intel 18A-P: +12% speed, >18% power cut, -20% thermal resistivity (no 224G demo); Samsung SF2P: frontside power, -14% Vmin, -18% SRAM Vmin",
+      "impact": "As AI clusters migrate toward 224G/400G networking where backside power complicates signal TSV inductance and heat dissipation, TSMC's early silicon proof of 224G PAM-4 and 0.4V SRAM yields on A16 reinforces customer confidence far ahead of rivals still solving thermal/I/O tradeoffs or remaining on frontside power.",
+      "conf": "Confirmed (SemiAnalysis Dec 10 synthesis of published VLSI 2026 silicon test data across all three foundries)",
+      "vocab": [
+        ["half-node", "半世代節點"],
+        ["backside power", "背面供電"],
+        ["jitter", "訊號抖動"],
+        ["thermal resistivity", "熱阻率"],
+        ["inductance", "電感效應"],
+        ["unrepaired yield", "未修復良率"],
+        ["tradeoffs", "權衡取捨"]
+      ]
+    },
+    "15": {
+      "entity": "NVIDIA (NVDA) / US Department of Justice / Gigabyte (2376)",
+      "title": "NVIDIA Files Delayed 10-Q Warning of 'Material' Fines Over Taiwan Shipments and Multi-Agency Probes; DOJ Indicts Three in >US$2.5B Smuggling Case as Huang Takes $1 Salary",
+      "summary": "Ahead of its Dec 9 filing deadline, NVIDIA submitted its delayed Form 10-Q disclosing that restricted deliveries to an unnamed customer in Taiwan—part of roughly US$30.3 billion in FY27 Q3 Taiwan customer sales representing over a quarter of total revenue—could trigger 'reasonably possible' 'material' US export-control fines. The filing also confirmed subpoenas and active probes by the SEC, DOJ, Commerce Department and state regulators into Megaspeed, export compliance and governance alongside eight newly disclosed lawsuits and PwC's withdrawal of internal-control endorsement. Separately, the US DOJ indicted Chinese national Shuwei 'Sam' Shao and two others over an alleged >US$2.5 billion conspiracy to smuggle NVIDIA GPU servers to China via Megaspeed and two ex-Supermicro staff (prompting Megaspeed to deny authorizing Shao and Supermicro to note it banned Megaspeed in early 2025). Jensen Huang cut his base salary to US$1 and forfeited cash bonuses through FY2028 ahead of Thursday's closed-door House Intelligence testimony, while Gigabyte Chairman Yeh underscored on Dec 10 that subsidiary Giga Computing enforces 14 compliance steps costing over NT$1 million per AI server order.",
+      "metric": "Taiwan customers ~US$30.3B (>25% of FY27 Q3 revenue); DOJ >US$2.5B GPU smuggling indictment (3 individuals); Huang base salary cut to US$1 through FY2028; Gigabyte 14 compliance checks costing >NT$1M/order",
+      "impact": "What began as executive governance turmoil has hardened into structural compliance risk: with NVIDIA warning of potential material fines tied to a Taiwan shipment, downstream server assemblers, OSATs and foundries face tighter end-user KYC audits and higher compliance friction across high-end AI fulfillment.",
+      "conf": "Confirmed (NVIDIA SEC 10-Q filing, US DOJ indictment announcement and Gigabyte public statement)",
+      "vocab": [
+        ["subpoenas", "傳票"],
+        ["indicted", "起訴（indict 過去式）"],
+        ["conspiracy", "共謀"],
+        ["smuggle", "走私"],
+        ["forfeited", "放棄了（forfeit 過去式）"],
+        ["endorsement", "背書、認可"],
+        ["fulfillment", "訂單交付、履約"]
+      ]
+    },
+    "16": {
+      "entity": "TSMC (2330) / Ministry of Economic Affairs",
+      "title": "Morris Chang Rejects 'Silicon Shield' on HBR Podcast and Flags 2x Arizona Costs & Power Limits; MOEA Counters With 19 Operating Fabs, 13 Under Construction and 26 GW Gas Plan",
+      "summary": "In an HBR IdeaCast interview aired this week, TSMC founder Morris Chang stated bluntly that he does not view TSMC as a 'silicon shield' protecting Taiwan, estimated Arizona fab unit manufacturing costs at roughly double Taiwan levels, and cited domestic power constraints as a driver for shifting some capacity to the US, Japan and Germany while reaffirming that TSMC's operational core remains firmly in Taiwan. Responding Dec 10, Taiwan's Ministry of Economic Affairs (MOEA) stressed US expansion reflects US-China trade shifts and customer demand rather than utility shortages, noting TSMC currently operates 19 leading-edge (≤5nm) wafer and packaging fabs in Taiwan with another 13 under construction and has never raised power, water or land shortfalls in bi-monthly government task-force meetings. MOEA also highlighted a 2026–2035 grid roadmap adding 25 large natural-gas power units totaling roughly 26 GW to support semiconductor and AI growth.",
+      "metric": "Arizona fab unit costs estimated at ~2x Taiwan; 19 operating ≤5nm wafer/packaging fabs + 13 under construction in Taiwan; 2026–2035 power plan adds 25 gas units (~26 GW)",
+      "impact": "Chang's candid cost and grid remarks contrast with TSMC's US$265B US buildout (last period item 7), underscoring a structural two-tier pricing reality: high-volume yield and cost leadership stay anchored in Taiwan, while overseas fabs serve as high-cost geopolitical insurance priced onto customers.",
+      "conf": "Confirmed (Morris Chang HBR IdeaCast remarks and MOEA official Dec 10 response)",
+      "vocab": [
+        ["silicon shield", "矽盾"],
+        ["bluntly", "直言不諱地"],
+        ["grid", "電網"],
+        ["anchored", "紮根、穩固於"],
+        ["insurance", "保險、避險保障"],
+        ["shortfalls", "短缺、缺口"]
+      ]
+    },
+    "17": {
+      "entity": "All Ring (6187) / GPTC (3131) / Scientech (3583) / Gudeng (3680) / Marketech (6196) / Acter (6613) / Wafer Works (6182)",
+      "title": "Taiwan Supply Chain Boom: All Ring Nov Sales Jump 234.67% YoY With GPTC/Scientech Up Double Digits; Gudeng & Acter Set Monthly Records, Marketech Backlog Hits NT$170.9B",
+      "summary": "Heavy 2nm and advanced-packaging CapEx sparked broad November records across Taiwanese equipment, carrier, facility and wafer suppliers. Wet-process and packaging gear makers All Ring (6187, NT$1.019B, +234.67% YoY; 9M EPS NT$20.38 already surpassing full-year 2025), GPTC (3131, NT$839M, +48.27% YoY; targeting >50% growth in 2027) and Scientech (3583, NT$1.084B, +13.17% YoY) all expanded rapidly; reticle/wafer carrier leader Gudeng (3680) hit a record NT$996 million (+35.81% YoY); facility contractor Marketech (6196) booked >NT$60B in four months to lift its backlog to a record NT$170.9 billion; and ultra-pure chemical supplier Acter (6613) surged 170.7% YoY to a record NT$2.411 billion on concurrent multi-fab orders. Silicon wafer maker Wafer Works (6182) also aims for early-2027 foundry qualification at its 100k wpm phase-1 Erlin 12-inch fab while 8-inch heavily doped lines run full with price hikes. Globally, Synopsys posted record US$2.612B Q4 sales and a US$14B backlog, while Advantest debuted its HA1210 die prober at SEMICON Japan.",
+      "metric": "All Ring NT$1.019B (+234.67% YoY); GPTC NT$839M (+48.27% YoY); Scientech NT$1.084B (+13.17% YoY); Gudeng NT$996M (+35.81% YoY, record); Acter NT$2.411B (+170.7% YoY, record); Marketech backlog NT$170.9B; Wafer Works 12-inch phase 1 100k wpm; Synopsys backlog US$14B",
+      "impact": "Order visibility stretching toward 2028 across facility contractors, carriers and wet-process tools proves foundry and OSAT expansion plans remain intact despite macro rate jitters and NVIDIA compliance turbulence, keeping 2027 tool installation and fab hookups at peak intensity.",
+      "conf": "Confirmed (official company November revenue announcements, backlog disclosures and Synopsys Q4 filing)",
+      "vocab": [
+        ["wet-process", "濕製程"],
+        ["backlog", "在手訂單、積壓訂單"],
+        ["concurrent", "同步的、同時的"],
+        ["heavily doped", "重摻（矽晶圓）"],
+        ["hookups", "廠務管線接機（hookup 複數）"],
+        ["intact", "完好無損、維持不變"]
+      ]
+    },
+    "18": {
+      "entity": "SMIC (0981.HK) / YMTC / SK hynix (000660.KS)",
+      "title": "Counterpoint: China's AI Chip Bottleneck Is Manufacturing and Packaging, Not Design; YMTC Plans 4 More Wuhan Fabs as SK hynix Denies Chongqing Sale Yet Eyes Malaysia Plant",
+      "summary": "Counterpoint Research noted Dec 9 that while Huawei and Cambricon display strong chip architecture and cluster co-optimization, China's AI self-sufficiency hits physical limits in advanced foundry capacity, yields, 2.5D/3D packaging and HBM: SMIC's DUV multi-patterning 7nm-class supply shortage will likely persist through late 2028, and CXMT's HBM3 remains in trial runs as global peers scale 12–16-layer HBM4. Memory geopolitics also intensified as China drafted export controls covering core 3D NAND and DRAM design technologies (affecting YMTC Xtacking licensing with Korean firms), while Omdia forecasts YMTC could add four Wuhan fabs (to seven total), lifting quarterly wafer inputs 93% from 345k in 1Q26 to 666k in 4Q27 to surpass SK hynix. Meanwhile, SK hynix officially denied Dec 9 any plan to sell its Chongqing packaging plant yet confirmed Dec 10 it is evaluating a new back-end facility in Malaysia (reported by The Elec as targeting Penang by 2028) to diversify outside China.",
+      "metric": "SMIC 7nm shortage projected through late 2028 (Counterpoint); YMTC wafer starts 345k (1Q26) → 666k/qtr (4Q27, +93%, Omdia est., up to 7 fabs); SK hynix keeps Chongqing while evaluating Malaysia back-end plant",
+      "impact": "Counterpoint explains why Chinese automakers and designers still scramble for TSMC and Samsung capacity despite BIS delays (item 3): domestic logic yields and packaging cannot quickly absorb leading-edge volumes; concurrently, Korean memory makers are copying Intel's Penang playbook to build China+1 back-end buffers.",
+      "conf": "Partially confirmed (SK hynix Chongqing denial and Malaysia evaluation are official exchange filings; Penang timing, YMTC expansion and SMIC shortage duration are Counterpoint/Omdia/media estimates)",
+      "vocab": [
+        ["self-sufficiency", "自主化、自給自足"],
+        ["physical limits", "物理極限"],
+        ["multi-patterning", "多重曝光"],
+        ["back-end facility", "後段封測廠"],
+        ["diversify", "分散布局"],
+        ["buffers", "緩衝空間（複數）"]
+      ]
+    },
+    "19": {
+      "entity": "Federal Reserve / Philadelphia Semiconductor Index ^SOX / TSMC ADR (TSM) / Micron (MU) / Broadcom (AVGO)",
+      "title": "Warsh-Led Fed Unanimously Hikes 25 bps Signaling 2 More Hikes in 2027, Yet 10-Year Yield Eases to 4.96% Lifting SOX +3.29% on Dec 9; Micron Soars 11.11% and TSM ADR Rebounds to US$341.43",
+      "summary": "On Dec 9, Federal Reserve Chair Kevin Warsh led a unanimous 12–0 vote to raise the federal funds target range by 25 bps to 4.00%–4.25%—its second hike this year—while the updated dot plot pointed to two more increases in 2027 (one vote shy of three). Hawkish rate guidance pulled the S&P 500 and Nasdaq down roughly 1.4%–1.5% intraday before a 7-bps drop in 10-year Treasury yields to 4.96% sparked a late rally: the S&P edged up 0.01% and Nasdaq added 0.16%, while the SOX surged 3.29% to 9,228.14 (recovering from Monday's -3.96% and Tuesday's -0.65% slide that briefly pushed TSM ADR below US$350). Chip leaders rallied broadly on fundamental catalysts: Micron surged 11.11% to US$739.08 after CHIPS Act buyback curbs expired, Broadcom guided FY27 Q1 revenue near US$38.7B above expectations, Intel climbed 3.97%, Tower 3.80%, GlobalFoundries 3.62% and NVIDIA 2.28%, while Taiwanese ADRs finished green (TSM +1.12% to US$341.43, ASE +2.84%, UMC +2.17%); ASML ADR slipped 1.53% on MATCH Act worries.",
+      "metric": "Fed funds 4.00%–4.25% (+25 bps, 12–0 vote), 2027 dot plot +2 hikes; 10Y UST 4.96% (-7 bps); SOX 9,228.14 (+3.29%, 12/09); MU +11.11%, INTC +3.97%, TSEM +3.80%, GFS +3.62%, NVDA +2.28%, TSM +1.12% to US$341.43",
+      "impact": "Two major overhangs from last issue—the Fed rate decision and NVIDIA's delayed 10-Q—resolved in a single session: despite hawkish 2027 dots, strong ASIC guidance and Micron's buyback catalyst let chipmakers stage a relief bounce, though Thursday's November CPI print remains a near-term test for rich valuations under 4%+ policy rates.",
+      "conf": "Confirmed (official FOMC statement/dot plot and Yahoo Finance US market closes)",
+      "vocab": [
+        ["unanimous", "一致通過的"],
+        ["dot plot", "利率點狀圖"],
+        ["hawkish", "鷹派的"],
+        ["catalyst", "催化劑"],
+        ["overhangs", "壓抑盤面的利空變數"],
+        ["relief bounce", "利空出盡反彈"]
+      ]
+    },
+    "20": {
+      "entity": "TSMC (2330) / UMC (2303) / ASE Technology Holding (3711) / PSMC (6770) / TAIEX",
+      "title": "TAIEX Volatility Across Dec 7–10: Plunges 2,077 Points Monday to Fourth-Worst Drop and Stays Below 39,000; TSMC Fills NT$7 Dividend Instantly Then Dips as Foreign Investors Sell NT$79.68B While Buying UMC",
+      "summary": "Confirming the intraday selloff flagged in last period item 18, the TAIEX closed down 2,077.18 points (-5.07%) on Dec 7 at 38,886.28—its fourth-steepest point drop on record—breaking below 40,000, 39,000 and its annual average as TSMC slid NT$120 to NT$2,140 (third-largest drop, erasing NT$3.11T in value while drawing #1 retail odd-lot buying of NT$7.227B). Across Dec 8–10 the benchmark churned below 39,000, rallying as much as 967.54 points intraday on Dec 10 before fading to close up 246.83 points (+0.64%) at 38,880.12. Going ex-dividend NT$7 on Dec 10 (exact ref NT$2,113; TWSE tick-adjusted opening ref NT$2,115, first offering USD payout choice to foreign investors), TSMC gapped up to NT$2,160 for an instant dividend fill before finishing down at NT$2,110 (-NT$3 / -0.14% vs. NT$2,113 ref; TWSE daily log lists 0.00 change due to ex-div baseline). Following US$32B of November Taiwan equity outflows tracked by the IIF, foreign funds net sold NT$79.682 billion over the four sessions (three institutional groups net -NT$91.719B), dumping 24,058 lots of TSMC and 5,533 lots of ASE while rotating 20,874 lots into UMC.",
+      "metric": "TAIEX Dec 7–10: 38,886.28 (-5.07%) → 38,976.81 (+0.23%) → 38,633.29 (-0.88%) → 38,880.12 (+0.64%); 4-day foreign net sell NT$79.682B; TSMC NT$2,110 (ex-div NT$7, ref NT$2,113, foreign -24,058 lots); UMC NT$88.10 (+20,874 lots); Vanguard NT$119.00 (+3.03%)",
+      "impact": "A sharp divergence has emerged between record foundry fundamentals (items 7, 9, 10) and institutional flows: foreign investors used year-end profit taking, Fed tightening and governance uncertainty to trim heavyweight TSMC and ASE exposure while rotating into lower-valuation or rebounding mature-node names like UMC, trapping the index below 39,000.",
+      "conf": "Confirmed (official TWSE/TPEx daily closes, T86/BFI82U institutional flow tallies and IIF capital-flow release)",
+      "vocab": [
+        ["odd-lot", "零股"],
+        ["benchmark", "大盤基準指數"],
+        ["ex-dividend", "除息", "fin"],
+        ["gapped up", "跳空開高（gap up 過去式）", "fin"],
+        ["outflows", "資金淨流出"],
+        ["rotating", "資金輪動（rotate 進行式）"]
+      ]
+    }
+  }
+}
