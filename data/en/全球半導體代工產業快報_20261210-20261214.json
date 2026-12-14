@@ -1,0 +1,317 @@
+{
+  "source": "全球半導體代工產業快報_20261210-20261214.xlsx",
+  "news": {
+    "1": {
+      "entity": "WIN Semiconductors (3105)",
+      "title": "WIN Semiconductors' November Revenue Hits Five-Year High of NT$2.104 Billion as Optical PD Ramps; Lasers Await 2028; Foreign Investors Sell 4,672 Lots While Investment Trusts Buy 2,907",
+      "summary": "Compound semiconductor foundry leader WIN Semiconductors (3105) posted November consolidated revenue of NT$2.104 billion, up 2.3% month-on-month and 29.9% year-on-year, a five-year monthly high; cumulative revenue for the first 11 months rose 32.2% year-on-year. Anue reported after the Dec 10 close that part of WIN's optical communications business has entered volume production: receiver-side photodetectors (PD) began ramping in the second quarter with shipments rising in the third, and optical now accounts for roughly 10% to 15% of quarterly revenue. The company expects shipments to keep rising in the fourth quarter and most capacity to come online in 2027, while transmitter lasers (CW lasers and EMLs) remain in customer reliability testing, with only small shipments expected in 2027 and meaningful revenue contribution not until 2028. On Dec 10, foreign investors sold a net 4,672 lots while investment trusts bucked the trend by buying a net 2,907 lots. MOPS monthly data also show peer IntelliEPI (2455) at NT$468 million in November (up 64.05% year-on-year) and AWSC (8086) at NT$401 million (down 4.53%).",
+      "metric": "WIN Nov revenue NT$2.104B (MoM +2.3%, YoY +29.9%, five-year high); Jan–Nov YoY +32.2%; optical 10%–15% of quarterly revenue; Dec 10 foreign investors -4,672 lots, investment trusts +2,907 lots; IntelliEPI NT$468M (YoY +64.05%), AWSC NT$401M (YoY -4.53%)",
+      "impact": "Growth at compound semiconductor foundries is shifting from handset power amplifiers to AI optical links: WIN's PD ramp comes first with lasers only contributing in 2028, contrasting with IntelliEPI's (epitaxy) 60%-plus growth and AWSC's (handset PA-focused) year-on-year decline; yet in the Dec 11 sell-off WIN fell 9.91% and IntelliEPI 9.79% (item 9), showing that high-growth names bear the brunt of the AI valuation reset.",
+      "conf": "Confirmed (monthly revenue from company filings; optical progress per the company's late-October earnings call; IntelliEPI and AWSC filing dates not individually checked)",
+      "vocab": [
+        ["consolidated revenue", "合併營收", "fin"],
+        ["month-on-month", "月增（與上月相比）"],
+        ["year-on-year", "年增（與去年同期相比）", "fin"],
+        ["investment trusts", "投信", "fin"],
+        ["bucked the trend", "逆勢操作", "fin"],
+        ["volume production", "量產"],
+        ["valuation reset", "估值重新定價"]
+      ]
+    },
+    "2": {
+      "entity": "TRUMPF / ASML (ASML) / TSMC (2330)",
+      "title": "Key EUV Light-Source Supplier TRUMPF Ramps Capacity and Expands Taoyuan Site as Plasma Generator Orders Triple and Output Doubles; ASML Roadmap Extends 8–10 Years",
+      "summary": "German laser maker TRUMPF announced on Dec 10 a major expansion of its EUV-related capacity along with a larger site in Taoyuan, Taiwan, to capture AI-driven demand for advanced process and advanced packaging. TRUMPF supplies the CO2 drive lasers and plasma power generators for ASML's EUV scanners, a partnership spanning more than 20 years, and their EUV technology roadmap extends eight to ten years ahead. TRUMPF said orders for plasma power generators have tripled in recent months and output has already doubled to meet pull-ins; more than 3,000 employees worldwide work on semiconductors, and the semiconductor business generates annual revenue above €1 billion. The company also debuted an automated laser process for co-packaged optics (CPO) with alignment accuracy below 1 micron and a diamond cooling technology expected to enter volume production in two to three years, and has opened dozens of positions in Taoyuan and Tainan.",
+      "metric": "Plasma generator orders up 3x in recent months, output +100%; semiconductor revenue >€1B, >3,000 staff; EUV roadmap 8–10 years; CPO laser alignment <1μm",
+      "impact": "TSMC CEO C.C. Wei on Dec 4 blamed insufficient equipment supply for having no more wafers to allocate (see prior issue); TRUMPF's tripled orders and doubled output signal the EUV supply chain is accelerating expansion to clear the bottleneck. Together with ASML and TSMC pushing a larger 6x12-inch photomask (item 7), the EUV ecosystem is scaling capacity and upgrading specifications at the same time.",
+      "conf": "Confirmed (company press briefing; no specific amount or ratio disclosed for the EUV expansion)",
+      "vocab": [
+        ["pull-ins", "提前拉貨", "fin"],
+        ["annual revenue", "年營收"],
+        ["bottleneck", "瓶頸"],
+        ["output", "產量"],
+        ["roadmap", "技術藍圖"],
+        ["volume production", "量產"]
+      ]
+    },
+    "3": {
+      "entity": "White House / China",
+      "title": "Trump Extends US-China Trade Truce Set to Expire Jan 10, 2027, Ahead of Meeting Xi at G20 in Florida; White House Expects No Major Negotiations and Keeps Nvidia and Export Controls Off the Agenda",
+      "summary": "US President Donald Trump said on Dec 10 that the US will extend its trade truce with China, which was due to expire on Jan 10, 2027, without specifying the length of the extension or new terms. Trump is expected to meet Chinese President Xi Jinping during next week's G20 summit in Florida, their fourth meeting this year; Anue cited the White House on Dec 13 as saying the two leaders will meet over dinner on Tuesday, that no major negotiations or formal announcements are expected, and that Nvidia and export controls are not on the agenda. The two sides still differ over advanced AI chip export controls and Chinese industrial overcapacity; recently proposed US tariff increases stay within the truce's limits, but Washington retains room for further hikes. China's Central Economic Work Conference, which closed the same day, pledged to moderately expand imports.",
+      "metric": "Current US-China truce was due to expire Jan 10, 2027, extension length undecided; Trump-Xi G20 meeting is their 4th this year; export controls off the agenda",
+      "impact": "Extending the truce temporarily lowers the tail risk of new tariffs on Chinese chips and mature-node output, a short-term positive for Chinese foundries SMIC, Hua Hong and Nexchip and their US equipment purchases; but keeping export controls out of the talks means BIS restrictions on advanced processes and tools (item 11) will continue on a separate track.",
+      "conf": "Confirmed (Trump's public remarks; extension length and new terms not yet released)",
+      "vocab": [
+        ["trade truce", "貿易休兵"],
+        ["tariff", "關稅", "fin"],
+        ["tail risk", "尾部風險", "fin"],
+        ["overcapacity", "產能過剩", "fin"],
+        ["export controls", "出口管制"],
+        ["agenda", "議程"]
+      ]
+    },
+    "4": {
+      "entity": "Philadelphia Semiconductor Index ^SOX / TSMC ADR (TSM) / UMC ADR (UMC) / GlobalFoundries (GFS) / Tower (TSEM) / Intel (INTC) / NVIDIA (NVDA)",
+      "title": "AI Funding Alarm Triggers Wall Street Rout: Dow Plunges 1,586 Points and SOX Drops 4.69% on Dec 10 as Foundry ADRs Slide; SOX Rebounds 4.24% on Dec 11 Led by Broadcom and Micron",
+      "summary": "US stocks sold off broadly on Thursday, Dec 10: AI data center operator Nscale halted construction of its West Virginia data center over financing problems (the campus is part of its US$45 billion contract with Anthropic), stoking fears that AI infrastructure spending cannot be sustained, while a hawkish Federal Reserve added pressure (see item 18). The Dow fell 1,586.58 points (-3.13%) to 49,148.59, the Nasdaq lost 3.03%, the S&P 500 slid 2.91%, and the Philadelphia Semiconductor Index dropped 4.69% to 8,794.95 as the VIX climbed above 26. Nvidia fell 5.46% to US$125.57, the TSMC ADR closed at US$324.26, the UMC ADR lost 4.18%, GlobalFoundries fell 5.93%, Tower 6.40% and Intel 7.42%. Chip stocks rebounded on Friday, Dec 11, with the SOX rallying 4.24% to 9,167.84 and the Nasdaq up 1.09%; Broadcom surged 8.72% and Micron 6.62%, while the TSMC ADR rose 2.07% to US$330.97 and Tower gained 6.10%, though the Dow and S&P 500 still fell more than 3% for the week. Citi noted the SOX had retreated about 40% from its June 22 high and cut its semiconductor estimates by 5% to 10%.",
+      "metric": "SOX Dec 10 8,794.95 (-4.69%) → Dec 11 9,167.84 (+4.24%); TSMC ADR US$324.26 → US$330.97 (+2.07%); Tower Dec 10 -6.40% → Dec 11 +6.10%; Intel Dec 10 -7.42%; Nvidia Dec 10 US$125.57 (-5.46%); halted Nscale campus tied to US$45B contract",
+      "impact": "The core of this sell-off shifted from demand to financing: Nscale's halt and Elon Musk's warning of an AI debt crisis made investors question whether cloud start-ups can keep paying, dragging foundry ADRs lower and spilling into Taiwan's Dec 11 plunge (item 9); yet the SOX's sharp one-day rebound on Dec 11 and J.P. Morgan's call for TSMC's 2027 capex to be raised (item 14) show the debate centers on valuation rather than demand for advanced processes itself.",
+      "conf": "Confirmed (closing data from Yahoo Finance; TSMC ADR's Dec 10 drop is -5.03% on Yahoo's basis and -4.73% on Anue's)",
+      "vocab": [
+        ["sell-off", "拋售"],
+        ["financing", "融資"],
+        ["hawkish", "鷹派的"],
+        ["rallying", "大漲、反彈"],
+        ["rebounded", "反彈"],
+        ["valuation", "估值", "fin"],
+        ["capex", "資本支出", "fin"]
+      ]
+    },
+    "5": {
+      "entity": "TSMC (2330) / Brazos County, Texas",
+      "title": "TSMC Weighs US$22.6 Billion 2nm Fab in Texas as Most of 900 Attendees Oppose at Public Hearing; US-Taiwan Advanced-Node Groundbreaking Gap Shrinks From Over Three Years to About One",
+      "summary": "Commercial Times reported on Dec 11 that TSMC plans to spend US$22.6 billion on a 2nm chip fab on a roughly 3,232-acre site south of College Station in Brazos County, Texas, with about US$8.6 billion for land and buildings and US$14.02 billion for equipment; construction would start in 2027 with operations in 2031, creating at least 2,099 permanent jobs. TSMC's Arizona subsidiary filed for tax incentives on Nov 23, and at a Dec 7 public hearing about 900 residents turned out, most of them opposed, citing a lack of transparency, tax breaks, water use, traffic, pollution and noise; a representative said TSMC is willing to invest US$300 million to US$500 million in road improvements. A second report the same day noted that Arizona Fab 1 (4nm) broke ground more than three years after Fab 18 in the Southern Taiwan Science Park, that Fab 2 (3nm) may pull volume production forward to the third quarter of 2027, that Fab 3 (2nm/A16) targets production before 2030, and that after Fab 5 broke ground on Dec 4 the US-Taiwan groundbreaking gap for the A14 generation has narrowed to only about one year.",
+      "metric": "Texas 2nm fab total US$22.6B (land and buildings ~US$8.6B, equipment US$14.02B); 3,232-acre site; groundbreaking 2027, operations 2031; ≥2,099 permanent jobs; ~900 at hearing; road upgrades US$300M–500M; US-Taiwan groundbreaking gap >3 years → ~1 year",
+      "impact": "Extending its US footprint from Arizona to Texas shows US advanced capacity will no longer trail Taiwan by a full generation; but local opposition, water use and tax reviews could slow the timeline, and the high costs and permitting risks of US fabs remain a tug-of-war between protecting TSMC's gross margin and keeping its overseas expansion on pace.",
+      "conf": "Confirmed (investment and timeline per local tax incentive filings; TSMC has not formally announced the Texas fab)",
+      "vocab": [
+        ["tax incentives", "租稅優惠"],
+        ["public hearing", "公聽會"],
+        ["permanent jobs", "永久職缺"],
+        ["gross margin", "毛利率", "fin"],
+        ["permitting", "許可審批"],
+        ["footprint", "布局版圖"]
+      ]
+    },
+    "6": {
+      "entity": "Samsung Foundry (005930.KS) / SMIC (0981.HK) / Tesla (TSLA)",
+      "title": "Korean Media: Samsung Foundry Share Slips to 5.4%, Just 0.3 Point Ahead of SMIC; Reports of Tesla Poaching Taylor Fab Engineers Put US$16.5 Billion AI6 Deal in Focus",
+      "summary": "Seoul Economic Daily analyzed TrendForce's 3Q26 rankings on Dec 11: Samsung Foundry's third-quarter revenue was US$3.43 billion, up 5.2% quarter-on-quarter, but its market share fell from 5.9% to 5.4%, widening the gap with TSMC (74%) to 68.6 percentage points; SMIC posted revenue of US$3.19 billion, up 6.1% quarter-on-quarter, for a 5.1% share, leaving it just US$240 million behind Samsung. Separately, 24/7 Wall St. cited Korea's Maeil Business Newspaper on Dec 13 as reporting that Tesla is recruiting semiconductor engineers from Samsung's Taylor, Texas fab, citing one example of base salary rising from about US$120,000 to US$200,000. Samsung's AI6 foundry contract with Tesla, signed in July 2025 and running through 2033 (cited as US$16.5 billion), is slated for 2nm production at Taylor; the poaching could slow the yield ramp, though Samsung has not announced any delay.",
+      "metric": "Samsung 3Q26 foundry revenue US$3.43B (QoQ +5.2%), share 5.9% → 5.4%; SMIC US$3.19B (QoQ +6.1%), share 5.1%; revenue gap US$240M; 68.6-point gap to TSMC; Tesla AI6 contract ~US$16.5B (through 2033)",
+      "impact": "Samsung's No. 2 position is under threat: mature-node price hikes and China's localization are lifting SMIC, while Samsung is weighed down by 2nm yields and a scattered customer base; if talent attrition at Taylor delays Tesla's AI6, it would weaken Samsung's strategy of using US 2nm capacity to win large customers, and it highlights Tesla's dual approach of building its own Terafab while outsourcing to foundries.",
+      "conf": "Confirmed (market share figures from TrendForce research); Unconfirmed (Tesla poaching and salary figures are from Korean media and an analyst article, not confirmed by Samsung or Tesla)",
+      "vocab": [
+        ["market share", "市占率", "fin"],
+        ["quarter-on-quarter", "季增（與上季相比）", "fin"],
+        ["percentage points", "百分點"],
+        ["price hikes", "漲價", "fin"],
+        ["poaching", "挖角"],
+        ["yield ramp", "良率爬坡"],
+        ["base salary", "底薪"]
+      ]
+    },
+    "7": {
+      "entity": "ASML (ASML) / TSMC (2330) / Gudeng Precision (3680) / HOYA / Lasertec",
+      "title": "First EUV Photomask Spec Revolution in 30 Years: ASML and TSMC Push 6x6-Inch Masks to 6x12 Inches, Targeting a Pilot Line by 2031 and Commercialization by 2033 as Gudeng and Other Taiwan Suppliers Move Early",
+      "summary": "TechNews reported on Dec 11 that ASML and TSMC are pushing to enlarge EUV photomasks, upgrading the 6x6-inch square format used for more than 30 years to a 6x12-inch rectangle, with the goal of building a large-mask pilot line by 2031 and commercializing new exposure tools by 2033; Samsung and Intel are also participating or supportive. The key driver is that High-NA EUV with a 6x6-inch mask offers only a 26x16.5mm half field, whereas a 6x12-inch mask restores the full 26x33mm field and reduces stitching for large AI chips. Japan's HOYA, DNP and Lasertec are working on mask materials and inspection; in Taiwan, Gudeng has driven the SEMI 612 standard (proposing an EUV612 prototype in 2024 and completing RSP612 development in 2026), while Gudeng Equipment, Mirle, Marketech, Kung Chun, Hwa Yang and Brillian are also positioning. The report cautioned that the 6x12-inch format is still in early development and years from commercialization.",
+      "metric": "Photomask 6x6 inch → 6x12 inch; High-NA exposure field 26x16.5mm → 26x33mm; pilot line by 2031, commercialization by 2033; Gudeng EUV612 prototype 2024, RSP612 completed 2026",
+      "impact": "As AI chip die areas keep growing (the same trend driving larger CoWoS-L in item 16), High-NA's half field has become a cost and yield bottleneck; if larger masks materialize, they will reshape specifications and markets for photomasks, mask pods and inspection tools, and give TSMC more flexibility on when to adopt High-NA.",
+      "conf": "Unconfirmed (industry plans compiled by media; ASML and TSMC have not formally announced a timeline)",
+      "vocab": [
+        ["commercialization", "商業化"],
+        ["pilot line", "試產線"],
+        ["specifications", "規格"],
+        ["bottleneck", "瓶頸"],
+        ["positioning", "卡位布局"],
+        ["early development", "前期開發"]
+      ]
+    },
+    "8": {
+      "entity": "Samsung Foundry (005930.KS) / TSMC (2330)",
+      "title": "Samsung Takes on TSMC in Silicon Photonics With Vertical Integration: 12-Inch Photonic Chip Plus 4nm Electronic Chip Prototype, Roadmap Targets Full CPO Foundry and Packaging Service by 2029",
+      "summary": "TechNews reported on Dec 11 that Samsung is challenging TSMC's lead in COUPE silicon photonics with a vertically integrated chip-to-optical-engine strategy. Samsung's prototype stacks a 12-inch photonic chip with a 4nm electronic chip using thermocompression bonding; seven of eight channels deliver a combined 224Gbps while one handles the clock, and energy per bit including the external laser is about 3.85 picojoules, with results to be presented at IEDM. Samsung's roadmap calls for a thermocompression-bonded optical engine in 2027, hybrid copper bonding in 2028 and a full CPO manufacturing and packaging service in 2029. TrendForce forecasts that CPO and NPO optical engine shipments will reach about 62.9 million units in 2028, roughly 18 times the 2027 level; active alignment would require about 1,500 tools, versus only about 12 under ideal passive alignment.",
+      "metric": "Samsung prototype: 12-inch photonic chip + 4nm electronic chip, 7 channels totaling 224Gbps, ~3.85 pJ/bit; roadmap 2027 optical engine → 2028 hybrid bonding → 2029 full CPO service; TrendForce sees ~62.9M CPO/NPO optical engines in 2028 (18x 2027)",
+      "impact": "Silicon photonics has become a new battleground for foundries vying for AI rack optical interconnects, with Samsung pitting its one-stop memory, logic and packaging model against TSMC's COUPE; but amid falling market share (item 6) and 2nm yield pressure, whether Samsung can turn the prototype into a volume service on schedule remains to be seen. TRUMPF's CPO laser process debut in the same period (item 2) shows the CPO equipment chain is also taking shape.",
+      "conf": "Unconfirmed (Samsung roadmap per Korean media; prototype data pending IEDM paper; shipment forecast is a TrendForce estimate)",
+      "vocab": [
+        ["vertical integration", "垂直整合"],
+        ["shipments", "出貨量", "fin"],
+        ["forecast", "預估", "fin"],
+        ["one-stop", "一條龍的"],
+        ["prototype", "原型"],
+        ["on schedule", "如期"]
+      ]
+    },
+    "9": {
+      "entity": "TSMC (2330) / UMC (2303) / PSMC (6770) / Vanguard (5347) / ASE Technology Holding (3711) / TAIEX",
+      "title": "Taiwan Stocks Plunge 2,065.73 Points in Sixth-Largest Daily Drop on Record, Losing 4,149 Points for the Week; Institutional Investors Sell Over NT$70 Billion as TSMC Falls Half Its Daily Limit to NT$2,010",
+      "summary": "Hit by AI funding worries on Wall Street and a hawkish Federal Reserve, Taiwan's TAIEX tumbled 2,065.73 points (-5.31%) to 36,814.39 on Friday, Dec 11, the sixth-largest single-day point drop on record, losing 4,149.07 points for the week. Institutional investors sold a net NT$70.754 billion, including NT$50.188 billion by foreign investors, NT$9.716 billion by investment trusts and NT$10.85 billion by proprietary dealers; foreign investors held a net long position of 3,386 index futures contracts on the day, but their open interest remained a net short of 96,653 contracts. TSMC closed at NT$2,010, down NT$100 (-4.74%) after touching an intraday low of NT$2,000; foreign investors sold 7,111 lots (about NT$14.32 billion), bringing their five-day net selling for the week to 31,169 lots. UMC closed at NT$83.40 (-5.33%), PSMC at NT$47.25 (-7.17%), Vanguard at NT$113.50 (-4.62%) and ASE at NT$490.00 (-8.58%), while WIN, IntelliEPI and Episil fell close to the daily limit. The New Taiwan dollar closed at 33.096, down 8.8 cents. The National Stabilization Fund remains in the market and the FSC's short-selling restrictions are still in force.",
+      "metric": "TAIEX 38,880.12 → 36,814.39 (-5.31%); institutional investors -NT$70.754B (foreign -NT$50.188B); TSMC NT$2,010 (-4.74%), foreign -7,111 lots, weekly -31,169 lots; PSMC foreign -8,791 lots; UMC foreign -4,455 lots; NT dollar 33.096",
+      "impact": "Foreign investors kept withdrawing from TSMC after its ex-dividend date (item 19) while also selling UMC and PSMC, suggesting this correction is a valuation reset for AI heavyweights rather than a weakening in foundry fundamentals—TSMC's November revenue still rose 63.5% year-on-year and UMC's held steady (item 15); on Monday morning, Dec 14, TSMC rose as much as NT$70, lifting the index more than 900 points (intraday data), with near-term flows hinging on the Dec 16 futures settlement.",
+      "conf": "Confirmed (TWSE/TPEx closing and institutional data; Dec 14 morning figures are intraday)",
+      "vocab": [
+        ["institutional investors", "三大法人", "fin"],
+        ["foreign investors", "外資", "fin"],
+        ["proprietary dealers", "自營商", "fin"],
+        ["daily limit", "漲跌停限制", "fin"],
+        ["open interest", "未平倉量"],
+        ["fundamentals", "基本面", "fin"],
+        ["settlement", "結算", "fin"]
+      ]
+    },
+    "10": {
+      "entity": "Taiwan Carbon Solution Exchange / TSMC (2330) / UMC (2303) / ASE Technology Holding (3711)",
+      "title": "Taiwan Launches TW ETS Pilot Platform; TSMC, UMC, ASE and 16 Other Green Growth Alliance Members to Join Trial Auctions From 2027",
+      "summary": "The Taiwan Carbon Solution Exchange and the Taiwan Stock Exchange held a launch ceremony for the TW ETS pilot platform on Dec 11. Exchange chairman Lin Hsiu-ming said Taiwan is entering an era of diversified carbon pricing; working with the European Energy Exchange (EEX), the 19 companies of the Green Growth Alliance will take part in trial auctions first from 2027, including TSMC, UMC, the ASE group, Micron Taiwan, ASUS, Taipower, CPC, TCC, China Steel and Chang Chun Petrochemical. The platform will hold monthly auctions under regulators' rules, with reserve prices and bid caps to maintain order; Environment Minister Peng Chi-ming said Taiwan will move step by step from carbon pricing to a carbon market and then carbon finance.",
+      "metric": "19 companies join trial auctions first from 2027; monthly auctions with reserve prices and bid caps; partnership with EEX",
+      "impact": "Wafer foundries are among Taiwan's largest power users and emitters, so carbon pricing will become a new cost line for TSMC and UMC expansions; with TSMC planning 13 new fabs in Taiwan (item 12) and Morris Chang flagging power supply concerns, investment in green power, carbon credits and abatement equipment will have to keep pace with capacity growth.",
+      "conf": "Confirmed (official event by the carbon exchange and TWSE)",
+      "vocab": [
+        ["carbon pricing", "碳定價"],
+        ["auctions", "拍賣"],
+        ["reserve prices", "底價"],
+        ["cost line", "成本項目"],
+        ["carbon credits", "碳權"],
+        ["carbon finance", "碳金融"]
+      ]
+    },
+    "11": {
+      "entity": "US Commerce Department BIS / Synopsys (SNPS) / Cadence (CDNS)",
+      "title": "US BIS Widens Export Controls Again: Backside Power Delivery (BSPD) Design Software and Technology, Cryo-ECAD and Large Helium Cryogenic Systems Among Four Categories Requiring Global Licenses From Dec 15",
+      "summary": "The US Commerce Department's Bureau of Industry and Security (BIS) submitted an interim final rule on Dec 11 imposing global export licensing on four categories of quantum and advanced semiconductor-related items, software and technology (with no country exemptions, though not a full embargo), effective upon publication in the Federal Register on Dec 15. The controls cover exports, re-exports and in-country transfers, adding four new ECCNs and revising four existing ones, with regional stability added as a control reason and only the GOV and STA license exceptions retained. The four categories are: (1) large helium cryogenic systems with at least 1,500 watts of cooling power at 4.5K; (2) cryogenic electronic computer-aided design (Cryo-ECAD) software; (3) ultra-stable resonant cavities and related lasers and substrates; and (4) software and technology for developing and producing integrated circuits with backside power delivery (BSPD) structures (finished chips are not newly controlled). BIS expects about 100 additional license applications a year, with a 60-day comment period; EDA vendors such as Synopsys and Cadence are affected.",
+      "metric": "4 categories under global licensing; 4 new ECCNs, 4 revised; effective Dec 15, 2026; only GOV and STA exceptions; BIS expects ~100 applications a year; 60-day comment period",
+      "impact": "Backside power is core to TSMC's A16 (Super Power Rail), Intel's 18A (PowerVia) and Samsung's SF2Z; controlling BSPD design software and technology will make it harder for Chinese firms to obtain 2nm-class design tools and may lengthen EDA license approvals for overseas customers, forming a two-track equipment-plus-software containment alongside Congress's push to restrict tools (the MATCH Act).",
+      "conf": "Confirmed (BIS interim final rule; ECCN numbers per the Federal Register version)",
+      "vocab": [
+        ["interim final rule", "臨時最終規則"],
+        ["embargo", "禁運"],
+        ["license exceptions", "許可例外"],
+        ["license applications", "許可申請"],
+        ["containment", "圍堵"],
+        ["comment period", "公眾意見期"]
+      ]
+    },
+    "12": {
+      "entity": "TSMC (2330)",
+      "title": "TSMC Kicks Off 2027 Hiring on Jan 5; Plans 13 New Fabs in Taiwan as 2nm Family Capacity More Than Doubles in 2027 and Two New Tainan 3nm Fabs Ramp in 2027–2028",
+      "summary": "TSMC announced on Dec 12 that it will hold recruiting interview sessions in Hsinchu, Taichung and Tainan in early 2027 (Jan 5, Jan 7 and Jan 9), with openings for reserve module associate engineers, technicians, engineering technicians and candidates with disabilities; its full-year 2027 hiring target in Taiwan will be announced in March. Anue noted that TSMC has previously disclosed plans to build 13 fabs in Taiwan and five to six new fabs overseas in the coming years; 2nm family capacity will more than double year-on-year in 2027 (with phased expansion in Hsinchu and Kaohsiung), A14 will enter production readiness in 2027 for volume production in 2028, and three new 3nm fabs are being added worldwide, including a new Tainan 3nm fab slated for volume production in the first half of 2027 and another for the first half of 2028.",
+      "metric": "Recruiting interviews Jan 5, 7, 9, 2027; 13 new fabs in Taiwan, 5–6 overseas; 2nm family 2027 capacity YoY >100%; A14 volume production 2028; Tainan 3nm new fabs 1H27 and 1H28",
+      "impact": "Amid sharp corrections in US and Taiwan stocks (items 4 and 9), TSMC is pressing ahead with hiring and expansion as planned, consistent with J.P. Morgan's call for higher 2027 capex (item 14); adding both 2nm and 3nm capacity also means equipment and manpower remain tighter bottlenecks than demand.",
+      "conf": "Confirmed (recruiting is a company announcement; capacity plans previously disclosed by the company)",
+      "vocab": [
+        ["recruiting", "招募"],
+        ["hiring target", "徵才目標"],
+        ["capacity", "產能"],
+        ["phased expansion", "分階段擴產"],
+        ["production readiness", "量產準備"],
+        ["manpower", "人力"]
+      ]
+    },
+    "13": {
+      "entity": "NVIDIA (NVDA) / TSMC (2330) / Foxconn (2317) / Quanta (2382) / Wistron (3231)",
+      "title": "Jensen Huang Admits at Congressional Hearing That Chips Were Diverted to China; Nvidia Shifts to Lease-Not-Sell for Overseas Regional Clouds, Keeping Ownership and Auditing End Users, With No Near-Term Hit to TSMC Wafer Starts",
+      "summary": "Nvidia CEO Jensen Huang testified behind closed doors before the US House Intelligence Committee on Dec 11, his third trip to Congress in ten days, apologizing for his personal controversy and admitting that Nvidia chips had been diverted to China while pledging to cooperate with the Justice Department and strengthen export-control compliance. Commercial Times reported on Dec 13 that Nvidia will shift to a model for some overseas regional cloud providers in which it retains ownership of AI computing systems and customers pay to lease them; customers may not resell the equipment, must disclose end users and accept on-site inspections and location verification, with Huang's written testimony stating that cloud providers cannot resell systems they do not own. The report said the model will not immediately hurt demand for TSMC chip manufacturing, and utilization of advanced processes and CoWoS will not be directly affected, though wafer-start pacing bears watching over the medium term; ODMs such as Foxconn, Quanta, Wistron and Wiwynn will need to adjust delivery, acceptance and serial-number management, while Nvidia will bear depreciation, maintenance and residual-value risk. Commerce Secretary Howard Lutnick is due to testify before the Senate on Dec 17.",
+      "metric": "Huang's 3rd congressional appearance in 10 days; lease model: retained ownership, no resale, end-user disclosure and location verification; Lutnick Senate hearing Dec 17",
+      "impact": "The lease-not-sell model shifts export-compliance responsibility back to Nvidia and reduces the risk of Taiwanese server shipments being illegally diverted, but also puts more capital spending on Nvidia's balance sheet; for foundries, near-term CoWoS and advanced-process demand is unchanged, and the pace of 2027 wafer starts is the key watch point if regional clouds slow purchases under leasing—to be read together with the financing worries behind Nscale's halt (item 4).",
+      "conf": "Confirmed (Huang's written testimony and hearing remarks); Unconfirmed (impact on TSMC wafer starts and ODMs is media analysis)",
+      "vocab": [
+        ["depreciation", "折舊"],
+        ["residual-value", "殘值"],
+        ["balance sheet", "資產負債表"],
+        ["capital spending", "資本支出", "fin"],
+        ["utilization", "產能利用率", "fin"],
+        ["wafer starts", "投片量"],
+        ["compliance", "合規"]
+      ]
+    },
+    "14": {
+      "entity": "TSMC (2330) / J.P. Morgan / Goldman Sachs",
+      "title": "As TSMC's Half-Limit Drop Sparks Fears of Cuts, J.P. Morgan Steps In: 2027 Capex Could Reach US$90 Billion With Revenue Growth of 35%–40%",
+      "summary": "Commercial Times reported on Dec 14 that TSMC's half-daily-limit drop on Dec 11, which put the NT$2,000 level back in play, has raised concerns that the company could cut its 2027 capex or revenue guidance. Gokul Hariharan, head of Taiwan research at J.P. Morgan, said AI demand remains strong and expects TSMC's initial 2027 capex guidance at US$80 billion to US$85 billion, with room to rise to US$90 billion as demand visibility improves, and forecast 2027 revenue growth of 35% to 40%; the risk is that if A16 demand signals weaken over the coming weeks (Nvidia is A16's main customer), A16 expansion could be delayed by one to two quarters. Goldman Sachs forecasts TSMC's revenue will rise 15% quarter-on-quarter in the fourth quarter of 2026 and 3% in the first quarter of 2027, with full-year 2027 growth of 36.7%.",
+      "metric": "J.P. Morgan: 2027 capex guidance US$80B–85B, up to US$90B; 2027 revenue YoY +35%–40%; A16 expansion may slip 1–2 quarters (risk case); Goldman: 4Q26 QoQ +15%, 1Q27 QoQ +3%, 2027 YoY +36.7%",
+      "impact": "Foreign brokers are steering the debate from an AI bubble back to 2027 capex guidance: if TSMC guides above US$80 billion at its January earnings call, it will support the EUV (items 2 and 7) and advanced packaging equipment chain; conversely, if A16 slips on weaker Nvidia demand, backside power-related tools and materials (item 11) would be hit first.",
+      "conf": "Unconfirmed (all are foreign broker estimates; TSMC will issue formal guidance at its January 2027 earnings call)",
+      "vocab": [
+        ["capex", "資本支出", "fin"],
+        ["guidance", "財測指引", "fin"],
+        ["visibility", "能見度", "fin"],
+        ["brokers", "券商", "fin"],
+        ["earnings call", "法說會", "fin"],
+        ["upside", "上行空間", "fin"]
+      ]
+    },
+    "15": {
+      "entity": "UMC (2303) / Goldman Sachs",
+      "title": "UMC's November Revenue Holds High at About NT$25 Billion as Goldman Keeps Neutral and Trims Target Price From NT$100 to NT$99, Seeing Gross Margin Expand to 39.4% in 2027",
+      "summary": "TechNews cited a Goldman Sachs report on Dec 14 saying UMC's November revenue was about NT$25 billion (NT$24.95 billion per the company filing), up 18% year-on-year and down 1% month-on-month, extending October's flat trend. Goldman expects fourth-quarter 2026 revenue of about NT$76 billion (up 2% quarter-on-quarter and 22% year-on-year) and first-quarter 2027 revenue of about NT$82 billion (up 8% quarter-on-quarter and 34% year-on-year); after slightly trimming near-term revenue and gross margin assumptions, it cut 2026 and 2027 net profit by 3% and 1% to NT$91.791 billion and NT$100.763 billion, with EPS of NT$7.37 and NT$8.09 respectively. Gross margin is forecast to expand from 32.4% in 2026 to 39.4% in 2027. Goldman kept its Neutral rating and trimmed its target price from NT$100 to NT$99 (ADR from US$15.67 to US$15.52), implying about 18.7% upside from the Dec 11 close of NT$83.40; it cited high utilization, rising wafer shipments and a better 22/28nm and specialty product mix lifting ASPs, with silicon photonics and advanced packaging as medium- to long-term drivers, while flagging end demand, peer competition and the progress of its 12nm platform.",
+      "metric": "UMC Nov revenue NT$24.95B (YoY +17.5%, MoM -1.0%); Goldman 4Q26 revenue est. NT$76B, 1Q27 NT$82B; 2026/2027 EPS NT$7.37/8.09; gross margin 32.4% → 39.4%; target price NT$100 → 99 (Neutral)",
+      "impact": "Supported by 2027 price hikes and high utilization, mature-node foundries still have room for profit expansion, but Goldman's Neutral stance reflects doubts about how long mature-node price increases can last; after foreign investors sold 4,455 UMC lots on Dec 11 (item 9) and the stock's pullback from its high, the valuation already partly prices in the risks.",
+      "conf": "Confirmed (monthly revenue from company filing); Unconfirmed (revenue, earnings and target price are Goldman estimates)",
+      "vocab": [
+        ["target price", "目標價", "fin"],
+        ["net profit", "淨利", "fin"],
+        ["EPS", "每股盈餘", "fin"],
+        ["product mix", "產品組合", "fin"],
+        ["ASPs", "平均售價", "fin"],
+        ["pullback", "回檔", "fin"],
+        ["prices in", "反映（於股價）"]
+      ]
+    },
+    "16": {
+      "entity": "TSMC (2330) / Intel Foundry (INTC)",
+      "title": "SemiAnalysis: Larger AI Chips Drive a 2.5D Packaging Generational Shift, With CoWoS-L Taking 77% and Intel EMIB-T About 17% by 2030 as CoWoS-S Falls From 98% to 3%",
+      "summary": "TechNews cited SemiAnalysis forecasts on Dec 14 that as AI accelerators add more compute dies and integrate more HBM, traditional large silicon interposers are running into size, cost and yield bottlenecks, accelerating the market's shift to next-generation 2.5D packaging. By 2030, TSMC's CoWoS-L will hold 77% of global 2.5D packaging demand and Intel's EMIB-T about 17%, with CoWoS-S and CoWoS-R combined below 5%; CoWoS-S's share of TSMC's CoWoS capacity could fall from 98% in 2023 to 3% in 2030. CoWoS-L uses a molded interposer with local silicon interconnect (LSI) bridges and supports HBM3E through HBM5, while EMIB-T replaces a large interposer with silicon bridges embedded in the substrate and integrates TSVs. The report said TSMC will remain the biggest beneficiary in the near term, while EMIB-T could become a significant competitor if it overcomes yield, cost and customer adoption hurdles.",
+      "metric": "2030 2.5D packaging: CoWoS-L 77%, EMIB-T ~17%, CoWoS-S + CoWoS-R <5%; CoWoS-S share of TSMC CoWoS capacity 98% (2023) → 3% (2030)",
+      "impact": "A 17% EMIB-T share would give Intel Foundry a meaningful second-source position in advanced packaging for the first time, echoing earlier reports of Google and Microsoft evaluating EMIB; but with CoWoS-L holding three quarters, TSMC's packaging expansion and panel-level packaging from newcomers such as Rapidus (item 17) will together determine capacity supply after 2028.",
+      "conf": "Unconfirmed (research firm forecast)",
+      "vocab": [
+        ["beneficiary", "受惠者", "fin"],
+        ["second-source", "第二供應來源"],
+        ["customer adoption", "客戶導入"],
+        ["interposer", "中介層"],
+        ["generational shift", "世代交替"],
+        ["hurdles", "障礙"]
+      ]
+    },
+    "17": {
+      "entity": "Rapidus / Micron (MU)",
+      "title": "Rapidus Shows 600mm Panel-Level RDL Interposer Prototype at SEMICON Japan With Two Logic Dies and Eight HBM Stacks, Yielding 121 Packages per Panel; HBM Reportedly From Micron",
+      "summary": "TrendForce cited EE Times Japan on Dec 14 as reporting that Rapidus displayed a near-product chiplet package at SEMICON Japan 2026 built on a 600mm square RDL interposer panel; each 50x52mm package integrates two logic dies and eight HBM stacks, with 121 packages per panel. The prototype was made on the back-end pilot line in Chitose, Hokkaido, which has been fully operational since April 2026. Korea's Alpha Economy said the HBM supplier is Micron. Separately, Nikkei reported that Rapidus had originally planned volume production of all its advanced chips in the second half of fiscal 2027, but some high-end chips have been pushed to fiscal 2029 or later; a revised standard 2nm PDK will be available in early 2027 at the earliest, with a high-performance version for AI data centers around 2028.",
+      "metric": "600mm square RDL interposer panel; 50x52mm package, 2 logic + 8 HBM; 121 packages per panel; Chitose back-end line fully operational since Apr 2026; some high-end 2nm chips slip to FY2029 or later",
+      "impact": "Rapidus is courting AI customers with a one-stop model of front-end 2nm plus back-end panel-level packaging, going head to head with TSMC's CoPoS; but delays in front-end 2nm production make it hard to convert its packaging edge into revenue soon, and, like the Rapidus DREAM digital twin in the prior issue, it is a way to shorten the learning curve.",
+      "conf": "Confirmed (prototype publicly displayed at the trade show); Unconfirmed (Micron as HBM supplier per Korean media)",
+      "vocab": [
+        ["panel-level packaging", "面板級封裝"],
+        ["fiscal", "會計年度的"],
+        ["pilot line", "試產線"],
+        ["learning curve", "學習曲線"],
+        ["head to head", "正面交鋒"],
+        ["chiplet", "小晶片"]
+      ]
+    },
+    "18": {
+      "entity": "Federal Reserve / US Labor Department",
+      "title": "(Background: Dec 9 FOMC) Fed Raises Rates by 25 Basis Points and Signals Two More Hikes in 2027; November CPI Released Dec 10 Rises 3.7%, Lifting Odds of a January Hike to About 80%",
+      "summary": "The Federal Reserve raised rates by 25 basis points to 4.00%–4.25% on Dec 9 US time (covered in the prior issue), with its dot plot signaling two more possible hikes in 2027. November CPI released on Dec 10 fell 0.1% month-on-month and rose 3.7% year-on-year, with core CPI up 2.9%, in line with expectations but with housing, food and auto insurance still elevated; Anue noted on Dec 11 that markets put the odds of another hike in January at about 80%, with the 10-year Treasury yield nearing 5% and the dollar index strengthening. Higher rates raise financing costs for AI data centers and cloud start-ups, forming the macro backdrop to this period's sell-off in US and Taiwan stocks. Listed as background because the FOMC decision came before this period began.",
+      "metric": "Policy rate 4.00%–4.25% (+25bp); two more hikes signaled for 2027; Nov CPI MoM -0.1%, YoY 3.7%, core YoY 2.9%; January hike odds ~80%; 10-year Treasury yield near 5%",
+      "impact": "The hiking cycle hits the cost of capital for AI infrastructure directly: Nscale's halt (item 4) and Nvidia's shift to leasing (item 13) are both tied to financing pressure; foundry valuations depend heavily on upward 2027 earnings revisions, and rising rates reduce tolerance for high price-to-earnings multiples (item 9).",
+      "conf": "Background (FOMC decision on Dec 9 US time, before this period; CPI is official data)",
+      "vocab": [
+        ["rate hike", "升息", "fin"],
+        ["basis points", "基點"],
+        ["dot plot", "點陣圖"],
+        ["Treasury yield", "美債殖利率", "fin"],
+        ["cost of capital", "資金成本"],
+        ["earnings revisions", "獲利預估修正"],
+        ["multiples", "本益比倍數"]
+      ]
+    },
+    "19": {
+      "entity": "TSMC (2330)",
+      "title": "(Background: Dec 10 Close) TSMC Briefly Fills Its NT$7 Dividend Gap on Ex-Dividend Day but Ends Lower at NT$2,110 as Foreign Investors Sell 4,967 Lots Worth About NT$10.5 Billion and Rotate Into MediaTek",
+      "summary": "TSMC went ex-dividend by NT$7 on Dec 10, filling the gap right after the open but ending lower at NT$2,110. Foreign investors sold a net 4,967 lots, worth about NT$10.5 billion at the closing price and the largest single-stock net sale of the day, while buying about NT$5.7 billion of MediaTek as money rotated among Taiwan's AI heavyweights after Broadcom reported surging AI chip sales. Foreign investors had been net buyers of TSMC on only two of the past 20 trading days, selling a cumulative net of about 153,000 lots, and TSMC's share price had fallen 9.4% over the past month. Listed as background because the Dec 10 close (13:35) came before this period began and the closing price was included in the prior issue, providing context for continued foreign selling in item 9.",
+      "metric": "Dividend NT$7; Dec 10 close NT$2,110; foreign investors -4,967 lots (~NT$10.5B); 20-day foreign net selling ~153,000 lots; share price -9.4% over one month",
+      "impact": "Foreign investors kept trimming TSMC around its ex-dividend date and sold another 7,111 lots on Dec 11 (item 9), a pattern of steady withdrawals; money moving into ASIC plays such as MediaTek and Broadcom reflects a reweighting within the AI chain rather than a full exit from semiconductors.",
+      "conf": "Background (Dec 10 close came before this period; TWSE data and Anue reporting)",
+      "vocab": [
+        ["ex-dividend", "除息", "fin"],
+        ["dividend", "股利", "fin"],
+        ["net buyers", "淨買方", "fin"],
+        ["rotation", "資金輪動", "fin"],
+        ["rotate", "輪動、轉進"],
+        ["trimming", "減碼"],
+        ["cumulative", "累計的", "fin"]
+      ]
+    }
+  }
+}
