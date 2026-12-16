@@ -1,0 +1,311 @@
+{
+  "source": "全球半導體代工產業快報_20261214-20261216.xlsx",
+  "news": {
+    "1": {
+      "entity": "GlobalFoundries (GFS) / US-Japan Strategic Investment Initiative",
+      "title": "GlobalFoundries Signs 20-Year Fab 8.2 Construction and Operating Deals in New York: ProjectCo Owns Assets and Funds $304M Q1 Tranche Under Up-to-$21B US-Japan Initiative",
+      "summary": "In a Dec 14 Form 6-K filing with the SEC, GlobalFoundries (GFS) disclosed that its subsidiary GF U.S. executed a 20-year Management, Construction and Operating Agreement (MCOA, automatically renewing in five-year increments) and master services agreement on Dec 10 for Fab 8.2 at its Malta, New York campus. As the first facility launched under the up-to-US$21 billion US-Japan strategic investment initiative—which previously selected GF as technology provider and operator for two new Malta fabs—Fab 8.2 will be wholly owned by a project entity (ProjectCo) responsible for all construction and operating expenses. ProjectCo has already funded an initial US$304 million quarterly capital call through Q1 2027, leaving neither GF nor GF U.S. with any equity capital-contribution requirement while paying GF construction and performance-based operating fees alongside a framework for a second facility.",
+      "metric": "Fab 8.2 20-year initial MCOA term; ProjectCo owns fab and funded US$304M Q1 2027 capital call under up-to-US$21B US-Japan initiative; zero GF equity requirement",
+      "impact": "Closely following last week's US$300 million CHIPS R&D photonics award, GlobalFoundries is using an asset-light structure backed by bilateral public capital to expand onshore 300mm capacity and fee income without straining its balance sheet or free cash flow.",
+      "conf": "Confirmed (official GlobalFoundries SEC Form 6-K agreement summary)",
+      "vocab": [
+        ["asset-light", "輕資產的", "fin"],
+        ["capital call", "出資通知／分期注資"],
+        ["automatically", "自動地"],
+        ["increments", "增量、續約周期"],
+        ["wholly owned", "全資擁有的"],
+        ["fee income", "手續費／管理費收入"],
+        ["bilateral", "雙邊的"]
+      ]
+    },
+    "2": {
+      "entity": "Samsung Foundry (005930.KS) / Rebellions",
+      "title": "Korean Media: Samsung Considers KRW 300B (~US$226M) Equity Investment in Fabless AI Chipmaker Rebellions at KRW 5T Valuation Ahead of 2027 IPO",
+      "summary": "Yonhap and The Korea Times cited the Seoul Economic Daily (republished by TechNews on Dec 14) as saying Samsung Electronics is evaluating a roughly KRW 300 billion (~US$225.9 million) equity investment in unlisted South Korean AI NPU designer Rebellions via its US-based Samsung Catalyst Fund, targeting a 5%–6% stake through new third-party share allotment. The deal would lift Rebellions' post-money valuation by ~47% to KRW 5 trillion from KRW 3.4 trillion during its March pre-IPO round as the startup prepares a 2027 listing; Samsung Venture Investment and Samsung Securities previously joined its KRW 340 billion Series C in September 2025. Founded in 2020, Rebellions manufactures its first-generation ATOM NPU on Samsung's 5nm process and co-developed its flagship REBEL100 chip with Samsung Foundry.",
+      "metric": "Proposed KRW 300B (~US$225.9M) stake for ~5%–6% equity; valuation KRW 5T (+47% vs. March pre-IPO round); ATOM on Samsung 5nm, REBEL100 co-developed with Samsung Foundry",
+      "impact": "With Samsung Foundry market share down to 5.4%—just 0.3 percentage point ahead of SMIC—and reports of Tesla poaching Taylor fab engineers (last issue item 6), anchoring a fast-growing domestic AI NPU customer with equity strengthens Samsung's leading-edge loading pipeline.",
+      "conf": "Unconfirmed (cited from Korean media reports quoting market sources; Samsung declined confirmation and terms are not finalized)",
+      "vocab": [
+        ["unlisted", "未上市的"],
+        ["equity investment", "股權投資"],
+        ["allotment", "配售"],
+        ["post-money valuation", "投後估值"],
+        ["flagship", "旗艦的"],
+        ["co-developed", "共同開發（co-develop 過去式）"],
+        ["anchoring", "穩固綁定（anchor 進行式）"]
+      ]
+    },
+    "3": {
+      "entity": "ASML (ASML) / Sindlhauser / China MOFCOM / Germany",
+      "title": "G20 Miami Diplomacy: China Removes ASML German Supplier Sindlhauser From Export-Control List After Xi Meets Chancellor Merz, While Trump Praises TSMC and C.C. Wei",
+      "summary": "CNA and Anue reported on Dec 14–15 that after Chinese President Xi Jinping met German Chancellor Friedrich Merz during the G20 Miami summit to discuss bilateral trade frictions—where daily EU-China merchandise deficits exceed US$1 billion—China's Ministry of Commerce (MOFCOM) removed key ASML German materials supplier Sindlhauser from its export-control list. Beijing noted the firm complied with corrective commitments; the move followed October EU-China talks linking Sindlhauser's delisting to EU sanctions relief for Hubei Yusha Group. Meanwhile, in his Dec 15 G20 opening address with Xi present, President Trump praised TSMC Chairman C.C. Wei as 'a very terrific person' and held up TSMC's Arizona buildout as proof of his tariff strategy, while Xi urged multilateral cooperation against protectionism.",
+      "metric": "China MOFCOM removes ASML supplier Sindlhauser from export-control list; EU-China merchandise trade gap >US$1B/day; Trump publicly cites TSMC Arizona investment at G20",
+      "impact": "Even as the US Congress presses the MATCH Act to restrict ASML's China servicing (item 14), Europe and Beijing used the G20 sidelines to defuse chokepoint disputes over ASML materials suppliers, highlighting EU determination to carve out breathing room for its chip equipment ecosystem.",
+      "conf": "Confirmed (official China MOFCOM list removal notice and public G20 summit remarks)",
+      "vocab": [
+        ["frictions", "摩擦"],
+        ["merchandise", "商品貿易"],
+        ["deficits", "逆差、赤字"],
+        ["corrective", "改正的、糾正措施"],
+        ["protectionism", "保護主義"],
+        ["defuse", "緩和、拆解危機"]
+      ]
+    },
+    "4": {
+      "entity": "Morgan Stanley / NVIDIA (NVDA) / Philadelphia Semiconductor Index ^SOX",
+      "title": "Morgan Stanley Warns Bounce Is No Bottom Despite SOX Forward P/E Halving to 13.2x: NVIDIA Receivables Hit $81B (64 DSO) as FT Reveals Up to 364-Day Payment Terms for Amazon",
+      "summary": "In a Dec 14 strategy note reported by Anue, Morgan Stanley MUFJ Securities analyst Sho Nakazawa observed that two near-term fears—NVIDIA's delayed 10-Q (filed Dec 9 matching prior results) and harsher NDAA/MATCH Act terms (softened to a servicing licensing framework with a 5–8 month transition and 5-year sunset)—have receded, pushing the SOX 12-month forward P/E down 55% from 29.6x to 13.2x and setting up a tactical bounce. Yet Morgan Stanley warned against bottom-fishing as AI infrastructure increasingly leans on vendor credit: NVIDIA's accounts receivable nearly doubled from US$40.7B in FY27 Q1 to US$81.0B in Q3 (DSO rising from 45 to 64 days), uncommenced data-center leases reached US$74B, and credit guarantees up to US$118B could bring adjusted debt near US$200B by end-2028 alongside CoreWeave's US$47.5B debt load. Separately, the Financial Times reported Dec 15 that NVIDIA granted Amazon up to 364-day and Meta 90-day payment terms, prompting MS to advise shifting medium-term exposure toward AI software adopters.",
+      "metric": "SOX forward P/E 29.6x → 13.2x (-55%); NVIDIA AR US$40.7B (Q1) → US$81.0B (Q3), DSO 45 → 64 days; Amazon up to 364-day / Meta 90-day terms (FT); adjusted debt seen ~US$200B by 2028",
+      "impact": "Extending last issue item 4's Nscale financing shock, investor scrutiny is shifting from pure export rules toward counterparty credit and balance-sheet quality; if tight rates force hyperscalers or neoclouds to curb CapEx, HBM and back-end OSAT names face earnings downward revisions.",
+      "conf": "Partially confirmed (NVIDIA 10-Q receivables and lease commitments are official filings; Amazon/Meta payment days come from FT reporting; 2028 debt and market outlook are MS estimates)",
+      "vocab": [
+        ["accounts receivable", "應收帳款"],
+        ["forward P/E", "預估本益比"],
+        ["vendor credit", "供應商授信"],
+        ["counterparty", "交易對手"],
+        ["bottom-fishing", "抄底"],
+        ["adopters", "採用者"]
+      ]
+    },
+    "5": {
+      "entity": "Vanguard (5347) / UMC (2303) / Goldman Sachs / NCKU",
+      "title": "Mature Foundries Seek Re-Rating Paths: Goldman Trims Vanguard Target to NT$127 on 2027–2028 VSMC Depreciation; UMC Partners With NCKU on TFLN and SiC Silicon Photonics",
+      "summary": "Goldman Sachs issued a Dec 14 update keeping a Neutral rating on Vanguard International Semiconductor (5347) and nudging its target price from NT$128 to NT$127 while trimming 2026–2027 earnings forecasts for both UMC and Vanguard by 3% and 1%. Although Goldman expects high utilization and 12-inch migration to lift Vanguard revenue to NT$16.71B–17.0B in 4Q26 and NT$16.96B in 1Q27—and sees its Singapore VSMC fab becoming a key 2028 driver—heavy VSMC depreciation will likely keep 2027–2028 gross margin capped at 32%–33%. Separately, UMC (2303) signed a Dec 15 R&D partnership with National Cheng Kung University's Academy of Innovative Semiconductor and Sustainable Manufacturing covering three silicon photonics tracks: thin-film lithium niobate (TFLN) low-loss optical devices, SiC interposer thermal and optoelectronic behavior, and silicon photonics PDK optimization.",
+      "metric": "Goldman sees Vanguard 4Q26 revenue NT$16.71B–17.0B, 1Q27 NT$16.96B, PT NT$128 → NT$127 (Neutral), 2027–2028 gross margin 32%–33%; UMC-NCKU pact spans TFLN, SiC interposers and silicon photonics PDK",
+      "impact": "Consistent with Goldman's Neutral NT$99 stance on UMC (last issue item 15), brokers stay cautious on second-tier foundries because 300mm depreciation and mature price competition cap near-term margins, driving UMC toward TFLN/SiC silicon photonics and Vanguard toward CoWoS interposers for structural re-rating.",
+      "conf": "Partially confirmed (UMC-NCKU R&D signing is official; Vanguard financial estimates and price target reflect Goldman Sachs research)",
+      "vocab": [
+        ["migration", "製程升級轉進"],
+        ["nudging", "微調（nudge 進行式）"],
+        ["capped", "受限、封頂（cap 過去分詞）"],
+        ["optoelectronic", "光電的"],
+        ["interposer", "中介層（矽／碳化矽中介載板）"],
+        ["re-rating", "估值重評", "fin"]
+      ]
+    },
+    "6": {
+      "entity": "TSMC (2330) / Samsung Foundry (005930.KS) / Intel Foundry (INTC) / US BIS",
+      "title": "US BIS Backside Power Delivery Export Controls Hit Dec 15: Taiwan and Israel Excluded From STA Exception Unlike South Korea, Triggering EDA Licensing Hurdles for TSMC A16",
+      "summary": "TrendForce and TechNews reported Dec 15—citing US BIS country group rules and Tom's Hardware—that Washington's new global export controls (ECCNs 3D007 and 3E005) covering backside power delivery network (BSPDN) EDA software and manufacturing recipes took effect Dec 15 with an asymmetric impact across foundry hubs. Group A:5 nations including South Korea, Japan and Ireland qualify for the Strategic Trade Authorization (STA) license exception, whereas Taiwan and Israel sit in Group A:6 and remain excluded. As a result, Cadence and Synopsys generally require individual US export licenses to transfer controlled BSPDN software or recipes for TSMC's A16 (Super Power Rail) or Intel's Israel 18A sites, while Korean media NewsPim noted South Korea's STA status streamlines Samsung's collaboration with US EDA vendors on its 2027 2nm SF2Z node. The rules do not restrict finished chips or wafer-to-wafer bonders directly.",
+      "metric": "Dec 15 effective ECCNs 3D007 (BSPDN EDA) & 3E005 (recipes/tech); Group A:5 (Korea, Japan, Ireland) eligible for STA vs. Group A:6 (Taiwan, Israel) requiring case-by-case licenses",
+      "impact": "Deepening last issue item 11, splitting Taiwan and South Korea into separate BIS licensing tiers does not halt TSMC A16 volume ramps or shipments directly, yet adds administrative turnaround risk for joint EDA deployment and overseas customer design enablement relative to Samsung's SF2Z.",
+      "conf": "Confirmed (official US BIS Federal Register ECCN rules and country group classifications; competitive implications reflect industry analysis)",
+      "vocab": [
+        ["asymmetric", "不對稱的"],
+        ["license exception", "許可豁免／例外條款"],
+        ["case-by-case", "逐案審查的"],
+        ["streamlines", "簡化加速（streamline 第三人稱）"],
+        ["recipes", "製程配方（recipe 複數）"],
+        ["administrative", "行政程序的"]
+      ]
+    },
+    "7": {
+      "entity": "TSMC (2330)",
+      "title": "TSMC Unveils 2029 AI Memory Bandwidth Roadmap at Europe OIP: 3D-Stacked SRAM Jumps 830x, CoWoS Scales Past 14x Reticle to 24 HBM5E Stacks as HBM5 Base Dies Move to N3P",
+      "summary": "At its European Open Innovation Platform (OIP) forum reported Dec 15, TSMC memory IP chief Jonathan Chang outlined a five-year bandwidth leap per system-in-package (SiP) from 2024 to 2029: total HBM bandwidth is projected to increase 34-fold, directly logic-stacked 3D DRAM by 115-fold (<1 pJ/bit energy), and 3D-stacked SRAM by 830-fold (just 0.32 pJ/bit vs. 2.5 pJ/bit for HBM5E), alongside a 4x-wider SRAM interface demonstration delivering 4x bandwidth in the same footprint. On packaging scale, TSMC will progress from current 5.5x-reticle CoWoS (12 HBM3E/HBM4 stacks) to 9.5x in 2027, 14x in 2028 (20 HBM5 + 20 3D compute dies), and over 14x (>12,000 mm²) in 2029 supporting 24 SoIC compute units and 24 HBM5E stacks. Base-die foundry nodes also step forward, with TSMC N12 meeting HBM4E speeds before HBM5 transitions to N3P to double bandwidth at equal power.",
+      "metric": "2024–2029 SiP bandwidth: HBM +34x, 3D DRAM +115x (<1 pJ/bit), 3D SRAM +830x (0.32 pJ/bit); CoWoS >14x reticle (>12,000 mm²) in 2029 (24 SoIC + 24 HBM5E); HBM5 base die on N3P",
+      "impact": "Consistent with SemiAnalysis's forecast of 77% 2.5D market share for CoWoS-L by 2030 (last issue item 16), TSMC is locking in multi-year AI compute dominance by fusing N3P logic base dies, SoIC 3D memory stacking and >12,000 mm² CoWoS interposers under one roof.",
+      "conf": "Confirmed (public TSMC executive presentation at European OIP Ecosystem Forum)",
+      "vocab": [
+        ["footprint", "晶片面積、占地"],
+        ["system-in-package", "系統級封裝"],
+        ["fusing", "融合結合（fuse 進行式）"],
+        ["equal power", "同等功耗下"],
+        ["bandwidth", "頻寬"],
+        ["reticle", "光罩尺寸"]
+      ]
+    },
+    "8": {
+      "entity": "TSMC (2330) / VisEra (6789) / ASE Technology Holding (3711) / NSTC",
+      "title": "NSTC Confirms TSMC Intent for Lungtan Phase 3 With 645 MW Power Cleared; CBRE Finds 2026 Taiwan Industrial Property Hits Record NT$296.7B Led by ASE (>NT$70B) and TSMC (NT$38.8B)",
+      "summary": "At a Dec 14 legislative committee briefing, National Science and Technology Council (NSTC) Minister Wu Cheng-wen confirmed TSMC has formally expressed intent to enter Lungtan Science Park Phase 3—approved by the Cabinet Dec 2 and now entering a roughly two-year Phase-2 environmental assessment—while NSTC, MOEA, Taipower and Taoyuan have cleared its full 645 MW power plan. Industry observers note Lungtan Phase 3 could complement TSMC's existing Lungtan InFO fab and subsidiary VisEra, widely reported to host TSMC's first panel-level CoPoS pilot line. Separately, CBRE reported Dec 15 that 2026 Taiwan industrial real estate transactions surged 148% YoY to an all-time high of NT$296.7 billion through Dec 6, dominated by self-use manufacturing expansion—led by ASE subsidiaries buying over NT$70 billion in plants and TSMC purchasing nearly 130,000 ping in Central Taiwan Science Park for NT$38.8 billion—though CBRE flagged more cautious 2027 bidding if AI financing nerves persist.",
+      "metric": "Lungtan Phase 3 645 MW power cleared, ~2-yr Phase-2 EIA started; 2026 Taiwan industrial property record NT$296.7B (+148% YoY), ASE >NT$70B, TSMC NT$38.8B (~130k ping in CTSP)",
+      "impact": "Countering founder Morris Chang's grid warning and matching TSMC's 2027 hiring drive (last issue item 12), Taiwan officials cleared 645 MW at Lungtan while TSMC and ASE spent over NT$108 billion combined on turn-key domestic factory space to speed multi-year 2nm and CoWoS/CoPoS ramps.",
+      "conf": "Confirmed (NSTC legislative report and CBRE Taiwan market statistics; VisEra CoPoS line is supply-chain reporting)",
+      "vocab": [
+        ["environmental assessment", "環境影響評估（環評）"],
+        ["legislative", "立法院的、立法的"],
+        ["self-use", "自用型的"],
+        ["bidding", "出價競標"],
+        ["turn-key", "現成可立即使用的"],
+        ["complement", "互補、支援"]
+      ]
+    },
+    "9": {
+      "entity": "Intel Foundry (INTC) / TSMC (2330)",
+      "title": "Reports Claim Intel Shifts Main Nova Lake Compute Tiles to TSMC N2P Leaving Minimal 18A-P Share; Intel's 22nm/14nm Legacy Exit Opens 5M–10M Annual Industrial x86 Gap for RDC",
+      "summary": "TechNews reported Dec 15 that leaked configuration details for Intel's upcoming Nova Lake client processor indicate a major foundry split: only a small 4P+0E compute tile, the 4-LPE HUB tile and 2-Xe/4-Xe graphics tiles reportedly use Intel 18A-P (with I/O on Intel 3), whereas mainstream and high-end compute modules (4P+8E, 8P+16E and bLLC-equipped 8P+16E) plus the 12-Xe GPU allegedly moved to TSMC N2P due to 18A-P performance and transistor-density shortfalls—contradicting earlier public remarks by Intel IR chief John Pitzer, with final confirmation awaited at CES. Separately, Taiwanese IC designer RDC Semiconductor (3228) noted Dec 15 that as Intel shifts wafer allocations toward high-margin data-center CPUs and phases out legacy 22nm and 14nm industrial CPUs, an estimated 5 million to 10 million annual third-party embedded x86 market is opening up for 2027.",
+      "metric": "Leaked Nova Lake split: 4P+8E, 8P+16E, bLLC & 12-Xe GPU on TSMC N2P vs. 4P+0E/HUB on Intel 18A-P; Intel 22nm/14nm exit leaves 5M–10M/yr industrial x86 demand",
+      "impact": "Despite Intel CFO highlighting 14A defect-density progress and Microsoft EMIB orders last week, losing Nova Lake's core compute tiles back to TSMC N2P would hand TSMC fresh 2nm upside in 2027–2028 while intensifying external skepticism over 18A-P competitiveness.",
+      "conf": "Unconfirmed (Nova Lake N2P shift stems from hardware leaks contradicting prior Intel IR comments; RDC demand figures reflect company outlook)",
+      "vocab": [
+        ["leaked", "流出的、爆料的（leak 過去分詞）"],
+        ["allegedly", "據稱、外傳"],
+        ["contradicting", "與…矛盾（contradict 進行式）"],
+        ["phases out", "逐步停產（phase out 第三人稱）"],
+        ["embedded", "嵌入式的"],
+        ["upside", "上行空間、額外成長動能", "fin"]
+      ]
+    },
+    "10": {
+      "entity": "NVIDIA (NVDA) / H3C / Bank of America",
+      "title": "NVIDIA Halts Four Compliant China AI Chips Including RTX Pro 5500 (>3M Orders / >$35B Reportedly Canceled); H3C Halves Procurement Guarantee as BofA Slashes PT 36% to $180",
+      "summary": "Reuters exclusively reported Dec 15 (cited by Anue and TechNews) that NVIDIA has notified Chinese clients it is halting shipments of four AI accelerators engineered to comply with US export rules—including the L20, RTX Pro 5000 and RTX Pro 6000D—and canceling a planned Q1 2027 low-volume launch of the RTX Pro 5500, for which ByteDance, Alibaba and Tencent had previously ordered over three million units valued above US$35 billion. Retreating alongside Washington's late-November remote-access restrictions and congressional pressure, China's Unisplendour disclosed Dec 14 it halved subsidiary H3C's credit guarantee for NVIDIA purchases from US$2 billion to US$1 billion. Facing tighter compliance, ASIC share losses and neocloud credit concerns, Bank of America slashed NVIDIA's price target by 36% from US$280 to US$180 (Buy) and StoneX cut to US$200, though Morgan Stanley reiterated US$260 citing Vera Rubin.",
+      "metric": "4 compliant China AI chips halted (incl. >3M units / >US$35B RTX Pro 5500 orders canceled); H3C credit guarantee cut US$2B → US$1B; BofA PT -36% (US$280 → US$180)",
+      "impact": "Following its shift to lease-only overseas clouds (last issue item 13), NVIDIA's retreat from compliant China SKUs marks an irreversible break; while reallocating constrained TSMC wafers to US buyers cushions near-term foundry runs, Chinese cloud giants are permanently accelerating domestic alternatives.",
+      "conf": "Partially confirmed (H3C guarantee cut and BofA PT are public; China chip shipment halts derive from Reuters sourcing)",
+      "vocab": [
+        ["engineered", "設計製造的（engineer 過去分詞）"],
+        ["retreating", "撤退、收縮（retreat 進行式）"],
+        ["credit guarantee", "信用擔保"],
+        ["irreversible", "不可逆的"],
+        ["reallocating", "重新分配（reallocate 進行式）"],
+        ["compliant", "符合規範的"]
+      ]
+    },
+    "11": {
+      "entity": "Samsung Electronics (005930.KS) / SK hynix (000660.KS) / Micron (MU)",
+      "title": "DRAM vs. NAND Divergence: Omdia Sees Samsung 2027 DRAM CapEx Surging 57% to $53.5B While NAND Spot Drops ~40%; Nikkei Reports SK hynix Eyes First Japan Packaging Plant in Miyagi",
+      "summary": "Omdia's Dec 15 DRAM tracker projects global 2027 DRAM equipment spending reaching US$153.1 billion, led by Samsung Electronics surging 57% YoY from US$34.0B to US$53.5B (35% share, versus US$40B at SK hynix and US$35B at Micron) to convert Pyeongtaek P4 lines and equip P5 from July 2027, lifting Samsung monthly DRAM starts 13% from 750k to 850k wafers by 4Q27 as KB Securities sees HBM rising to 40% of DRAM capacity. By contrast, TrendForce reported Dec 14 that Korean memory giants are turning cautious on NAND CapEx as weak consumer demand and Chinese channel liquidation knocked NAND spot prices down roughly 40% since September (with Q1 2027 contract cuts forecast), while Goldman and Omdia warn 2028 DRAM ASPs could fall 8.4%–20%, prompting Samsung to lock 60%–70% capacity under LTAs. Separately, Nikkei reported Dec 15 that SK hynix plans its first Japanese production site—a back-end packaging plant in Miyagi Prefecture worth hundreds of billions of yen, targeted for 2027 announcement.",
+      "metric": "2027 global DRAM CapEx US$153.1B (Omdia): Samsung US$53.5B (+57%, 35%), SK hynix US$40B, Micron US$35B; Samsung DRAM 750k → 850k wpm (HBM 40% share); NAND spot -40% since Sept; SK hynix Miyagi plant ~¥100B+ est.",
+      "impact": "Amid booming 2027 wafer-fab equipment visibility, memory dynamics are bifurcating sharply between HBM-driven DRAM spending and falling consumer NAND spot prices—while SK hynix pairing Malaysia talks with a rumored Miyagi back-end hub underscores Japan's pull for packaging near key material vendors.",
+      "conf": "Partially confirmed (CapEx, wafer starts, spot/ASP trends reflect Omdia/TrendForce/Goldman research; SK hynix Miyagi plan comes from Nikkei reporting)",
+      "vocab": [
+        ["bifurcating", "分化為二（bifurcate 進行式）"],
+        ["liquidation", "清庫存、拋售變現"],
+        ["tracker", "追蹤研究報告"],
+        ["prefecture", "縣（日本行政區）"],
+        ["divergence", "分歧、背離"],
+        ["convert", "轉換產線"]
+      ]
+    },
+    "12": {
+      "entity": "SMIC (0981.HK) / Hygon (688041.SH) / Counterpoint",
+      "title": "Counterpoint Sees China AI Models 2–4 Months Behind Yet Chips Lagging ~2 Years; Hygon Unveils Domestic-Process DCU-4G Claiming ~60%–70% of B300 at Extreme 3,000W Chip Power",
+      "summary": "Counterpoint Research noted Dec 15 that while leading Chinese AI models trail top US peers by just two to four months, domestic AI hardware still lags NVIDIA by roughly two years due to EUV bans, SMIC 7nm yields and CXMT's early HBM3 trial stage, delaying parity in inference economics until ~2028. Illustrating the hardware trade-off the same day, Hygon Information (688041.SH) unveiled its fourth-generation DCU-4G accelerator alongside Sugon's 192-chip super-node cabinet (aiming for 100k-chip domestic clusters in 2027), packing 290 billion transistors via domestic foundry manufacturing and 2.5D chiplet packaging. Chairman Li Jun claimed DCU-4G matches roughly 60% of NVIDIA B300 comprehensive compute (media noted 42%–70% across precisions without clarifying dense vs. sparse parity), yet candidly acknowledged a two-plus-generation foundry process lag forced Hygon to push single-chip TDP to an extraordinary 3,000 watts using diamond heat spreaders.",
+      "metric": "Counterpoint: China AI models 2–4 mos behind vs. chips ~2 yrs behind NVIDIA; Hygon DCU-4G: 290B transistors, 2.5D chiplet, 3,000W TDP, ~42%–70% claimed B300 compute (unverified), 192-chip cabinet",
+      "impact": "With NVIDIA halting even compliant China GPUs (item 10), Hygon's DCU-4G shows domestic packaging and massive rack clustering can partially mask foundry node deficits—yet compensating for SMIC's 2+ node gap with 3,000W per-chip power underscores severe datacenter efficiency constraints.",
+      "conf": "Partially confirmed (Hygon launch specs and Counterpoint outlook are public; B300 compute comparisons lack dense/sparse disclosure)",
+      "vocab": [
+        ["parity", "相當水準、平起平坐"],
+        ["precision", "運算精度"],
+        ["candidly", "坦率地"],
+        ["mask", "掩蓋、彌補"],
+        ["spreaders", "均熱片、散熱片（spreader 複數）"],
+        ["illustrating", "例證說明（illustrate 進行式）"]
+      ]
+    },
+    "13": {
+      "entity": "TSMC (2330) / Rapidus / SEMI / I-Chiun (2486)",
+      "title": "SEMI Says Taiwan Leads Global Materials for 16th Year ($21.7B) as AI Cuts Chip Cycles to 9 Months; Three Hsinchu Designers Enter Fukuoka Alongside Rapidus as I-Chiun Books 2028 Orders",
+      "summary": "SEMI CMO and Taiwan President Terry Tsao reported Dec 15 that global semiconductor materials revenue hit a record US$73.2 billion in 2025 (+6.8% YoY), with Taiwan ranking #1 for a 16th straight year at US$21.7 billion (~30% share), while warning AI has compressed chip iteration cycles from 2–3 years down to 9–12 months—forcing real-time co-design with fabs. Cross-border cluster ties also expanded: Commercial Times reported Dec 15 that three Hsinchu Science Park IC designers have set up operations in Fukuoka to serve a 'South TSMC, North Rapidus' Japanese market alongside an Aomori investment mission to Taiwan. Downstream, Taiwanese thermal/leadframe supplier I-Chiun (2486) confirmed Dec 15 that foundry and packaging clients are already demanding capacity commitments for 2028 expansion, projecting thermal components to top 60% of 2027 revenue (NT$6.5B–8.0B output).",
+      "metric": "2025 global materials US$73.2B (+6.8%), Taiwan US$21.7B (~30%, #1 16 yrs); chip iteration compressed to 9 mos; 3 Hsinchu IC designers in Fukuoka; I-Chiun 2028 expansion commitments & 2027 thermal rev >60%",
+      "impact": "Extending last week's Tokyo materials forum and Rapidus's 37-partner CORE push, shrinking 9-month AI chip cadences bind Japanese materials, Fukuoka design boutiques and Taiwanese thermal suppliers tightly into CoWoS/Rapidus roadmaps despite near-term stock volatility.",
+      "conf": "Confirmed (SEMI published statistics, I-Chiun investor conference and CTEE industry reporting)",
+      "vocab": [
+        ["iteration", "產品迭代"],
+        ["co-design", "協同設計"],
+        ["cadences", "開發節奏（cadence 複數）"],
+        ["leadframe", "導線架"],
+        ["boutiques", "小型專業設計公司（boutique 複數）"],
+        ["real-time", "即時的"]
+      ]
+    },
+    "14": {
+      "entity": "US Congress / NVIDIA (NVDA) / ASML (ASML)",
+      "title": "US Lawmakers Advance FY2027 NDAA (H.R. 11244) Packing 18-Month Blackwell Ban, Chip Verification and MATCH Act (Not Yet Law), While House China Chair Targets US AI Cloud Rentals",
+      "summary": "Barron's (cited by Anue Dec 15) and VLSI Korea reported that after a Dec 10 procedural rule failed 197–224, House leaders moved this week to advance the US$1.141 trillion FY2027 National Defense Authorization Act (H.R. 11244) bundling three chip export measures under Title CIII—which as of Dec 15 remain pending House/Senate floor votes and presidential signature and are NOT yet law. The package includes the AI Overwatch Act (codifying a license ban on China-bound chips ≥21,000 TPP or ≥6,500 GB/s memory bandwidth for 18 months post-enactment plus 15-day congressional notice for approvals), the Chip Security Act (mandating physical location verification while barring kill switches) and the MATCH Act (imposing servicing license rules and a 150-day ally alignment deadline). Separately, House China Committee Chair John Moolenaar urged President Trump Dec 16 to bar Chinese entities from renting US data-center AI compute and reinstate broader affiliate entity-list rules.",
+      "metric": "FY27 NDAA (H.R. 11244, not yet law): 18-mo China ban freeze at ≥21,000 TPP / ≥6,500 GB/s, 15-day notice, location verification & MATCH Act 150-day ally deadline",
+      "impact": "While Trump's veto threats over unrelated defense provisions and pending votes mean the measures are not yet binding, bipartisan demands to choke off remote US cloud rentals alongside hardware smuggling signal harsher legislative controls heading into 2027.",
+      "conf": "Confirmed (H.R. 11244 legislative text, House roll-call record and lawmaker letter; explicitly noted as un-enacted bill text)",
+      "vocab": [
+        ["codifying", "將…納入法律條文（codify 進行式）"],
+        ["enactment", "法案正式生效"],
+        ["verification", "查核、驗證"],
+        ["bipartisan", "跨黨派的"],
+        ["veto", "否決（總統否決權）"],
+        ["choke off", "切斷、封堵"]
+      ]
+    },
+    "15": {
+      "entity": "TSMC (2330) / State of Texas",
+      "title": "TSMC Finalizes $22.6B Texas Brazos County 2nm Campus With >$260M State Grants; Self-Funds 345kV Grid Upgrade (180 MW/Fab) and Cross-County 5M-Gallon Daily Water Pipeline",
+      "summary": "On Dec 15 (Dec 16 Taipei time), Texas Governor Greg Abbott formally announced that TSMC selected Brazos County (>3,200 acres) for a US$22.6 billion semiconductor campus housing one or more 2nm-and-below fabs targeting AI, HPC and mobile chips with startup slated for 2031 and 2,099 Phase-1 jobs; CEO C.C. Wei said the milestone reflects robust demand for leading-edge silicon. Texas awarded over US$261.5 million in grants—US$230 million via the Texas Semiconductor Innovation Fund (TSIF), US$31.485 million via the Texas Enterprise Fund (TEF) and US$30,000 in veteran incentives—alongside JETI tax-abatement eligibility (approved 6–0 by College Station ISD Dec 10, awaiting the governor's Dec 24 review and January county action). Crucially, TSMC facilities director Glenn Musiaca disclosed each Texas fab demands 180 MW of power (100% REC-backed) with TSMC bearing 100% of 345kV ERCOT grid-upgrade costs, while Wellborn SUD outlined a Dec 14 regional pipeline for 5 million gallons/day of water whose debt TSMC would also repay.",
+      "metric": "US$22.6B Brazos County campus (>3,200 acres, ≥2nm, 2031 startup, 2,099 jobs); >US$261.5M Texas grants (US$230M TSIF + US$31.485M TEF); 180 MW/fab 345kV grid & 5M gal/day water debt 100% funded by TSMC",
+      "impact": "Advancing from last issue item 5's contentious hearing into formal governor-backed launch, Texas cements TSMC's second major US advanced-node hub beyond Arizona—though self-funding 345kV power and cross-county water infrastructure underscores Morris Chang's warning of doubled US fab costs.",
+      "conf": "Confirmed (Texas Governor's Office official release, C.C. Wei statement and CSISD vote; final water contract and FID remain pending)",
+      "vocab": [
+        ["tax-abatement", "租稅減免"],
+        ["eligibility", "適用資格"],
+        ["grant", "政府補助款"],
+        ["infrastructure", "基礎設施"],
+        ["repay", "償還"],
+        ["cements", "鞏固奠定（cement 第三人稱）"]
+      ]
+    },
+    "16": {
+      "entity": "Intel Foundry (INTC) / Toray Engineering",
+      "title": "Nikkei / TrendForce: Intel Partners With Japan's Toray for Custom EMIB Bonding Equipment to Break Substrate Embedding Bottlenecks for Microsoft and Cloud Clients",
+      "summary": "TrendForce (Dec 16) and TipRanks (Dec 15) cited Nikkei Asia reporting that Intel has partnered with Japan's Toray Engineering to customize precision bonding equipment tailored for its Embedded Multi-die Interconnect Bridge (EMIB) packaging flow. Because EMIB requires embedding tiny silicon bridges directly inside organic package substrates rather than merely fabricating standard substrates, existing tool supply has become a major bottleneck—echoing Intel CFO Dave Zinsner's recent Barclays conference warning. Toray has begun producing customized machines in small batches for Intel, which is coordinating tool allocations across external substrate suppliers to scale capacity for prospective AI packaging customers such as Microsoft and Alphabet.",
+      "metric": "Custom EMIB substrate-embedding bonders co-developed with Japan's Toray Engineering; small-batch customization started and allocated across substrate partners",
+      "impact": "Even while core Nova Lake tiles reportedly lean on TSMC N2P (item 9), Intel is investing directly in dedicated packaging tooling to unlock its 2.5D EMIB moat—aiming to protect the ~17% 2030 packaging share SemiAnalysis projected against TSMC's CoWoS-L.",
+      "conf": "Unconfirmed (sourced from Nikkei Asia and TrendForce industry reporting; financial terms undisclosed)",
+      "vocab": [
+        ["tailored", "量身定做的（tailor 過去分詞）"],
+        ["embedding", "嵌入（embed 進行式）"],
+        ["allocation", "配額分配"],
+        ["small-batch", "小批量的"],
+        ["prospective", "潛在的、未來的"],
+        ["tooling", "工具與機台設備"]
+      ]
+    },
+    "17": {
+      "entity": "TEEIA / Taiwan Advanced Packaging & Silicon Photonics Supply Chain",
+      "title": "TEEIA Sees Taiwan High-Tech Equipment Output Jumping 23.2% to NT$752.7B in 2027; Touch Taiwan Rebrands to Tech Taiwan With Packaging & SiPho Reaching 65% of Booths",
+      "summary": "Taiwan Electronic Equipment Industry Association (TEEIA) Chairman Lin Shih-ching and Secretary-General Wang Hsin-yang outlined a major structural pivot on Dec 16: driven by AI, HPC, heterogeneous integration and optical interconnects, Taiwan's high-tech equipment output is forecast to climb 23.2% YoY from ~NT$611 billion in 2026 to NT$752.7 billion in 2027, targeting over NT$1 trillion by 2030. Reflecting that shift, flagship display show Touch Taiwan will officially rebrand as Tech Taiwan starting in 2027 to focus on back-end packaging, test and materials—complementing front-end wafer focus at SEMICON Taiwan—with nearly 1,000 booked booths already split 51% advanced packaging/test and 14% silicon photonics (totaling 65%) versus 30% for displays. TEEIA also plans verification support to migrate legacy machine-tool builders into compound-semi wafering, panel-level packaging and CPO.",
+      "metric": "Taiwan equipment output NT$611B (2026 est.) → NT$752.7B (2027 est., +23.2% YoY), >NT$1T by 2030; Tech Taiwan ~1,000 booths: 51% advanced packaging/test + 14% SiPho vs. 30% display",
+      "impact": "Confirming booming equipment orders across wet-process vendors (last issue item 17) and I-Chiun's 2028 thermal commitments (item 13), Taiwan's flagship display show renaming itself to capture packaging and silicon photonics shows precision-machinery resourcing permanently pivoting toward AI back-end.",
+      "conf": "Confirmed (TEEIA official Dec 16 industry forecast and 2027 exhibition restructuring release)",
+      "vocab": [
+        ["resourcing", "資源轉配置"],
+        ["migrate", "轉型跨入"],
+        ["wafering", "晶圓加工切片（切磨拋）"],
+        ["panel-level packaging", "面板級封裝"],
+        ["pivot", "策略轉向"],
+        ["rebrand", "品牌重塑、更名"]
+      ]
+    },
+    "18": {
+      "entity": "Philadelphia Semiconductor Index ^SOX / NVIDIA (NVDA) / TSMC ADR (TSM) / UMC ADR (UMC)",
+      "title": "Hot US Core PPI (+0.4% MoM) Triggers Tech Rout: Dow Drops 786 Points and Nasdaq Erases 2026 Gains; NVIDIA Breaks Below $120 (-50.17% From Peak) as SOX Slips to 8,840",
+      "summary": "US equities suffered a two-day selloff Dec 14–15 after Monday's Nscale/cyberattack drop (SOX -3.07% to 8,886.08) gave way to a hotter-than-expected US November core PPI print (+0.4% MoM vs. +0.2% consensus) and hawkish comments from NY Fed President John Williams warning inflation is not improving toward 2% until ~2029. On Dec 15, the Dow tumbled 786.04 points (-1.62%) to 47,713.51 and the Nasdaq lost 0.87% to wipe out 2026 YTD gains—leaving the S&P IT sector down ≥20% in bear territory as JPMorgan cut its end-2027 S&P target to 7,700—while 10-year Treasury yields eased to 4.83% ahead of ECB/BoE/BoJ rate decisions. The SOX slipped 0.52% to 8,840.19 on Dec 15: NVIDIA dropped 3.56% to US$119.22 (-50.17% from its Oct 6 record high of US$239.24, erasing ~US$2.9 trillion in market cap), TSM ADR fell 1.79% to US$317.41, UMC ADR -3.06% to US$12.03, ASE ADR -4.03% to US$28.81, Tower -1.87% to US$123.18, Intel -1.04% to US$51.32 and SK hynix ADR -5.38%, while GlobalFoundries edged up 0.50% to US$35.95 alongside Oracle (+9.86%), AMD (+1.78%) and Broadcom (+0.53%).",
+      "metric": "US Nov Core PPI +0.4% MoM (double +0.2% est.); Dec 15 Dow -786.04 (-1.62%), Nasdaq -0.87%, SOX 8,840.19 (-0.52%); NVDA US$119.22 (-3.56%, -50.17% from peak), TSM US$317.41 (-1.79%), UMC US$12.03 (-3.06%), GFS US$35.95 (+0.50%)",
+      "impact": "Sticky wholesale inflation colliding with AI credit scrutiny turned a valuation pullback into an S&P tech bear market and halved NVIDIA's market value in two months—leaving upcoming Micron earnings and US retail sales as immediate tests for global foundry ADRs.",
+      "conf": "Confirmed (official US BLS PPI release, NY Fed remarks and Yahoo Finance Dec 15 closing prices)",
+      "vocab": [
+        ["consensus", "市場共識預期", "fin"],
+        ["rout", "全面重挫、潰敗"],
+        ["erases", "抹去、吐回（erase 第三人稱單數）"],
+        ["sticky", "具黏著性的（通膨難降）"],
+        ["bear territory", "熊市區間"],
+        ["wholesale inflation", "批發端通膨（PPI）"]
+      ]
+    },
+    "19": {
+      "entity": "TSMC (2330) / UMC (2303) / ASE Technology Holding (3711) / Vanguard (5347) / TAIEX",
+      "title": "TAIEX Closes at 36,102 (-2.50%) on Dec 15 as Local Trusts Dump NT$19.87B and TSMC Hangs at NT$2,000, Then Breaks Below 35,000 and NT$2,000 Early Dec 16 (Intraday)",
+      "summary": "Taiwan stocks swung sharply lower through Dec 14–16 under persistent US rate and AI-credit headwinds. After foreign buying (+NT$24.907B) briefly lifted the TAIEX 213.78 points (+0.58%) to 37,028.17 on Dec 14 (TSMC +NT$40 to NT$2,050; ASE +2.86% to NT$504), Tuesday Dec 15 saw investment trusts dump NT$19.870 billion alongside foreign outflows of NT$8.977 billion (total three institutions -NT$28.314B, turnover NT$628.026B), sinking the TAIEX 926.11 points (-2.50%) to 36,102.06. TSMC fell 2.44% to close exactly at NT$2,000.00 (2-day foreign -7,316 lots), Vanguard slid 4.50% to NT$106.00, ASE dropped 4.27% to NT$482.50 (+507 lots), PSMC fell 3.91% to NT$44.20 (-5,024 lots), Episil -3.87% to NT$41.00, VPEC -3.72% to NT$284.50 and UMC -3.39% to NT$79.70 (yet attracting +3,132 foreign net lots over the two days). Early Wednesday Dec 16 (intraday futures settlement, not closing data) following the US PPI shock, the TAIEX plunged over 1,144.26 points (-3.17%) below 35,000 as TSMC opened down at NT$1,980 and dipped to NT$1,965.",
+      "metric": "TAIEX Dec 14–15: 37,028.17 (+0.58%) → 36,102.06 (-2.50%); Dec 15 TSMC NT$2,000.00 (-2.44%, 2D foreign -7,316 lots), UMC NT$79.70 (+3,132 lots), ASE NT$482.50 (-4.27%), Vanguard NT$106.00 (-4.50%); Dec 16 intraday TAIEX <35,000 (-1,144 pts) & TSMC <NT$2,000",
+      "impact": "Foundry stock pricing remains fully decoupled from fundamentals (TSMC's US$22.6B Texas launch and 830x OIP roadmap): heavy domestic trust redemptions combined with futures settlement and US inflation fears have dragged the TAIEX over 7,000 points off its 42,000 peak, making foreign flow stabilization and Treasury yields key near-term floors.",
+      "conf": "Confirmed (official TWSE/TPEx Dec 14–15 closing and institutional data; Dec 16 morning drop is real-time intraday data, not close)",
+      "vocab": [
+        ["trusts", "投信機構（複數）"],
+        ["decoupled", "脫鉤（decouple 過去分詞）"],
+        ["redemptions", "基金贖回賣壓"],
+        ["futures settlement", "期貨結算（台指期結算）"],
+        ["headwinds", "逆風"],
+        ["floor", "底部支撐"]
+      ]
+    }
+  }
+}
