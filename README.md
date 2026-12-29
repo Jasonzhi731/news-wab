@@ -44,7 +44,7 @@
 ├── backend/                # Google Apps Script 後端（貼進試算表的 Apps Script 編輯器）
 │   ├── Code.gs
 │   └── appsscript.json
-├── vendor/xlsx.full.min.js # SheetJS 0.18.5（已內含，不依賴 CDN）
+├── vendor/xlsx.full.min.js # SheetJS 0.20.3（已內含，不依賴 CDN；新版只在 cdn.sheetjs.com 發布，npm 停在 0.18.5）
 ├── data/
 │   ├── reports.json        # 快報清單（第一筆＝網站預設載入）
 │   ├── *.xlsx              # 各期快報
@@ -274,11 +274,11 @@ POST 另有 `auth`（只驗證 token）、`saveWords`（收藏／取消，`items
    ```powershell
    $env:VOCAB_API_URL = "https://script.google.com/macros/s/XXXX/exec"
    $env:VOCAB_API_TOKEN = "setup 印出的 token"
-   & "C:\Users\derek.huang\AppData\Local\Programs\Python\Python312\python.exe" tools\vocab\export_vocab.py --push
+   python tools\vocab\export_vocab.py --push
    ```
    之後每期出刊時 `publish_report.py` 會自動跑 `export_vocab.py --push --only <那一期>`（只送那一期出現的字；
    出現次數仍以全部各期計算），token 放在 `tools/vocab_api.json`。`--csv` 可另存 `tools/vocab/words_seed.csv` 檢視。
-7. 驗證：瀏覽器開 `…/exec?action=stats`，應看到 `total: 2426`。
+7. 驗證：瀏覽器開 `…/exec?action=stats`，應看到 `total: 2426`（已開啟 `READ_TOKEN_REQUIRED` 時會回 `invalid token`，改到單字複習首頁確認）。
 8. （選用）AI 例句：指令碼屬性加 `GEMINI_API_KEY`（Google AI Studio 建立的金鑰），執行 `testAi` 看例句。
    預設模型 `gemini-3.8-flash`（屬性 `GEMINI_MODEL` 可改）、思考程度 `low`（`GEMINI_THINKING`）。
    App 的「設定 → AI 例句模型」可自選模型（由便宜到貴、標免費／需付費；清單在 `CFG.AI_CATALOG`，`GET ?action=aiModels` 讀取並標出金鑰看不到的模型），選擇存在各裝置。
@@ -288,7 +288,8 @@ POST 另有 `auth`（只驗證 token）、`saveWords`（收藏／取消，`items
 
 ### 安全說明
 
-- 讀取預設不需 token（單字來自公開新聞）；要鎖起來就把指令碼屬性 `READ_TOKEN_REQUIRED` 設為 `true`。
+- 後端網址是公開的，讀取預設不需 token：任何人都能讀到單字、收藏與複習進度。要鎖起來就把指令碼屬性 `READ_TOKEN_REQUIRED` 設為 `true`
+  （網站 3.10.1 起讀取會自動帶上 token；不必重新部署 Apps Script）。開啟後，沒輸入過密碼的裝置無法用 `?demo` 讀單字。
 - 寫入一律要 token。前端不把 token 寫進程式碼，而是第一次開 App 時在設定頁輸入、存在該裝置。
 - Gemini／Anthropic API key 只放在 Script Properties，由 GAS 代為呼叫（Gemini 金鑰放在 header，不出現在網址）。
 
