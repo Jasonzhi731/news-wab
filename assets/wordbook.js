@@ -81,7 +81,7 @@
     var batch = st.ops.slice(0, 200);
     var req = batch.length
       ? post(c, { action: 'saveWords', items: batch })
-      : fetch(c.url + (c.url.indexOf('?') < 0 ? '?' : '&') + 'action=saved').then(function (r) { return r.json(); });
+      : fetch(c.url + (c.url.indexOf('?') < 0 ? '?' : '&') + 'action=saved&token=' + encodeURIComponent(c.token)).then(function (r) { return r.json(); });
     req.then(function (res) {
       if (!res.ok) {
         throw new Error(/unknown action/.test(res.error || '') ? '單字本後端還沒更新到新版'

@@ -2,6 +2,7 @@
  * No build step, no framework. Data flow:
  *   GET  ?action=due / stats / words   (public reads)
  *   POST review / aiExamples           (needs the token from Settings)
+ *   GET also sends the token when there is one (needed once READ_TOKEN_REQUIRED is on)
  * Answers go into a local queue first ("pending") and are synced in batches,
  * so studying works offline; each answer carries a rid so retries are not double-counted.
  */
@@ -78,6 +79,8 @@
     if (!settings.apiUrl) throw new ApiError(0, '尚未設定 API 網址');
     const url = new URL(settings.apiUrl);
     Object.keys(params).forEach(k => url.searchParams.set(k, params[k]));
+    // 後端開啟 READ_TOKEN_REQUIRED 時讀取也要密碼；沒開啟時後端會忽略它
+    if (settings.token) url.searchParams.set('token', settings.token);
     let res;
     try { res = await fetch(url.toString()); } catch (e) { throw new ApiError(-1, '無法連線'); }
     return unwrap(res);
@@ -1909,6 +1912,11 @@
     syncError = '';
     sync();
     Wordbook.sync();   // 收藏用同一把 token，補送之前只存在本機的收藏
+    // 讀取也要密碼時，輸入前的載入都失敗了：用新密碼重新載入目前的畫面（練習到一半則不打斷）
+    if (!session) {
+      route();
+      if (settings.src !== 'all' && !wordsData) selectSource(settings.src);
+    }
   });
 
   /* ------------------------------- boot -------------------------------- */
