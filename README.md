@@ -41,6 +41,10 @@
 │   ├── index.html  app.css  app.js
 │   ├── config.js           # 預設 API 網址、版本號
 │   └── sw.js  manifest.webmanifest
+├── farm/                   # 睏寶農場速查（獨立小工具，與快報無關，不共用樣式與導覽）
+│   ├── index.html  app.css  app.js
+│   ├── timer.js            # 澆水／餵食計算公式（無畫面，可用 node 測試）
+│   └── data.js             # 作物、動物、魚塘、主屋、餐廳、水族箱資料；遊戲更新時在各表加列即可
 ├── backend/                # Google Apps Script 後端（貼進試算表的 Apps Script 編輯器）
 │   ├── Code.gs
 │   └── appsscript.json
